@@ -2526,6 +2526,87 @@ body.app .irow .num small{display:inline;margin-left:6px}
 body.app .sa-person-body{grid-template-columns:minmax(0,1fr)}
 @media(max-width:900px){.sa-person-body{grid-template-columns:minmax(0,1fr)}}
 
+/* ===== BAO TRUNG VIEC / DIET TRUNG + MOC GIAO - NHAN VIEC =====
+   Sap xep gon, chu nho, so ngay gio thang cot (tabular), khung co
+   dinh mot cot tren dien thoai de chu khong nhay / khong doi cho
+   khi doi trang thai. Icon chi vien khung, khong nen. */
+.job-stamps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:6px;max-width:560px;font-variant-numeric:tabular-nums}
+.job-stamps .stamp{display:flex;align-items:center;gap:6px;min-width:0;min-height:28px;border:1px solid var(--line);border-radius:9px;padding:4px 8px;font-size:11px;line-height:1.35;font-weight:700;color:var(--mut);background:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.job-stamps .stamp svg{width:13px;height:13px;flex:0 0 13px}
+.job-stamps .stamp b{color:var(--ink);font-weight:800;overflow:hidden;text-overflow:ellipsis}
+.job-stamps .stamp.received{border-color:#a8dfc7;color:#077a55}
+.job-stamps .stamp.received b{color:#077a55}
+.job-stamps .stamp.waiting{border-color:#f3cf9a;color:#9a5b00}
+.job-stamps .stamp.waiting b{color:#9a5b00}
+body.app .job-stamps{grid-template-columns:minmax(0,1fr)}
+@media(max-width:560px){.job-stamps{grid-template-columns:minmax(0,1fr)}}
+.dup-entry{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.dup-entry .btn{min-height:38px;padding:7px 12px;font-size:12.5px}
+.dup-entry-note{font-size:11.5px;line-height:1.45;color:var(--mut);font-weight:600}
+.dup-count{display:inline-flex;align-items:center;min-height:22px;border:1px solid #f3b8b8;border-radius:8px;padding:2px 7px;font-size:11px;font-weight:800;color:#b42323;background:#fff;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dup-count.ok{border-color:#a8dfc7;color:#077a55}
+.job-row.dup{background:#fff7f7}
+.job-row.dup .check-box{border-color:#f0b4b4;color:#b42323}
+.job-row.dup.on .check-box{border-color:#b42323;color:#b42323}
+.dup-tag{flex:0 0 auto;font-size:10.5px;line-height:1.3;font-weight:800;color:#b42323;border:1px solid #f3b8b8;border-radius:8px;padding:3px 7px;white-space:nowrap;background:#fff}
+.add-job-row.dup .plus{color:#b42323;border-color:#f3b8b8}
+#dupOverlay{z-index:150;padding:10px}
+.dup-modal{max-width:660px;text-align:left;padding:18px;max-height:94dvh;font-variant-numeric:tabular-nums}
+.dup-modal *{transition:none!important}
+.dup-modal .btn:active{transform:none}
+.dup-head{display:flex;align-items:flex-start;gap:11px}
+.dup-ic{width:42px;height:42px;flex:0 0 42px;border:1.5px solid #f0b4b4;border-radius:13px;color:#b42323;background:transparent;display:grid;place-items:center}
+.dup-ic.ok{border-color:#a8dfc7;color:#077a55}
+.dup-ic svg{width:22px;height:22px}
+.dup-head-tx{flex:1;min-width:0}
+.dup-title-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dup-modal h3{font-size:17px;line-height:1.3}
+.dup-modal .dup-sub{margin-top:3px;font-size:12.5px;line-height:1.55}
+.dup-rule{margin:12px 0;padding:9px 11px;border:1px solid #f3cf9a;border-radius:11px;background:#fffaf2;font-size:11.5px;line-height:1.55;color:#7a4a00}
+.dup-list{display:grid;gap:10px}
+.dup-group{border:1.5px solid #f0c4c4;border-radius:15px;padding:12px;background:#fff;min-width:0}
+.dup-group-head{display:flex;align-items:flex-start;justify-content:space-between;gap:9px}
+.dup-group-head .tx{flex:1;min-width:0}
+.dup-group-head b{font-size:13.5px;line-height:1.4;display:block;overflow-wrap:anywhere}
+.dup-group-head small{font-size:11.5px;line-height:1.5;color:var(--mut);display:block;overflow-wrap:anywhere}
+.dup-badge{flex:0 0 auto;font-size:10.5px;line-height:1.3;font-weight:800;border:1px solid #f3b8b8;border-radius:8px;padding:3px 7px;color:#b42323;background:#fff;white-space:nowrap}
+.dup-badge.ok{border-color:#a8dfc7;color:#077a55}
+.dup-copy{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:9px;align-items:center;border-top:1px dashed var(--line);padding-top:9px;margin-top:9px}
+.dup-copy-main{min-width:0}
+.dup-copy-main b{font-size:12.5px;line-height:1.4;display:block;overflow-wrap:anywhere}
+.dup-copy-main small{font-size:11.5px;line-height:1.5;color:var(--mut);display:block;overflow-wrap:anywhere}
+.dup-copy .job-stamps{max-width:none}
+.dup-copy-act{display:flex;flex-direction:column;gap:6px;align-items:stretch}
+.dup-copy-act .btn,.dup-group-foot .btn{min-height:36px;padding:6px 9px;font-size:11.5px;line-height:1.3;justify-content:center;text-align:center;white-space:normal}
+.dup-group-foot{display:flex;justify-content:flex-end;margin-top:10px}
+.dup-group-foot .btn{min-width:190px}
+.dup-ok{border:1.5px solid #a8dfc7;border-radius:15px;padding:14px;background:#fff}
+.dup-ok b{font-size:14px;line-height:1.4;display:block;color:#077a55}
+.dup-ok p{margin-top:4px;font-size:12px;line-height:1.6}
+.dup-actions{margin-top:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:9px}
+.dup-actions .btn{min-height:44px;padding:9px 12px;font-size:13px;line-height:1.35;justify-content:center;text-align:center;white-space:normal}
+.dup-actions .btn.armed,.dup-copy-act .btn.armed,.dup-group-foot .btn.armed{border-color:#b42323;color:#b42323;background:#fff5f5}
+.dup-modal button:focus-visible,.dup-entry button:focus-visible{outline:3px solid rgba(0,114,206,.4);outline-offset:2px}
+@media(max-width:560px){
+ .dup-modal{padding:14px}
+ .dup-copy{grid-template-columns:minmax(0,1fr)}
+ .dup-copy-act{flex-direction:row}
+ .dup-copy-act .btn{flex:1}
+ .dup-group-foot .btn{width:100%;min-width:0}
+ .dup-actions{grid-template-columns:minmax(0,1fr)}
+ .dup-actions #dupKill{order:-1}
+}
+
+.step-assign.dup{border-color:#f0b4b4;color:#b42323;background:#fff}
+/* Moc giao/nhan nam hang rieng ngay sau viec, thang cot theo cot chu,
+   chu nho hien du ngay gio phut, khong cat chu, khong nhay. */
+.job{flex-wrap:wrap}
+.job>.job-stamps{order:5;flex:1 1 calc(100% - 52px);margin:0 0 0 52px}
+.team-job>.job-stamps{grid-column:2;margin-top:0}
+.own-prog-job{flex-wrap:wrap}
+.own-prog-job>.job-stamps{order:3;flex:1 1 calc(100% - 49px);margin:0 0 0 49px}
+@media(max-width:680px){.job>.job-stamps{grid-column:2;margin:0;flex:none}}
+body.app .job>.job-stamps{grid-column:2;margin:0;flex:none}
 </style>
 </head>
 <body>
@@ -2665,10 +2746,11 @@ body.app .sa-person-body{grid-template-columns:minmax(0,1fr)}
 <li><b>Menu Giao việc</b> để quản lý giao việc theo hạng mục; nhân viên đăng nhập vào cùng menu đó (lúc này ghi <b>Việc của tôi</b>) chỉ xem / nhận việc của mình. <b>Menu Tiến độ</b> riêng trên thanh menu để xem từng nhân viên làm tới đâu. Kho vật tư giữ nguyên; nhân sự đã gom vào mục <b>Tôi</b> ngay sau Kho vật tư, cả trên web lẫn trong app.</li>
 <li>Đủ 5 hạng mục: <b>Khảo sát &amp; Thiết kế, Kéo rải cáp, Hàn đấu nối, Đo kiểm &amp; Nghiệm thu, Hoàn thiện hồ sơ hoàn công</b>. Chạm ô hạng mục mới hiện quy trình + ảnh hiện trường của ô đó, theo công trình đang chọn.</li>
 <li><b>Đội cùng làm ở hạng mục:</b> giao một việc như <b>Kéo rải cáp quang</b> cho nhiều người thì ngay lúc chép chọn người đã hiện <b>Đội cùng làm</b> gồm đúng những người đó, giao xong dưới khung giao việc hiện từng việc kèm đội của việc đó — <b>bấm từng người để trải việc của người đó</b>, bấm lại thu lên. Chỉ giao một người thì chỉ hiện <b>một mình người đó</b>. Nhân viên đăng nhập kiểm tra được người <b>cùng đội, giống việc của mình</b> (cùng công trình, cùng hạng mục, cùng một việc) và bấm vào người đó để xem việc giống mình của họ; việc khác không giống việc của mình không hiện.</li>
+<li><b>Báo trùng việc — trùng là không cho nhập:</b> cùng một nhân viên, cùng một công trình, cùng một công việc (hoặc cùng một bước) mà việc cũ <b>chưa xong</b> thì chọn lại là máy <b>báo trùng ngay</b>, hiện việc đã giao kèm <b>Giao lúc ngày/tháng/năm · giờ:phút</b> và <b>Đã nhận lúc ngày/tháng/năm · giờ:phút</b> (chưa nhận thì ghi Chưa nhận việc), <b>không nhập/giao thêm bản trùng</b> — bấm <b>Chọn hết</b> cũng chỉ chọn các việc không trùng, việc trùng bị chặn riêng; bấm <b>Giao việc</b> mà còn việc trùng trong phần đã chọn thì cả lượt bị chặn, chưa giao việc nào. Trong khung báo trùng bấm <b>Diệt trùng — bỏ việc trùng khỏi chọn</b> để bỏ bản định giao thêm, việc đã giao giữ nguyên, rồi chốt lương lại và giao các việc còn lại. Việc <b>đã xong</b> thì giao lại được; giao cùng việc cho <b>người khác</b> là đội cùng làm, không phải trùng. Nếu dữ liệu đã có sẵn việc trùng nhau, nút <b>Vào diệt trùng việc</b> ở đầu khung Giao việc (và ở mục Tôi của quản lý) hiện số nhóm trùng; vào đó mỗi nhóm giữ 1 bản (ưu tiên bản đã nhận việc), xóa từng bản trùng hoặc diệt hết — bấm một lần để xác nhận, bấm lại mới xóa thật. <b>Phía sau mỗi việc giao</b> ở Đội cùng làm, Việc của tôi, Tiến độ và Nội bộ đều có hai mốc nhỏ thẳng cột: <b>Giao lúc…</b> và <b>Đã nhận lúc… / Chưa nhận việc</b>; nhân viên quét mặt nhận việc xong là mốc nhận tự đánh dấu đúng ngày, giờ, phút lúc nhận.</li>
 <li>Mỗi bước quy trình bình thường thun lại, rà chuột hoặc chạm mới bung. Gạt bật từng bước đã làm xong, phần trăm tiến độ tự nhảy.</li>
 <li>Cuối hạng mục là <b>nút trượt Làm lại các bước / Hoàn tất các quy trình</b>: kéo cục xanh qua lại rồi thả, hoặc bấm thẳng vào bên cần — trượt tới <b>Hoàn tất các quy trình</b> để lên 100%, trượt về <b>Làm lại các bước</b> để đưa về đầu.</li>
 <li>Bước đang sáng có nút <b>Ảnh hiện trường</b>: thanh kéo <b>Chụp ảnh / Tải lên</b> ngay giữa khung hình. Chụp ảnh thì máy quét độ rõ, ảnh rõ tự chụp trong 10 giây; quá hạn giữ yên tay, đưa máy ra vào rồi nhấn chụp. Dưới ô ảnh báo xanh thành công hoặc đỏ chưa được kèm nút làm lại; xem ảnh phóng to kéo qua lại được.</li>
-<li><b>Quản lý toàn quyền giao việc</b> — phải đăng nhập quản lý Đặng Hoài Thuận mới hiện khung giao việc và sửa được công trình, hạng mục, nhân sự, kho, đơn giá, bảng lương. Nhân viên đăng nhập chỉ xem việc quản lý đã giao cho mình và kiểm tra người cùng đội, giống việc của mình ở hạng mục, nhận việc bằng quét mặt, xin hỗ trợ, xin cấp thêm / thay đổi vật tư, xem bảng lương của mình và xin ứng lương; nhân viên không giao việc, không sửa kho hay lương được; làm xong việc của mình thì tự check <b>Đã xong</b> ở Việc của tôi / Tiến độ. <b>Quản lý giao việc thì nhân viên mới có việc.</b> Chưa giao thì khung <b>Việc của tôi</b> bên nhân viên để trống, không ghi tên nhân viên nữa vì tên đã hiện ở đầu trang. Cách giao chính: chọn <b>Công trình</b> (mục Công trình liệt kê từng hạng mục giao cho ai, tiến độ bao nhiêu) → menu <b>Giao việc</b> → bấm hạng mục (ví dụ Kéo rải cáp) → ngay trên đầu hạng mục là khung giao việc theo từng nhân sự, <b>mỗi người một khung liên tục</b> (không còn chữ Công việc giao ở ngoài vì trong thẻ từng người đã có): <b>bấm tên ai (Nguyễn Văn Việt, Lương Thanh Liêm…) thì công việc giao sổ ngay dưới tên người đó</b>, ban đầu dưới tên người đó <b>chỉ liệt kê đúng đề mục đang chọn ở trên</b> (chọn Kéo rải cáp thì chỉ có Kéo rải cáp); <b>bấm thẳng vào đề mục là chọn hết luôn</b> mọi công việc + bước của đề mục đó; <b>đã chọn hết rồi thì nút đó thành Xóa chọn, bấm lại là xóa hết chọn của đề mục đó cho nhanh (một nút hai chức năng)</b>, muốn bỏ riêng việc nào thì bỏ ô chép của việc đó; <b>nút mũi tên sổ xuống ở mép phải đề mục: bấm giữ thì sổ xuống, buông ra thun lại</b>; muốn thêm việc của đề mục khác (ví dụ Đo kiểm) thì bấm <b>Thêm công việc</b> ở dưới, danh sách trải xuống, chọn việc nào thì đề mục của việc đó <b>mọc ra thêm</b> ngay dưới và việc đó được gắn luôn, bấm đề mục mới mọc ra cũng chọn hết đề mục đó. Khối lượng riêng ngay trên hàng việc. <b>Kho theo việc</b> ngay trong thẻ từng người kèm tồn kho và hàng ngang <b>Thêm / Xóa / Sửa</b>: trong kho không có món nào thì bấm chọn dòng đó rồi <b>Xóa</b> để bỏ ra, <b>Thêm</b> để đưa món khác trong kho vào, <b>Sửa</b> để đổi số lượng; giao xong vật tư đủ tồn tự xuất cho người đó theo đúng danh sách đã sửa, thiếu ghi rõ để xin cấp thêm. Ngay kế tiếp dưới công việc + kho theo việc của chính người đó là <b>Thời gian giao việc</b> chỉ hai ô <b>Thời gian bắt đầu / Hạn kết thúc</b>, bấm ô mới sổ tờ lịch: trên cùng <b>Hôm nay / Ngày mai / Ngày kia</b> (bấm ngày nào khoảng việc nằm trọn ngày đó), rồi tờ lịch chọn ngày, dưới cùng <b>thanh kéo hai nút khoảng giờ</b> bắt đầu — kết thúc: Hôm nay nút bắt đầu khóa tại giờ hiện tại, Ngày mai / Ngày kia kéo tự do cả hai nút; bấm <b>Chốt thời gian</b>, ngay sau đó là <b>Vị trí giao việc</b> (chạm bản đồ để ghim), rồi mới tới khung <b>Lương</b> của người đang chọn để <b>Chốt lương</b>, cuối cùng mới bấm <b>Giao việc</b> ngay cuối khung của người đó; giao xong người này máy tự mở sẵn người kế tiếp (thời gian + vị trí giữ nguyên để giao tiếp cho nhanh) — người nào xong trọn người đó rồi mới tới người kế, không lộn xộn. <b>Chưa hoàn thành bước nào mà bấm Giao việc thì máy nhắc rõ còn thiếu gì</b> (chưa gắn việc, chưa chốt thời gian, chưa ghim vị trí, chưa chốt lương cho ai) và kéo tới đúng chỗ thiếu. Giao xong việc mới hiện bên nhân viên để nhận bằng quét mặt; xem người nào làm tới đâu thì qua <b>menu Tiến độ</b> trên thanh menu.</li>
+<li><b>Quản lý toàn quyền giao việc</b> — phải đăng nhập quản lý Đặng Hoài Thuận mới hiện khung giao việc và sửa được công trình, hạng mục, nhân sự, kho, đơn giá, bảng lương. Nhân viên đăng nhập chỉ xem việc quản lý đã giao cho mình và kiểm tra người cùng đội, giống việc của mình ở hạng mục, nhận việc bằng quét mặt, xin hỗ trợ, xin cấp thêm / thay đổi vật tư, xem bảng lương của mình và xin ứng lương; nhân viên không giao việc, không sửa kho hay lương được; làm xong việc của mình thì tự check <b>Đã xong</b> ở Việc của tôi / Tiến độ. <b>Quản lý giao việc thì nhân viên mới có việc.</b> Chưa giao thì khung <b>Việc của tôi</b> bên nhân viên để trống, không ghi tên nhân viên nữa vì tên đã hiện ở đầu trang. Cách giao chính: chọn <b>Công trình</b> (mục Công trình liệt kê từng hạng mục giao cho ai, tiến độ bao nhiêu) → menu <b>Giao việc</b> → bấm hạng mục (ví dụ Kéo rải cáp) → ngay trên đầu hạng mục là khung giao việc theo từng nhân sự, <b>mỗi người một khung liên tục</b> (không còn chữ Công việc giao ở ngoài vì trong thẻ từng người đã có): <b>bấm tên ai (Nguyễn Văn Việt, Lương Thanh Liêm…) thì công việc giao sổ ngay dưới tên người đó</b>, ban đầu dưới tên người đó <b>chỉ liệt kê đúng đề mục đang chọn ở trên</b> (chọn Kéo rải cáp thì chỉ có Kéo rải cáp); <b>bấm thẳng vào đề mục là chọn hết luôn</b> mọi công việc + bước của đề mục đó; <b>đã chọn hết rồi thì nút đó thành Xóa chọn, bấm lại là xóa hết chọn của đề mục đó cho nhanh (một nút hai chức năng)</b>, muốn bỏ riêng việc nào thì bỏ ô chép của việc đó; <b>nút mũi tên sổ xuống ở mép phải đề mục: bấm giữ thì sổ xuống, buông ra thun lại</b>; muốn thêm việc của đề mục khác (ví dụ Đo kiểm) thì bấm <b>Thêm công việc</b> ở dưới, danh sách trải xuống, chọn việc nào thì đề mục của việc đó <b>mọc ra thêm</b> ngay dưới và việc đó được gắn luôn, bấm đề mục mới mọc ra cũng chọn hết đề mục đó. Khối lượng riêng ngay trên hàng việc. <b>Kho theo việc</b> ngay trong thẻ từng người kèm tồn kho và hàng ngang <b>Thêm / Xóa / Sửa</b>: trong kho không có món nào thì bấm chọn dòng đó rồi <b>Xóa</b> để bỏ ra, <b>Thêm</b> để đưa món khác trong kho vào, <b>Sửa</b> để đổi số lượng; giao xong vật tư đủ tồn tự xuất cho người đó theo đúng danh sách đã sửa, thiếu ghi rõ để xin cấp thêm. Ngay kế tiếp dưới công việc + kho theo việc của chính người đó là <b>Thời gian giao việc</b> chỉ hai ô <b>Thời gian bắt đầu / Hạn kết thúc</b>, bấm ô mới sổ tờ lịch: trên cùng <b>Hôm nay / Ngày mai / Ngày kia</b> (bấm ngày nào khoảng việc nằm trọn ngày đó), rồi tờ lịch chọn ngày, dưới cùng <b>thanh kéo hai nút khoảng giờ</b> bắt đầu — kết thúc: Hôm nay nút bắt đầu khóa tại giờ hiện tại, Ngày mai / Ngày kia kéo tự do cả hai nút; bấm <b>Chốt thời gian</b>, ngay sau đó là <b>Vị trí giao việc</b> (chạm bản đồ để ghim), rồi mới tới khung <b>Lương</b> của người đang chọn để <b>Chốt lương</b>, cuối cùng mới bấm <b>Giao việc</b> ngay cuối khung của người đó; giao xong người này máy tự mở sẵn người kế tiếp (thời gian + vị trí giữ nguyên để giao tiếp cho nhanh) — người nào xong trọn người đó rồi mới tới người kế, không lộn xộn. <b>Chưa hoàn thành bước nào mà bấm Giao việc thì máy nhắc rõ còn thiếu gì</b> (chưa gắn việc, chưa chốt thời gian, chưa ghim vị trí, chưa chốt lương cho ai) và kéo tới đúng chỗ thiếu. <b>Đã chọn việc, chốt thời gian, ghim vị trí, chốt lương rồi thì việc đã chọn được giữ nguyên, bấm Giao việc là giao luôn, không phải chọn lại việc.</b> Giao xong việc mới hiện bên nhân viên để nhận bằng quét mặt; xem người nào làm tới đâu thì qua <b>menu Tiến độ</b> trên thanh menu.</li>
 <li><b>Thời gian bắt đầu / Hạn kết thúc</b> trong khung Thời gian giao việc: bấm ô mở tờ lịch <b>Hôm nay / Ngày mai / Ngày kia</b> + thanh kéo hai nút khoảng giờ; hôm nay nút bắt đầu khóa cứng giờ hiện tại, đầu kéo có icon ổ khóa, không kéo lùi được.</li>
 <li><b>Vị trí giao việc</b> nằm ngay sau <b>Thời gian giao việc</b>, trước <b>Lương</b>: chạm bản đồ tự định vị/ghim, chạm lại dời ghim, địa chỉ sửa lại được. Chưa ghim vị trí thì chưa chốt lương / giao việc được, máy sẽ nhắc còn thiếu vị trí.</li>
 <li><b>Lương khoán và thưởng chỉ quản lý đặt</b> — nhân viên không giao việc, không đặt lương khoán, không tự chia tiền khoán hỗ trợ và không đặt thưởng. Phía nhân viên (thẻ nhân sự, mục Tôi, việc của nhân viên) không hiện khung đặt chế độ lương / tiền khoán; nhân viên chỉ xem bảng lương của mình và xin ứng lương. Thưởng từng nhân viên quản lý đặt ở <b>Nội bộ → Bảng lương</b>; chia tiền khoán hỗ trợ quản lý chốt ở chuông khi xử lý xin hỗ trợ. Quản lý gạt <b>Lương khoán – Lương tháng</b> và <b>Một ngày – Một gói</b> ngay khung Lương sau Vị trí giao việc, theo đúng người đang chọn (ví dụ anh Việt): lương tháng tự tính; lương khoán theo ngày thì máy tính số ngày từ khoảng thời gian đã kéo (8 giờ = 1 ngày) nhân tiền một ngày, khoán một gói thì trọn gói, gõ số tiền kèm tăng giảm, để trống thì tự tính theo khối lượng × đơn giá; <b>Chốt lương</b> xong nút <b>Giao việc</b> ngay dưới lương trong khung của người đó mới giao được cho người đó, tiền khoán đã chốt chia đều cho các việc của người đó để bảng lương cộng đúng tổng.</li>
@@ -3094,6 +3176,24 @@ body.app .sa-person-body{grid-template-columns:minmax(0,1fr)}
   </div>
 </div>
 
+<div class="overlay" id="dupOverlay" role="dialog" aria-modal="true" aria-labelledby="dupTitle" aria-describedby="dupSub">
+  <div class="modal dup-modal">
+    <div class="dup-head">
+      <span class="dup-ic" id="dupIcon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 2.5 20h19L12 3z"/><path d="M12 10v4.5M12 17.5h.01"/></svg></span>
+      <div class="dup-head-tx">
+        <div class="dup-title-row"><h3 id="dupTitle">Báo trùng việc</h3><span class="dup-count" id="dupCount"></span></div>
+        <p class="dup-sub" id="dupSub" role="status"></p>
+      </div>
+    </div>
+    <div class="dup-rule" id="dupRule"></div>
+    <div id="dupBody"></div>
+    <div class="row dup-actions">
+      <button type="button" class="btn btn-o" id="dupClose">Quay lại sửa</button>
+      <button type="button" class="btn btn-danger" id="dupKill">Diệt trùng</button>
+    </div>
+  </div>
+</div>
+
 <input type="file" id="photoCam" accept="image/*" capture="environment" class="hidden">
 <input type="file" id="photoUp" accept="image/*" multiple class="hidden">
 <input type="file" id="personPhoto" accept="image/*" class="hidden">
@@ -3512,6 +3612,7 @@ function seedJob(id,person,project,stage,catKey,label,type,qty,unit,startOff,sta
   assignText:seedDT(startOff-1,"16:30"),loc:loc,
   lat:project==="A"?9.93412:9.95148,lng:project==="A"?106.34521:106.33486,
   done:state==="done",received:state!=="wait",receivedAt:state==="wait"?"":startTime,
+  receivedDate:state==="wait"?"":seedDay(startOff),receivedText:state==="wait"?"":seedDT(startOff,startTime),
   assignedBy:MANAGER_NAME,label:label,hours:8,catKey:catKey,
   khoan:pay==="khoan"?khoan:0,payMode:pay,khoanUnit:"goi",
   khoanAmount:pay==="khoan"?khoan:0,kit:kit||[]};
@@ -3908,6 +4009,8 @@ function renderToi(){
     ].concat(pkLow?[[pkLow,"sắp hết",1]]:[]))
    +acts
    +'<button class="btn btn-b btn-sm" data-toi-act="internal">'+IC.clip+'Nội bộ quản lý</button>'
+   +'<button class="btn '+(dupGroups().length?"btn-danger-o":"btn-o")+' btn-sm" data-toi-act="dup">'+IC.layers
+   +(dupGroups().length?("Vào diệt trùng việc ("+dupGroups().length+" nhóm)"):"Kiểm tra trùng việc")+'</button>'
    +'<button class="btn btn-o btn-sm" data-toi-act="bell">'+IC.help+'Duyệt yêu cầu ('+(materialRequests.filter(function(r){return r.status==="pending"}).length+salaryAdvances.filter(function(r){return r.status==="pending"}).length)+')</button>'
    +'<button class="btn btn-o btn-sm" data-toi-act="guide">'+IC.book+'Hướng dẫn</button>'
    +'<button class="btn btn-o btn-sm" data-toi-act="jobs">'+IC.send+'Giao việc</button>'
@@ -3954,6 +4057,7 @@ function renderToi(){
    else if(a==="jobs")goTo("giaoviec");
    else if(a==="kho")goTo("kho");
    else if(a==="internal"){goTo("giaoviec");showSub(true)}
+   else if(a==="dup")openDupScan();
    else if(a==="guide")goTo("huongdan");
   });
  });
@@ -4043,6 +4147,33 @@ function saPersonDraft(id){
  if(stageAssign.stageId)d.visibleGroups[stageAssign.stageId]=true;
  return d;
 }
+/* Ghi nho viec da chon cua tung nguoi: da chon viec, chot thoi gian,
+   ghim vi tri, chot luong xong thi bam Giao viec phai giao dung viec
+   do, khong bao chon lai viec. Ban ghi nho nay chi dung de khoi phuc
+   khi ban nhap bi trong ma luong da chot (salaryDone) — xoa chon
+   chu dong thi salaryDone tat, khong tu khoi phuc. */
+function saRememberJobs(d){
+ if(d&&(d.jobs.length||d.steps.length))
+  d.remembered={jobs:d.jobs.slice(),steps:d.steps.slice(),
+   qtys:JSON.parse(JSON.stringify(d.qtys||{}))};
+}
+function saRestoreJobs(d){
+ if(!d||d.jobs.length||d.steps.length||!d.salaryDone||!d.remembered)return false;
+ if(!d.remembered.jobs.length&&!d.remembered.steps.length)return false;
+ d.jobs=d.remembered.jobs.slice();
+ d.steps=d.remembered.steps.slice();
+ d.qtys=JSON.parse(JSON.stringify(d.remembered.qtys||{}));
+ d.jobs.forEach(function(k){
+  var c=catByKey(k);
+  if(c)d.visibleGroups[c.stage]=true;
+ });
+ d.steps.forEach(function(k){d.visibleGroups[k.split(":")[0]]=true});
+ return true;
+}
+/* Chan bam Giao viec hai lan lien tiep: giao xong nguoi nay may mo
+   san nguoi ke tiep, cham trung lan hai vao nut Giao viec cua nguoi
+   ke tiep (chua chon viec) se bao chon viec oan. */
+var saAssignBusyUntil=0;
 function saSyncLegacy(){
  var assigned=[],jobs=[],steps=[],qtys={};
  people.forEach(function(x){
@@ -4111,30 +4242,48 @@ function jobListHTML(personId){
   var total=items.length+st.steps.length;
   var picked=items.filter(function(c){return d.jobs.indexOf(c.key)>=0}).length
    +st.steps.filter(function(_,i){return d.steps.indexOf(st.id+":"+i)>=0}).length;
-  var all=total>0&&picked===total;
+  var itemDups=items.map(function(c){return dupCandidate(personId,"job",c.key,c.label,c.stage)});
+  var stepDups=st.steps.map(function(step,i){
+   return dupCandidate(personId,"step",st.id+":"+i,"Bước "+(i+1)+": "+step[0],st.id)});
+  var dupCount=itemDups.concat(stepDups).filter(function(x){return x.existing.length}).length;
+  var selectable=items.filter(function(c,i){return !itemDups[i].existing.length}).length
+   +st.steps.filter(function(_,i){return !stepDups[i].existing.length}).length;
+  var all=selectable>0
+   &&items.every(function(c,i){return itemDups[i].existing.length?d.jobs.indexOf(c.key)<0:d.jobs.indexOf(c.key)>=0})
+   &&st.steps.every(function(_,i){return stepDups[i].existing.length?d.steps.indexOf(st.id+":"+i)<0:d.steps.indexOf(st.id+":"+i)>=0});
   var head='<div class="job-group-head'+(all?" all":(picked?" part":""))+'">'
    +'<button type="button" class="job-group-main" data-sa-group-all="'+personId+':'+st.id+'" aria-pressed="'+all+'" aria-label="Đề mục '+esc(st.name)+' của '+(person?esc(person.name):"nhân viên")+(all?' — đã chọn hết, bấm lại để xóa chọn hết '+total+' công việc và bước của đề mục này':' — bấm vào đề mục để chọn hết '+total+' công việc và bước của đề mục này')+'">'
    +'<span class="check-box" aria-hidden="true">'+IC.check+'</span>'
    +'<span class="jg-tx">'+esc(st.name)+'</span>'
    +(picked?'<span class="pd-count">'+picked+'/'+total+' việc</span>':"")
+   +(dupCount?'<span class="dup-tag">'+dupCount+' trùng</span>':"")
    +'<span class="jg-pick">'+(all?"Xóa chọn":"Chọn hết")+'</span></button>'
    +'<button type="button" class="job-group-toggle" data-sa-group="'+personId+':'+st.id+'" aria-expanded="'+open+'" aria-label="Bấm giữ để sổ xuống đề mục '+esc(st.name)+', buông ra thun lại">'+chev+'</button></div>';
   if(!open)return head;
-  var jobRows=items.map(function(c){
+  var jobRows=items.map(function(c,ci){
    var on=d.jobs.indexOf(c.key)>=0;
+   var dup=itemDups[ci].existing.length>0;
    var qty=d.qtys[c.key]!=null?d.qtys[c.key]:defaultQtyFor(c);
-   return '<div class="job-row'+(on?" on":"")+'" data-sa-job="'+c.key+'" data-sa-job-person="'+personId+'" role="checkbox" tabindex="0" aria-checked="'+on+'" aria-label="'+(on?"Bỏ giao việc ":"Giao việc ")+esc(c.label)+(person?" cho "+esc(person.name):"")+'">'
+   return '<div class="job-row'+(on?" on":"")+(dup?" dup":"")+'" data-sa-job="'+c.key+'" data-sa-job-person="'+personId+'" role="checkbox" tabindex="0" aria-checked="'+on+'" aria-label="'
+    +(dup&&!on?("Báo trùng việc "+esc(c.label)+" — "+(person?esc(person.name):"nhân viên")+" đã có việc này chưa xong, không nhập thêm được, bấm để xem báo trùng")
+      :((on?"Bỏ giao việc ":"Giao việc ")+esc(c.label)+(person?" cho "+esc(person.name):"")+(dup?" — đang trùng việc đã giao, bỏ chọn để diệt trùng":"")))+'">'
     +'<span class="check-box" aria-hidden="true">'+IC.check+'</span>'
-    +'<span class="pr-tx"><b>'+esc(c.label)+'</b><small>'+esc(st.name)+(on?" · Đã gắn":"")+'</small></span>'
+    +'<span class="pr-tx"><b>'+esc(c.label)+'</b><small>'+esc(st.name)
+    +(dup?(on?" · Trùng việc đã giao — bỏ chọn để diệt trùng":" · Đã có việc này, chưa xong"):(on?" · Đã gắn":""))+'</small></span>'
     +(on?'<span class="job-qty"><input data-sa-job-qty="'+c.key+'" data-sa-qty-person="'+personId+'" inputmode="numeric" value="'+esc(qty)+'" aria-label="Khối lượng '+esc(c.label)+(person?" của "+esc(person.name):"")+'"><small>'+esc(c.unit)+'</small></span>'
-        :'<span class="pr-state">Chưa giao</span>')
+        :(dup?'<span class="dup-tag">Trùng</span>':'<span class="pr-state">Chưa giao</span>'))
+    +(on&&dup?'<span class="dup-tag">Trùng</span>':"")
     +'</div>'}).join("");
   var stepRows=st.steps.map(function(step,i){
    var key=st.id+":"+i,on=d.steps.indexOf(key)>=0;
-   return '<div class="job-row step-row'+(on?" on":"")+'" data-sa-step="'+key+'" data-sa-step-person="'+personId+'" role="checkbox" tabindex="0" aria-checked="'+on+'" aria-label="'+(on?"Bỏ giao ":"Giao ")+'bước '+(i+1)+' '+esc(step[0])+' của hạng mục '+esc(st.name)+(person?" cho "+esc(person.name):"")+'">'
+   var dup=stepDups[i].existing.length>0;
+   return '<div class="job-row step-row'+(on?" on":"")+(dup?" dup":"")+'" data-sa-step="'+key+'" data-sa-step-person="'+personId+'" role="checkbox" tabindex="0" aria-checked="'+on+'" aria-label="'
+    +(dup&&!on?("Báo trùng bước "+(i+1)+" "+esc(step[0])+" — "+(person?esc(person.name):"nhân viên")+" đã có việc này chưa xong, không nhập thêm được, bấm để xem báo trùng")
+      :((on?"Bỏ giao ":"Giao ")+"bước "+(i+1)+" "+esc(step[0])+" của hạng mục "+esc(st.name)+(person?" cho "+esc(person.name):"")+(dup?" — đang trùng việc đã giao, bỏ chọn để diệt trùng":"")))+'">'
     +'<span class="check-box" aria-hidden="true">'+IC.check+'</span>'
-    +'<span class="pr-tx"><b>Bước '+(i+1)+': '+esc(step[0])+'</b><small>'+esc(step[1])+'</small></span>'
-    +'<span class="pr-state">'+(on?"Đã gắn":"Chưa giao")+'</span>'
+    +'<span class="pr-tx"><b>Bước '+(i+1)+': '+esc(step[0])+'</b><small>'+esc(step[1])
+    +(dup?(on?" · Trùng việc đã giao — bỏ chọn để diệt trùng":" · Đã có việc này, chưa xong"):"")+'</small></span>'
+    +(dup?'<span class="dup-tag">Trùng</span>':'<span class="pr-state">'+(on?"Đã gắn":"Chưa giao")+'</span>')
     +'</div>'}).join("");
   return head+jobRows+stepRows;
  }).join("");
@@ -4151,9 +4300,14 @@ function jobListHTML(personId){
      return '<div class="add-job-stage">'+esc(st.name)+'</div>'
       +items.map(function(c){
         var on=d.jobs.indexOf(c.key)>=0;
-        return '<button type="button" class="add-job-row'+(on?" on":"")+'" data-sa-add-job="'+c.key+'" data-sa-add-person="'+personId+'" aria-label="Thêm công việc '+esc(c.label)+' cho '+(person?esc(person.name):"nhân viên")+'">'
-         +'<span class="tx"><b>'+esc(c.label)+'</b><small>'+esc(st.name)+(on?" · Đã gắn":" · bấm để mọc ra ở dưới")+'</small></span>'
-         +'<span class="plus" aria-hidden="true">'+(on?IC.check:IC.plus)+'</span></button>';
+        var dup=dupCandidate(personId,"job",c.key,c.label,c.stage).existing.length>0;
+        return '<button type="button" class="add-job-row'+(on?" on":"")+(dup?" dup":"")+'" data-sa-add-job="'+c.key+'" data-sa-add-person="'+personId+'" aria-label="'
+         +(dup&&!on?("Báo trùng việc "+esc(c.label)+" — không nhập thêm được, bấm để xem báo trùng")
+           :("Thêm công việc "+esc(c.label)+" cho "+(person?esc(person.name):"nhân viên")))+'">'
+         +'<span class="tx"><b>'+esc(c.label)+'</b><small>'+esc(st.name)
+         +(dup?(on?" · Trùng việc đã giao":" · Trùng — đã có việc này, chưa xong"):(on?" · Đã gắn":" · bấm để mọc ra ở dưới"))+'</small></span>'
+         +(dup&&!on?'<span class="dup-tag">Trùng</span>':'<span class="plus" aria-hidden="true">'+(on?IC.check:IC.plus)+'</span>')
+         +'</button>';
        }).join("");
     }).join("")
    +'</div>';
@@ -4516,6 +4670,351 @@ function saJobIdentity(j){
 function saJobStatusShort(j){
  return j.done?"Đã xong":(!j.received?"Chờ nhận":(j.help?"Xin hỗ trợ":"Đang làm"));
 }
+
+/* ===== BAO TRUNG VIEC / DIET TRUNG + MOC GIAO - NHAN =====
+   Trung viec = cung nhan vien + cung cong trinh + cung mot cong
+   viec (hoac cung mot buoc) ma viec cu CHUA xong. Trung thi bao
+   ngay luc chon va luc bam Giao viec, khong cho nhap/giao them ban
+   trung. Viec da xong la lich su, giao lai duoc. Giao cho nguoi
+   khac cung viec do la doi cung lam, khong phai trung. Ban da giao
+   san ma trung nhau thi vao "Diet trung" giu 1 ban, xoa ban thua.
+   Sau moi viec giao ghi ro: Giao luc ngay/thang/nam gio:phut va
+   Da nhan luc ngay/thang/nam gio:phut (chua nhan thi ghi Chua nhan). */
+function dupNorm(t){return String(t||"").trim().toLowerCase().replace(/\s+/g," ")}
+function dupStampNorm(t){
+ return String(t||"").trim().replace(/^(\d{2}\/\d{2}\/\d{4})\s+(\d{2}:\d{2})$/,"$1 · $2");
+}
+function jobAssignStampText(j){
+ return j&&j.assignText?("Giao lúc "+dupStampNorm(j.assignText)):"Chưa ghi thời gian giao";
+}
+function jobReceivedStampText(j){
+ if(!j||!j.received)return "Chưa nhận việc";
+ if(j.receivedText)return "Đã nhận lúc "+dupStampNorm(j.receivedText);
+ if(j.receivedDate&&j.receivedAt)return "Đã nhận lúc "+fmtDateVN(j.receivedDate)+" · "+j.receivedAt;
+ if(j.receivedAt)return "Đã nhận lúc "+j.receivedAt;
+ return "Đã nhận việc";
+}
+function jobStampsHTML(j){
+ var received=!!(j&&j.received);
+ return '<span class="job-stamps">'
+  +'<span class="stamp assign">'+IC.send+'<b>'+esc(jobAssignStampText(j))+'</b></span>'
+  +'<span class="stamp '+(received?"received":"waiting")+'">'+(received?IC.check:IC.face)
+  +'<b>'+esc(jobReceivedStampText(j))+'</b></span></span>';
+}
+function dupIdentityOfJob(j){
+ if(j.catKey)return "cat:"+j.catKey;
+ var byLabel=JOBCAT.filter(function(c){return dupNorm(c.label)===dupNorm(j.label)})[0];
+ if(byLabel)return "cat:"+byLabel.key;
+ return "label:"+(j.stage||"")+":"+dupNorm(j.label||"Công việc");
+}
+function dupIdentityOfCandidate(kind,key,label,stage){
+ if(kind==="job")return "cat:"+key;
+ return "label:"+(stage||String(key||"").split(":")[0])+":"+dupNorm(label);
+}
+function dupExisting(personId,projectId,identity){
+ return jobs.filter(function(j){
+  return !j.done&&j.person===personId&&(j.project||"A")===projectId
+   &&dupIdentityOfJob(j)===identity;
+ });
+}
+function dupCandidate(personId,kind,key,label,stage){
+ var identity=dupIdentityOfCandidate(kind,key,label,stage);
+ return {kind:kind,key:key,label:label,stage:stage||String(key||"").split(":")[0],
+  identity:identity,existing:dupExisting(personId,curProjectId(),identity)};
+}
+function dupForCat(personId,c){
+ if(c.key&&c.key.indexOf("step:")===0){
+  var stepKey=c.key.slice(5);
+  return dupCandidate(personId,"step",stepKey,c.label,c.stage);
+ }
+ return dupCandidate(personId,"job",c.key,c.label,c.stage);
+}
+function dupKeepOrder(a,b){
+ if(!!b.received!==!!a.received)return b.received?1:-1;
+ if(!!b.help!==!!a.help)return b.help?1:-1;
+ var da=(a.due||"9999-99-99")+(a.dueTime||""),db=(b.due||"9999-99-99")+(b.dueTime||"");
+ if(da!==db)return da<db?-1:1;
+ return (a.id||0)-(b.id||0);
+}
+function dupGroups(){
+ var map={},groups=[];
+ jobs.forEach(function(j){
+  if(j.done)return;
+  var key=j.person+"|"+(j.project||"A")+"|"+dupIdentityOfJob(j);
+  if(!map[key]){
+   map[key]={key:key,personId:j.person,project:j.project||"A",
+    label:j.label||"Công việc",stage:j.stage,jobs:[]};
+   groups.push(map[key]);
+  }
+  map[key].jobs.push(j);
+ });
+ groups=groups.filter(function(g){return g.jobs.length>1});
+ groups.forEach(function(g){g.jobs.sort(dupKeepOrder);g.label=g.jobs[0].label||g.label});
+ groups.sort(function(a,b){
+  var pa=personById(a.personId),pb=personById(b.personId);
+  var na=pa?pa.name:"",nb=pb?pb.name:"";
+  if(na!==nb)return na<nb?-1:1;
+  return a.label<b.label?-1:(a.label>b.label?1:0);
+ });
+ return groups;
+}
+function dupExtraCount(groups){
+ return groups.reduce(function(n,g){return n+g.jobs.length-1},0);
+}
+function dupEntryHTML(){
+ var groups=dupGroups(),extra=dupExtraCount(groups);
+ return '<div class="dup-entry">'
+  +'<button type="button" class="btn '+(groups.length?"btn-danger-o":"btn-o")+'" data-dup-open '
+  +'aria-label="'+(groups.length?("Vào diệt trùng việc — đang có "+groups.length+" nhóm việc trùng"):("Kiểm tra trùng việc"))+'">'
+  +IC.layers+(groups.length?"Vào diệt trùng việc":"Kiểm tra trùng việc")
+  +'<span class="dup-count'+(groups.length?"":" ok")+'">'
+  +(groups.length?(groups.length+" nhóm · "+extra+" bản trùng"):"Không trùng")+'</span></button>'
+  +'<span class="dup-entry-note">Trùng việc chưa xong là báo ngay, không cho nhập thêm.</span></div>';
+}
+function bindDupEntry(root){
+ $$("[data-dup-open]",root||document).forEach(function(b){
+  b.addEventListener("click",function(){openDupScan()});
+ });
+}
+var dupMode="scan",dupPending=null,dupArmKey="";
+function dupPersonName(id){
+ var p=personById(id);return p?p.name:"Nhân viên";
+}
+function dupJobSmall(j){
+ var st=stageById(j.stage);
+ return esc(khoProjectLabel(j.project||"A"))+(st?" · "+esc(st.name):"")
+  +(j.qty!=null?" · "+num(j.qty)+" "+esc(j.unit||""):"")
+  +(j.startText?" · bắt đầu "+esc(dupStampNorm(j.startText)):"")
+  +(j.due?" · hạn "+fmtDateVN(j.due)+(j.dueTime?" · "+esc(j.dueTime):""):"")
+  +(j.loc?" · "+esc(j.loc):"");
+}
+function dupCopyHTML(j,badge,badgeOk,actionHTML){
+ return '<div class="dup-copy"><div class="dup-copy-main">'
+  +'<b>'+esc(j.label||"Công việc")+" "+num(j.qty||0)+" "+esc(j.unit||"")+'</b>'
+  +'<small>'+dupJobSmall(j)+" · "+esc(saJobStatusShort(j))+'</small>'
+  +jobStampsHTML(j)+'</div>'
+  +'<div class="dup-copy-act"><span class="dup-badge'+(badgeOk?" ok":"")+'">'+esc(badge)+'</span>'
+  +(actionHTML||"")+'</div></div>';
+}
+function dupSetHead(title,count,countOk,sub,rule,isOk){
+ $("#dupTitle").textContent=title;
+ var c=$("#dupCount");c.textContent=count;c.className="dup-count"+(countOk?" ok":"");
+ $("#dupSub").textContent=sub;
+ $("#dupRule").textContent=rule;
+ $("#dupIcon").className="dup-ic"+(isOk?" ok":"");
+}
+function dupShow(armKey){
+ $("#dupOverlay").classList.add("open");
+ var kill=$("#dupKill");
+ var target=armKey?document.querySelector('[data-dup-arm="'+armKey+'"]'):null;
+ if(!target)target=kill&&!kill.classList.contains("hidden")?kill:$("#dupClose");
+ if(target)setTimeout(function(){try{target.focus({preventScroll:true})}catch(e){target.focus()}},40);
+}
+function closeDup(){
+ $("#dupOverlay").classList.remove("open");
+ dupPending=null;dupArmKey="";
+}
+function openDupPending(personId,items,source){
+ if(!items||!items.length)return false;
+ dupMode="pending";dupArmKey="";
+ dupPending={personId:personId,items:items,source:source||"pick"};
+ renderDupPending();dupShow();
+ toast("Báo trùng việc — không cho nhập thêm bản trùng");
+ return true;
+}
+function renderDupPending(){
+ var personId=dupPending.personId,items=dupPending.items;
+ dupSetHead("Báo trùng việc — không cho nhập",
+  items.length+" việc trùng",false,
+  dupPersonName(personId)+" đã có việc này ở "+khoProjectLabel(curProjectId())
+   +", việc cũ chưa xong nên bản định giao thêm bị chặn nhập.",
+  "Trùng = cùng nhân viên + cùng công trình + cùng công việc, việc cũ chưa xong. "
+   +"Việc đã xong thì giao lại được. Diệt trùng là bỏ việc trùng khỏi phần đang chọn; việc đã giao giữ nguyên.",
+  false);
+ $("#dupBody").innerHTML='<div class="dup-list">'+items.map(function(it){
+  var st=stageById(it.stage);
+  var existing=it.existing.map(function(j){
+   return dupCopyHTML(j,"Đã giao · giữ nguyên",true,"");
+  }).join("");
+  var planned='<div class="dup-copy"><div class="dup-copy-main">'
+   +'<b>'+esc(it.label)+'</b><small>Bản định giao thêm cho '+esc(dupPersonName(personId))
+   +' · chưa được nhập vào danh sách việc</small>'
+   +'<span class="job-stamps"><span class="stamp waiting">'+IC.send+'<b>Chưa giao — bị chặn trùng</b></span>'
+   +'<span class="stamp waiting">'+IC.face+'<b>Chưa nhận việc</b></span></span></div>'
+   +'<div class="dup-copy-act"><span class="dup-badge">Trùng · chặn nhập</span></div></div>';
+  var scanBtn=it.existing.length>1
+   ?'<div class="dup-group-foot"><button type="button" class="btn btn-danger-o" data-dup-scan>'
+     +IC.layers+'Việc đã giao cũng trùng '+it.existing.length+' bản — vào diệt trùng</button></div>'
+   :"";
+  return '<div class="dup-group"><div class="dup-group-head"><span class="tx">'
+   +'<b>'+esc(it.label)+'</b><small>'+esc(dupPersonName(personId))+" · "
+   +esc(khoProjectLabel(curProjectId()))+(st?" · "+esc(st.name):"")+'</small></span>'
+   +'<span class="dup-badge">Không nhập</span></div>'
+   +existing+planned+scanBtn+'</div>';
+ }).join("")+'</div>';
+ var kill=$("#dupKill"),close=$("#dupClose");
+ kill.classList.remove("hidden","armed");
+ kill.textContent="Diệt trùng — bỏ việc trùng khỏi chọn";
+ close.textContent="Quay lại sửa";
+}
+function openDupScan(){
+ if(!requireManager())return;
+ dupMode="scan";dupPending=null;dupArmKey="";
+ renderDupScan();dupShow();
+}
+function renderDupScan(){
+ var groups=dupGroups(),extra=dupExtraCount(groups);
+ dupSetHead(groups.length?"Diệt trùng việc":"Kiểm tra trùng việc",
+  groups.length?(groups.length+" nhóm · "+extra+" bản trùng"):"Không trùng",
+  !groups.length,
+  groups.length
+   ?"Có việc cùng nhân viên, cùng công trình, cùng công việc mà chưa xong đang trùng nhau."
+   :"Không có việc chưa xong nào bị trùng.",
+  "Giữ 1 bản mỗi việc, ưu tiên bản đã nhận việc; xóa các bản trùng còn lại. "
+   +"Việc đã xong là lịch sử nên không diệt. Bấm diệt/xóa một lần để xác nhận, bấm lại mới xóa thật.",
+  !groups.length);
+ if(!groups.length){
+  $("#dupBody").innerHTML='<div class="dup-ok"><b>Không có việc trùng ✓</b>'
+   +'<p>Giao việc mới mà trùng việc chưa xong của cùng nhân viên ở cùng công trình, '
+   +'máy sẽ báo trùng ngay và không cho nhập thêm.</p></div>';
+ }else{
+  $("#dupBody").innerHTML='<div class="dup-list">'+groups.map(function(g){
+   var st=stageById(g.stage),keep=g.jobs[0];
+   var copies=g.jobs.map(function(j,i){
+    if(i===0)return dupCopyHTML(j,"Giữ lại bản này",true,"");
+    var armKey="copy:"+j.id,armed=dupArmKey===armKey;
+    return dupCopyHTML(j,"Bản trùng",false,
+     '<button type="button" class="btn btn-danger-o'+(armed?" armed":"")+'" data-dup-del-copy="'+j.id
+     +'" data-dup-keep="'+keep.id+'" data-dup-arm="'+armKey+'" aria-label="'
+     +(armed?"Bấm lại để xóa thật bản trùng ":"Xóa bản trùng ")+esc(j.label||"công việc")+'">'
+     +IC.trash+(armed?"Bấm lại để xóa thật":"Xóa bản này")+'</button>');
+   }).join("");
+   var gArmKey="group:"+encodeURIComponent(g.key),gArmed=dupArmKey===gArmKey;
+   return '<div class="dup-group"><div class="dup-group-head"><span class="tx">'
+    +'<b>'+esc(g.label)+'</b><small>'+esc(dupPersonName(g.personId))+" · "
+    +esc(khoProjectLabel(g.project))+(st?" · "+esc(st.name):"")+'</small></span>'
+    +'<span class="dup-badge">'+g.jobs.length+' bản trùng</span></div>'
+    +copies
+    +'<div class="dup-group-foot"><button type="button" class="btn btn-danger-o'+(gArmed?" armed":"")
+    +'" data-dup-del-group="'+esc(encodeURIComponent(g.key))+'" data-dup-arm="'+gArmKey+'">'
+    +IC.trash+(gArmed?"Bấm lại để diệt thật":("Diệt trùng nhóm này — giữ 1, xóa "+(g.jobs.length-1)))+'</button></div>'
+    +'</div>';
+  }).join("")+'</div>';
+ }
+ var kill=$("#dupKill"),close=$("#dupClose");
+ close.textContent="Đóng";
+ if(groups.length){
+  var armed=dupArmKey==="all";
+  kill.classList.remove("hidden");
+  kill.classList.toggle("armed",armed);
+  kill.setAttribute("data-dup-arm","all");
+  kill.textContent=armed?"Bấm lại để diệt hết thật"
+   :("Diệt hết trùng — giữ 1 bản mỗi việc, xóa "+extra+" bản");
+ }else{
+  kill.classList.add("hidden");
+  kill.classList.remove("armed");
+ }
+}
+function dupRefreshPage(){
+ renderStages();renderDetail();renderPeople();renderSalary();renderStats();
+ if(typeof renderProgress==="function")renderProgress();
+ if(typeof renderToi==="function")renderToi();
+ if(typeof internalOpen!=="undefined"&&internalOpen&&typeof renderInternal==="function")renderInternal();
+}
+function dupDeleteJobs(ids,keepId){
+ if(!ids.length)return 0;
+ var drop={};ids.forEach(function(id){drop[id]=true});
+ var before=jobs.length;
+ jobs=jobs.filter(function(j){return !drop[j.id]});
+ if(keepId&&typeof materialRequests!=="undefined"){
+  materialRequests.forEach(function(r){if(drop[r.jobId])r.jobId=keepId});
+ }
+ return before-jobs.length;
+}
+function dupAfterDelete(n){
+ dupArmKey="";
+ dupRefreshPage();
+ renderDupScan();dupShow();
+ var groups=dupGroups();
+ toast(groups.length
+  ?("Đã diệt "+n+" bản trùng — còn "+groups.length+" nhóm trùng")
+  :("Đã diệt "+n+" bản trùng — không còn việc trùng ✓"));
+}
+function dupKillPending(){
+ if(!dupPending)return;
+ var personId=dupPending.personId,items=dupPending.items,source=dupPending.source;
+ var d=saPersonDraft(personId),removed=0;
+ items.forEach(function(it){
+  var arr=it.kind==="step"?d.steps:d.jobs;
+  var i=arr.indexOf(it.key);
+  if(i>=0){arr.splice(i,1);removed++}
+ });
+ if(d.jobs.length||d.steps.length)saRememberJobs(d);else d.remembered=null;
+ if(removed||source==="assign"||source==="group"){
+  d.salaryDone=false;stageAssign.salaryOpen=true;
+ }
+ stageAssign.openPerson=personId;
+ stageAssign.missing=[];stageAssign.missingPerson=null;
+ saSyncLegacy();
+ closeDup();
+ renderDetail();renderPeople();
+ var head=document.querySelector('[data-sa-person-head="'+personId+'"]');
+ if(head)head.scrollIntoView({behavior:"smooth",block:"start"});
+ toast(removed
+  ?("Đã diệt trùng — bỏ "+removed+" việc trùng khỏi chọn của "+dupPersonName(personId)
+    +". Việc đã giao giữ nguyên; chốt lương lại rồi giao các việc còn lại nhé")
+  :("Đã diệt trùng — không nhập việc trùng cho "+dupPersonName(personId)
+    +". Việc đã giao giữ nguyên"));
+}
+$("#dupClose").addEventListener("click",function(){
+ var personId=dupPending?dupPending.personId:null;
+ closeDup();
+ if(personId!=null){
+  var head=document.querySelector('[data-sa-person-head="'+personId+'"]');
+  if(head)head.scrollIntoView({behavior:"smooth",block:"start"});
+ }
+});
+$("#dupKill").addEventListener("click",function(){
+ if(dupMode==="pending"){dupKillPending();return}
+ var groups=dupGroups();
+ if(!groups.length)return;
+ if(dupArmKey!=="all"){
+  dupArmKey="all";renderDupScan();dupShow("all");return;
+ }
+ var n=0;
+ groups.forEach(function(g){
+  n+=dupDeleteJobs(g.jobs.slice(1).map(function(j){return j.id}),g.jobs[0].id);
+ });
+ dupAfterDelete(n);
+});
+$("#dupBody").addEventListener("click",function(e){
+ var scan=e.target.closest?e.target.closest("[data-dup-scan]"):null;
+ if(scan){openDupScan();return}
+ var copyBtn=e.target.closest?e.target.closest("[data-dup-del-copy]"):null;
+ if(copyBtn){
+  var armKey=copyBtn.getAttribute("data-dup-arm");
+  if(dupArmKey!==armKey){dupArmKey=armKey;renderDupScan();dupShow(armKey);return}
+  var n=dupDeleteJobs([Number(copyBtn.getAttribute("data-dup-del-copy"))],
+   Number(copyBtn.getAttribute("data-dup-keep")));
+  dupAfterDelete(n);return;
+ }
+ var groupBtn=e.target.closest?e.target.closest("[data-dup-del-group]"):null;
+ if(groupBtn){
+  var gArmKey=groupBtn.getAttribute("data-dup-arm");
+  if(dupArmKey!==gArmKey){dupArmKey=gArmKey;renderDupScan();dupShow(gArmKey);return}
+  var key=decodeURIComponent(groupBtn.getAttribute("data-dup-del-group"));
+  var g=dupGroups().filter(function(x){return x.key===key})[0];
+  if(!g){dupArmKey="";renderDupScan();return}
+  var gn=dupDeleteJobs(g.jobs.slice(1).map(function(j){return j.id}),g.jobs[0].id);
+  dupAfterDelete(gn);
+ }
+});
+$("#dupOverlay").addEventListener("click",function(e){
+ if(e.target===this)closeDup();
+});
+document.addEventListener("keydown",function(e){
+ if(e.key==="Escape"&&$("#dupOverlay").classList.contains("open"))closeDup();
+});
 function saTeamJobHTML(s,j){
  var pill=j.done?" ok":((j.help&&!j.done)?" bad":"");
  return '<div class="team-job"><span class="ic">'+IC[s.icon]+'</span>'
@@ -4523,9 +5022,9 @@ function saTeamJobHTML(s,j){
   +'<small>'+esc(curProjectName())+" · "+esc(s.name)
   +(j.startText?" · bắt đầu "+esc(j.startText):"")
   +(j.due?" · kết thúc "+fmtDateVN(j.due)+(j.dueTime?" "+esc(j.dueTime):""):"")
-  +" · "+(j.done?"Đã hoàn thành":(!j.received?"Quản lý "+esc(j.assignedBy||MANAGER_NAME)+" đã giao · chờ nhận việc":(j.help?"Đã nhận việc · đang xin hỗ trợ":"Đã nhận việc · đang thực hiện")))
+  +" · "+(j.done?"Đã hoàn thành":(!j.received?"Chờ nhận việc":(j.help?"Đang xin hỗ trợ":"Đang thực hiện")))
   +(kitSummaryText(j)?"<br>"+esc(kitSummaryText(j)):"")
-  +'</small></span><span class="status-pill'+pill+'">'+saJobStatusShort(j)+'</span></div>';
+  +'</small></span><span class="status-pill'+pill+'">'+saJobStatusShort(j)+'</span>'+jobStampsHTML(j)+'</div>';
 }
 function saTeamHTML(s,staff){
  var all=jobs.filter(function(j){return j.stage===s.id&&(j.project||"A")===curProjectId()});
@@ -4645,7 +5144,7 @@ function saPersonFlowHTML(x){
   +missingHTML
   +'<div class="sa-foot"><span class="sa-note" id="saNote">'
   +(count?esc(x.name)+": "+count+" việc":"Chưa gắn việc cho "+esc(x.name))+'</span>'
-  +'<button type="button" class="btn btn-b btn-assign" data-sa-add-person="'+x.id+'" aria-label="Giao việc cho '+esc(x.name)+'">'+IC.send+'Giao việc</button></div>'
+  +'<button type="button" class="btn btn-b btn-assign" data-sa-assign-person="'+x.id+'" aria-label="Giao việc cho '+esc(x.name)+'">'+IC.send+'Giao việc</button></div>'
   +'</div>';
 }
 function stageAssignHTML(s){
@@ -4683,11 +5182,13 @@ function stageAssignHTML(s){
     Thieu buoc nao bam Giao viec se nhac ro ngay khung nguoi do. */
  return '<div class="stage-assign"><h4>'+IC.send+'Giao việc — '+esc(s.name)+'</h4>'
   +'<p class="sa-sub">Mỗi người một khung liên tục: gắn việc → kho theo việc → thời gian → vị trí → lương → Giao việc. Xong người này mới tới người kế tiếp.</p>'
+  +dupEntryHTML()
   +'<div class="sa-people">'+saPeopleAssignHTML()+'</div>'
   +listHTML+'</div>';
 }
 function bindStageAssign(s){
  bindLoginPrompt($("#stageDetail"));
+ bindDupEntry($("#stageDetail"));
  var pfMapEl=$("#pfMapTap");
  if(pfMapEl){bindTapLocate(pfMapEl,function(){keepDraft();openMap()});mountAssignMap();}
  function keepDraft(){
@@ -4891,32 +5392,41 @@ function bindStageAssign(s){
    var pid=Number(parts[0]),st=stageById(parts[1]),d=saPersonDraft(pid);
    if(!st)return;
    var items=JOBCAT.filter(function(c){return c.stage===st.id});
-   var total=items.length+st.steps.length;
-   var picked=items.filter(function(c){return d.jobs.indexOf(c.key)>=0}).length
-    +st.steps.filter(function(_,i){return d.steps.indexOf(st.id+":"+i)>=0}).length;
-   var clearing=total>0&&picked===total;
+   var itemDups=items.map(function(c){return dupCandidate(pid,"job",c.key,c.label,c.stage)});
+   var stepDups=st.steps.map(function(step,i){
+    return dupCandidate(pid,"step",st.id+":"+i,"Bước "+(i+1)+": "+step[0],st.id)});
+   var selectable=items.filter(function(c,i){return !itemDups[i].existing.length}).length
+    +st.steps.filter(function(_,i){return !stepDups[i].existing.length}).length;
+   var clearing=selectable>0
+    &&items.every(function(c,i){return itemDups[i].existing.length?d.jobs.indexOf(c.key)<0:d.jobs.indexOf(c.key)>=0})
+    &&st.steps.every(function(_,i){return stepDups[i].existing.length?d.steps.indexOf(st.id+":"+i)<0:d.steps.indexOf(st.id+":"+i)>=0});
+   var dupItems=[];
    if(clearing){
     var dropJobs={};items.forEach(function(c){dropJobs[c.key]=true});
     d.jobs=d.jobs.filter(function(k){return !dropJobs[k]});
     d.steps=d.steps.filter(function(k){return k.indexOf(st.id+":")!==0});
    }else{
-    items.forEach(function(c){
+    items.forEach(function(c,i){
+     if(itemDups[i].existing.length){dupItems.push(itemDups[i]);return}
      if(d.jobs.indexOf(c.key)<0)d.jobs.push(c.key);
      if(d.qtys[c.key]==null)d.qtys[c.key]=defaultQtyFor(c);
     });
     st.steps.forEach(function(_,i){
      var key=st.id+":"+i;
+     if(stepDups[i].existing.length){dupItems.push(stepDups[i]);return}
      if(d.steps.indexOf(key)<0)d.steps.push(key);
     });
-    var first=items[0];
+    var first=items.filter(function(c,i){return !itemDups[i].existing.length})[0]||items[0];
     if(first){stageAssign.jobKey=first.key;if(typeof draft!=="undefined")draft.jobKey=first.key}
    }
    d.visibleGroups[st.id]=true;d.openGroups[st.id]=true;
+   if(d.jobs.length||d.steps.length)saRememberJobs(d);else d.remembered=null;
    d.salaryDone=false;stageAssign.salaryOpen=true;
    stageAssign.openPerson=pid;
    saSyncLegacy();
    rerender('[data-sa-group-all="'+head.getAttribute("data-sa-group-all")+'"]');
    renderPeople();
+   if(dupItems.length){openDupPending(pid,dupItems,"group");return}
    toast(clearing
     ?"Đã xóa chọn hết đề mục "+st.name+" của "+(personById(pid)?personById(pid).name:"nhân viên")+" — bấm Chọn hết để chọn lại nhé"
     :"Đã chọn hết đề mục "+st.name+" cho "+(personById(pid)?personById(pid).name:"nhân viên")+" — bấm Xóa chọn để xóa hết, hoặc bỏ riêng việc nào thì bỏ việc đó nhé");
@@ -4937,9 +5447,19 @@ function bindStageAssign(s){
    keepDraft();
    var pid=Number(b.getAttribute("data-sa-add-person")),d=saPersonDraft(pid);
    var key=b.getAttribute("data-sa-add-job"),c=catByKey(key);
-   if(d.jobs.indexOf(key)<0)d.jobs.push(key);
+   if(d.jobs.indexOf(key)<0){
+    var dup=dupCandidate(pid,"job",key,c.label,c.stage);
+    if(dup.existing.length){
+     d.visibleGroups[c.stage]=true;d.openGroups[c.stage]=true;d.addOpen=false;
+     stageAssign.openPerson=pid;saSyncLegacy();
+     rerender('[data-sa-group-all="'+pid+":"+c.stage+'"]');
+     openDupPending(pid,[dup],"pick");return;
+    }
+    d.jobs.push(key);
+   }
    if(d.qtys[key]==null)d.qtys[key]=defaultQtyFor(c);
    d.visibleGroups[c.stage]=true;d.openGroups[c.stage]=true;d.addOpen=false;
+   saRememberJobs(d);
    d.salaryDone=false;stageAssign.salaryOpen=true;
    stageAssign.openPerson=pid;stageAssign.jobKey=key;
    if(typeof draft!=="undefined")draft.jobKey=key;
@@ -4954,7 +5474,13 @@ function bindStageAssign(s){
    keepDraft();
    var pid=Number(row.getAttribute("data-sa-step-person")),d=saPersonDraft(pid);
    var key=row.getAttribute("data-sa-step"),i=d.steps.indexOf(key);
-   if(i>=0)d.steps.splice(i,1);else d.steps.push(key);
+   if(i>=0)d.steps.splice(i,1);
+   else{
+    var dup=dupCandidate(pid,"step",key,saStepLabel(key),key.split(":")[0]);
+    if(dup.existing.length){stageAssign.openPerson=pid;openDupPending(pid,[dup],"pick");return}
+    d.steps.push(key);
+   }
+   saRememberJobs(d);
    d.salaryDone=false;stageAssign.salaryOpen=true;
    stageAssign.openPerson=pid;
    saSyncLegacy();
@@ -4972,9 +5498,12 @@ function bindStageAssign(s){
    var key=row.getAttribute("data-sa-job"),i=d.jobs.indexOf(key);
    if(i>=0)d.jobs.splice(i,1);
    else{
+    var c=catByKey(key),dup=dupCandidate(pid,"job",key,c.label,c.stage);
+    if(dup.existing.length){stageAssign.openPerson=pid;openDupPending(pid,[dup],"pick");return}
     d.jobs.push(key);
     if(d.qtys[key]==null)d.qtys[key]=defaultQtyFor(catByKey(key));
    }
+   saRememberJobs(d);
    d.salaryDone=false;stageAssign.salaryOpen=true;
    stageAssign.openPerson=pid;
    stageAssign.jobKey=key;
@@ -5190,6 +5719,7 @@ function bindStageAssign(s){
     toast("Anh gõ tiền khoán của "+x.name+" trước nhé — ví dụ 1.000.000 một ngày");
     var k=$("#saKhoan");if(k)k.focus();return;
    }
+   saRememberJobs(d);
    d.salaryDone=true;stageAssign.salaryOpen=false;
    stageAssign.missing=(stageAssign.missing||[]).filter(function(m){
     return m.indexOf("Chốt lương cho "+x.name)!==0;
@@ -5205,14 +5735,18 @@ function bindStageAssign(s){
   });
  })();
 
- $$("#stageDetail [data-sa-add-person]").forEach(function(add){
+ $$("#stageDetail [data-sa-assign-person]").forEach(function(add){
  add.addEventListener("click",function(){
   if(!isManager()){openManagerLogin();return}
+  if(Date.now()<saAssignBusyUntil)return;
   keepDraft();
   /* Nut Giao viec o cuoi khung nguoi nao thi giao dung nguoi do:
      Viet xong tron khung Viet, roi moi toi nguoi ke tiep. Viec da
-     gan san cho nguoi khac van giu nguyen, khong giao lan. */
-  var pid=Number(add.getAttribute("data-sa-add-person"));
+     gan san cho nguoi khac van giu nguyen, khong giao lan. Da chon
+     viec + chot luong roi thi viec do phai con nguyen de giao, khong
+     bao chon lai viec. */
+  var pid=Number(add.getAttribute("data-sa-assign-person"));
+  saRestoreJobs(saPersonDraft(pid));
   var plan=people.filter(function(x){return x.id===pid}).map(function(x){
    var d=saPersonDraft(x.id);
    var cats=d.jobs.map(function(k){return catByKey(k)})
@@ -5223,6 +5757,16 @@ function bindStageAssign(s){
    return {person:x,draft:d,cats:cats};
   }).filter(function(row){return row.cats.length});
   var start=stageAssign.start,end=stageAssign.end;
+  /* Trung viec chua xong cua cung nguoi o cung cong trinh thi bao
+     trung va chan giao ca luot nay, khong nhap ban trung. */
+  var dupItems=[];
+  plan.forEach(function(row){
+   row.cats.forEach(function(c){
+    var dup=dupForCat(row.person.id,c);
+    if(dup.existing.length)dupItems.push(dup);
+   });
+  });
+  if(dupItems.length){openDupPending(pid,dupItems,"assign");return}
   /* Bam Giao viec o cuoi cung ma chua hoan thanh buoc nao thi nhac
      ro con thieu gi, theo dung thu tu: gan viec -> chot thoi gian ->
      vi tri giao viec -> chot luong tung nguoi -> giao viec. */
@@ -5279,6 +5823,7 @@ function bindStageAssign(s){
    return;
   }
   stageAssign.missing=[];stageAssign.missingPerson=null;
+  var assignedAt=new Date();
   var endParts=end.split("T"),summary=[],total=0;
   plan.forEach(function(row){
    var x=row.person;
@@ -5308,8 +5853,9 @@ function bindStageAssign(s){
      ?(ci===row.cats.length-1?Math.round(salCalc.total-perJob*(row.cats.length-1)):perJob):0;
     var job={id:++seq,person:x.id,project:curProjectId(),stage:c.stage,type:c.type,qty:qty,
      due:endParts[0],dueTime:(endParts[1]||"").slice(0,5),
-     startText:fmtDTLocal(start),assignText:fmtDT(new Date()),
-     loc:draft.locLabel||"",lat:draft.locLat,lng:draft.locLng,done:false,received:false,assignedBy:MANAGER_NAME,
+     startText:fmtDTLocal(start),assignText:fmtDT(assignedAt),assignAt:assignedAt.toISOString(),
+     loc:draft.locLabel||"",lat:draft.locLat,lng:draft.locLng,done:false,received:false,
+     receivedAt:"",receivedDate:"",receivedText:"",assignedBy:MANAGER_NAME,
      label:c.label,unit:c.unit,hours:0,catKey:(c.key&&c.key.indexOf("step:")!==0?c.key:""),
      khoan:khoanJob,payMode:salDraft.payMode,
      khoanUnit:salDraft.khoanUnit,
@@ -5333,6 +5879,8 @@ function bindStageAssign(s){
   doneDraft.kitRemoved=[];doneDraft.kitAdded=[];doneDraft.kitQty={};
   doneDraft.kitSel="";doneDraft.kitAddOpen=false;doneDraft.kitEdit=false;
   doneDraft.addOpen=false;doneDraft.salaryDone=false;
+  doneDraft.remembered=null;
+  saAssignBusyUntil=Date.now()+1500;
   saSyncLegacy();
   var idx=people.map(function(x){return x.id}).indexOf(pid);
   var nextPerson=(idx>=0&&idx<people.length-1)?people[idx+1]:null;
@@ -5493,7 +6041,7 @@ function employeeProgressHTML(onlyPersonId){
          +(j.due?" · hạn "+fmtDateVN(j.due)+(j.dueTime?" "+esc(j.dueTime):""):"")
          +" · "+(j.done?"Đã hoàn thành":(!j.received?"Chờ nhân viên nhận việc":(j.help?"Đang xin hỗ trợ":"Đang thực hiện")))
          +(kitSummaryText(j)?"<br>"+esc(kitSummaryText(j)):"")
-         +'</small></div>'}).join("")
+         +'</small>'+jobStampsHTML(j)+'</div>'}).join("")
       :'<div class="emp-job"><small>Chưa có việc được giao.</small></div>')
      +'<div style="display:flex;justify-content:flex-end;margin-top:10px"><button type="button" class="btn btn-o btn-sm" data-emp-view="'+p.id+'">'+(onlyPersonId?"Việc của tôi":"Xem việc của "+esc(p.name))+'</button></div>'
      +'</div>':"")
@@ -5554,7 +6102,7 @@ function ownProgressHTML(person){
      +(!j.done&&!j.received
        ?'<button type="button" class="btn-receive" data-own-receive="'+j.id+'" aria-label="Nhận việc '+esc(j.label||"")+' — quét gương mặt để nhận việc">'+IC.face+'Nhận việc</button>'
        :'<button type="button" class="btn-done-check'+(j.done?" on":"")+'" data-done-check="'+j.id+'" aria-pressed="'+!!j.done+'" aria-label="'+(j.done?"Đã xong — bấm để mở lại việc ":"Check đã xong việc ")+esc(j.label||"")+'">'+IC.check+'Đã xong</button>')
-     +'</div>'}).join("")
+     +jobStampsHTML(j)+'</div>'}).join("")
   +'</div>';
 }
 function bindOwnProgress(){
@@ -5573,7 +6121,7 @@ function toggleDoneCheck(id){
  if(!j||!p||j.person!==p.id){toast("Nhân viên chỉ check việc của mình");return}
  if(!j.received&&!j.done){toast("Nhận việc trước rồi mới check đã xong được");return}
  j.done=!j.done;if(j.done)j.help=false;
- renderPeople();renderSalary();renderStats();
+ renderStages();renderDetail();renderPeople();renderSalary();renderStats();
  toast(j.done?"Đã xong — "+(j.label||"công việc"):"Đã mở lại — "+(j.label||"công việc"));
 }
 function bindEmployeeProgress(){
@@ -5738,10 +6286,14 @@ function renderDetail(){
   var cls=!hasJobs?"":(i<act?"done":(i===act?"active":""));
   var stTx=!hasJobs?"Chưa giao":(i<act?"Đã xong":(i===act?"Đang làm":"Chờ"));
   var cnt=(photos[curProjectId()+"-"+s.id+"-"+i]||[]).length;
+  var dupStep=saOpenPerson?dupCandidate(saOpenPerson.id,"step",s.id+":"+i,"Bước "+(i+1)+": "+st[0],s.id).existing.length>0:false;
   return '<div class="step '+cls+'"><span class="dot">'+(i<act?IC.check.replace('viewBox','width="14" height="14" viewBox'):(i+1))+'</span>'
    +'<span class="tx"><b>'+st[0]+'</b></span>'
    +(((isManager()&&hasJobs&&i===act)||cnt>0)?'<button class="step-photo" data-step-photo="'+i+'" aria-label="Ảnh hiện trường bước '+st[0]+'">'+IC.cam+'Ảnh hiện trường'+(cnt?'<span class="cnt">'+cnt+'</span>':'')+'</button>':'')
-   +(isManager()&&saOpenPerson?'<button type="button" class="step-assign'+(saOpenDraft.steps.indexOf(s.id+":"+i)>=0?" on":"")+'" data-step-assign="'+i+'" aria-pressed="'+(saOpenDraft.steps.indexOf(s.id+":"+i)>=0)+'" aria-label="'+(saOpenDraft.steps.indexOf(s.id+":"+i)>=0?"Bỏ gắn bước ":"Gắn bước ")+(i+1)+' '+st[0]+' cho '+esc(saOpenPerson.name)+'">'+(saOpenDraft.steps.indexOf(s.id+":"+i)>=0?"Đã gắn · "+esc(saOpenShort):"Giao "+esc(saOpenShort))+'</button>':"")
+   +(isManager()&&saOpenPerson?'<button type="button" class="step-assign'+(saOpenDraft.steps.indexOf(s.id+":"+i)>=0?" on":"")+(dupStep?" dup":"")+'" data-step-assign="'+i+'" aria-pressed="'+(saOpenDraft.steps.indexOf(s.id+":"+i)>=0)+'" aria-label="'
+     +(dupStep&&saOpenDraft.steps.indexOf(s.id+":"+i)<0?("Báo trùng bước "+(i+1)+" "+st[0]+" — không nhập thêm được, bấm để xem báo trùng")
+       :((saOpenDraft.steps.indexOf(s.id+":"+i)>=0?"Bỏ gắn bước ":"Gắn bước ")+(i+1)+" "+st[0]+" cho "+esc(saOpenPerson.name)))+'">'
+     +(dupStep&&saOpenDraft.steps.indexOf(s.id+":"+i)<0?"Trùng · không nhập":(saOpenDraft.steps.indexOf(s.id+":"+i)>=0?"Đã gắn · "+esc(saOpenShort):"Giao "+esc(saOpenShort)))+'</button>':"")
    +'<span class="st">'+stTx+'</span>'
    +(isManager()&&hasJobs?'<button class="sw" role="switch" aria-checked="'+(i<act)+'" aria-label="Gạt bước '+st[0]+'" data-step="'+i+'"></button>':"")
    +'</div>'}).join("");
@@ -5817,8 +6369,15 @@ function renderDetail(){
    stageAssign.openPerson=pid;
    var d=saPersonDraft(pid);
    var key=s.id+":"+b.getAttribute("data-step-assign"),i=d.steps.indexOf(key);
-   if(i>=0)d.steps.splice(i,1);else d.steps.push(key);
+   if(i>=0)d.steps.splice(i,1);
+   else{
+    var dup=dupCandidate(pid,"step",key,saStepLabel(key),s.id);
+    if(dup.existing.length){stageAssign.openPerson=pid;openDupPending(pid,[dup],"pick");return}
+    d.steps.push(key);
+   }
    d.openGroups[s.id]=true;
+   saRememberJobs(d);
+   d.salaryDone=false;stageAssign.salaryOpen=true;
    saSyncLegacy();
    renderDetail();
    var el=$('[data-step-assign="'+b.getAttribute("data-step-assign")+'"]');if(el)el.focus();
@@ -8023,7 +8582,8 @@ function renderInternal(){
  syncItabThumb();
  $("#itabSalary").classList.toggle("hidden",itab!=="nhansu");
  if(itab==="giaoviec"){ /* Giao viec noi bo: tien do hang muc + tien do tung nhan vien trong mot tab */
-  body.innerHTML='<div class="igroup">Tiến độ hạng mục · '+esc(khoProjectLabel(khoProject))+' · '+fmtDateVN(todayISO())+'</div>'
+  body.innerHTML=(dupGroups().length?dupEntryHTML():"")
+   +'<div class="igroup">Tiến độ hạng mục · '+esc(khoProjectLabel(khoProject))+' · '+fmtDateVN(todayISO())+'</div>'
    +STAGES.map(function(st){
      var open=projectJobs().filter(function(j){return j.stage===st.id&&!j.done}).length;
      var help=projectJobs().filter(function(j){return j.stage===st.id&&j.help&&!j.done}).length;
@@ -8047,7 +8607,7 @@ function renderInternal(){
     +(mine.length?mine.map(function(j){
       return '<div class="irow"><span class="tx"><b>'+esc(j.label||"Công việc")+" "+num(j.qty)+" "+esc(j.unit||"")+'</b>'
        +'<small>Công trình: '+esc(khoProjectLabel(j.project||"A"))+' · Hạng mục: '+stageById(j.stage).name
-       +(j.assignText?" · giao "+j.assignText:"")
+
        +(j.startText?" · bắt đầu "+esc(j.startText):"")
        +(j.due?" · hạn kết thúc "+fmtDateVN(j.due)+(j.dueTime?" "+j.dueTime:""):"")
        +(j.loc?" · "+esc(j.loc):"")
@@ -8059,7 +8619,7 @@ function renderInternal(){
        +(j.help&&j.helpLoc?" · tại "+esc(j.helpLoc):"")
        +(j.help&&j.helpNote?" · Nội dung: "+esc(j.helpNote):"")
        +(kitSummaryText(j)?"<br>"+esc(kitSummaryText(j)):"")
-       +'</small></span>'
+       +'</small>'+jobStampsHTML(j)+'</span>'
        +'<span class="num"><b>'+(j.payMode==="thang"?"Tháng":fmt(jobMoney(j)))+'</b><small>'+(j.payMode==="thang"?"lương tháng":"tiền khoán")+'</small></span></div>'}).join("")
      :'<div class="empty">Chưa có công việc được giao cho '+esc(p.name)+' ở '+esc(khoProjectLabel(khoProject))+'.</div>');
   }).join("");
@@ -8123,6 +8683,7 @@ function renderInternal(){
   $("#itabGoKho").addEventListener("click",function(){goTo("kho")});
  }
  bindRequestDecides(body);
+ bindDupEntry(body);
 }
 $$("#noibo [data-itab]").forEach(function(b){b.addEventListener("click",function(){
  if(Date.now()<itabSuppressClickUntil)return;
@@ -8264,10 +8825,18 @@ function confirmFace(auto){
  setTimeout(function(){
   $("#faceOverlay").classList.remove("open");
   if(faceJob){
-   /* Nhan vien quet mat nhan viec quan ly giao; chua vao ca thi nhan viec luon vao ca */
-   faceJob.received=true;faceJob.receivedAt=hh;faceJob.receivedDate=todayISO();
-   if(!p.inShift){p.inShift=true;p.since=hh;p.sinceDate=todayISO();p.outAt="";p.outDate="";p.gps=gpsText||"Đã ghi vị trí GPS";p.lat=faceLat;p.lng=faceLng}
-   toast(p.name+" đã nhận việc "+(faceJob.label||"")+" lúc "+hh+" · ngày "+fmtDateVN(todayISO())+" — quản lý "+(faceJob.assignedBy||MANAGER_NAME)+" đã giao, bắt đầu thực hiện");
+   /* Nhan vien quet mat nhan viec quan ly giao; danh dau nhan luc
+      ngay/thang/nam gio:phut ngay phia sau viec giao. Chua vao ca
+      thi nhan viec luon vao ca. */
+   var receivedNow=new Date();
+   var receivedHH=String(receivedNow.getHours()).padStart(2,"0")+":"
+    +String(receivedNow.getMinutes()).padStart(2,"0");
+   faceJob.received=true;faceJob.receivedAt=receivedHH;
+   faceJob.receivedDate=dtLocalValue(receivedNow).slice(0,10);
+   faceJob.receivedText=fmtDT(receivedNow);
+   if(!p.inShift){p.inShift=true;p.since=receivedHH;p.sinceDate=faceJob.receivedDate;p.outAt="";p.outDate="";p.gps=gpsText||"Đã ghi vị trí GPS";p.lat=faceLat;p.lng=faceLng}
+   toast(p.name+" đã nhận việc "+(faceJob.label||"")+" — "+jobReceivedStampText(faceJob)
+    +" · "+jobAssignStampText(faceJob));
    faceJob=null;
   }else if(!p.inShift){
    p.inShift=true;p.since=hh;p.sinceDate=todayISO();p.outAt="";p.outDate="";p.gps=gpsText||"Đã ghi vị trí GPS";p.lat=faceLat;p.lng=faceLng;
@@ -8277,7 +8846,8 @@ function confirmFace(auto){
    p.inShift=false;p.outAt=hh;p.outDate=todayISO();p.days+=1;p.ot+=ot;if(gpsText)p.gps=gpsText;p.lat=faceLat;p.lng=faceLng;
    toast(p.name+" đã ra ca lúc "+hh+" · ngày "+fmtDateVN(todayISO())+" · +1 ngày công"+(ot?" · giờ vượt +"+ot+"h":""));
   }
-  renderPeople();renderSalary();renderStats();
+  renderStages();renderDetail();renderPeople();renderSalary();renderStats();
+  if(typeof internalOpen!=="undefined"&&internalOpen&&typeof renderInternal==="function")renderInternal();
  },750);
 }
 var faceScanning=false;
@@ -8502,7 +9072,7 @@ function renderJobs(){
     +((j.startText||j.due)?'<small>'+(j.startText?"Bắt đầu "+esc(j.startText):"")+(j.startText&&j.due?" · ":"")+(j.due?"Hạn "+fmtDateVN(j.due)+(j.dueTime?" "+esc(j.dueTime):""):"")+'</small>':"")
     +'<small>Lương: <b>'+esc(luong)+'</b></small>'
     +(kitSummaryText(j)?'<small>'+esc(kitSummaryText(j))+'</small>':"")
-    +'</span>'
+    +'</span>'+jobStampsHTML(j)
     +'<span class="job-actions">'
     +(!j.done&&!j.received
       ?'<button class="btn-receive" data-receive="'+j.id+'" aria-label="Nhận việc '+esc(j.label||"")+' — quét gương mặt để nhận việc">'+IC.face+'Nhận việc</button>'
@@ -8517,13 +9087,13 @@ function renderJobs(){
   +(mine.length?mine.map(function(j){
   return '<div class="job'+(j.done?" done":"")+(j.help&&!j.done?" help":"")+(!j.done&&!j.received?" pending-receive":"")+'"><span class="ic">'+IC[stageById(j.stage).icon]+'</span>'
    +'<span class="tx"><b>'+esc(j.label||TYPES[j.type].label)+" "+num(j.qty)+" "+esc(j.unit||TYPES[j.type].unit)+'</b>'
-   +'<small>Công trình: '+esc(khoProjectLabel(j.project||"A"))+' · Hạng mục: '+stageById(j.stage).name+(j.hours?" · dự kiến "+String(j.hours).replace(".",",")+" giờ":"")+(j.assignText?" · giao "+j.assignText:"")+(j.startText?" · bắt đầu "+esc(j.startText):"")+(j.due?" · hạn kết thúc "+fmtDateVN(j.due)+(j.dueTime?" "+j.dueTime:""):"")+(j.loc?" · "+esc(j.loc):"")+" · "+(j.done?"Đã hoàn thành":(!j.received?"Quản lý "+esc(j.assignedBy||MANAGER_NAME)+" đã giao · chờ nhân viên nhận việc":(j.help?"Đã nhận việc · đang cần hỗ trợ":"Đã nhận việc"+(j.receivedAt?" lúc "+esc(j.receivedAt):"")+" · đang thực hiện")))
+   +'<small>Công trình: '+esc(khoProjectLabel(j.project||"A"))+' · Hạng mục: '+stageById(j.stage).name+(j.hours?" · dự kiến "+String(j.hours).replace(".",",")+" giờ":"")+(j.startText?" · bắt đầu "+esc(j.startText):"")+(j.due?" · hạn kết thúc "+fmtDateVN(j.due)+(j.dueTime?" "+j.dueTime:""):"")+(j.loc?" · "+esc(j.loc):"")+" · "+(j.done?"Đã hoàn thành":(!j.received?"Chờ nhân viên nhận việc":(j.help?"Đang cần hỗ trợ":"Đang thực hiện")))
    +(j.help&&j.helpPerson?" · nhân sự cần hỗ trợ: "+esc(j.helpPerson):"")
    +(j.help&&j.helpTask?" · công việc: "+esc(j.helpTask):"")
    +(isManager()&&helpShareText(j)?" · "+esc(helpShareText(j)):"")
    +(j.help&&helpTimeText(j)?" · "+esc(helpTimeText(j)):"")
    +(j.help&&j.helpLoc?" · hỗ trợ tại "+esc(j.helpLoc):"")+(j.help&&j.helpNote?" · "+esc(j.helpNote):"")
-   +(kitSummaryText(j)?"<br>"+esc(kitSummaryText(j)):"")+'</small></span>'
+   +(kitSummaryText(j)?"<br>"+esc(kitSummaryText(j)):"")+'</small></span>'+jobStampsHTML(j)
    +(isManager()
      ?'<span class="money">'+(j.payMode==="thang"
         ?'<b>Lương tháng</b><small>Tự động tính</small>'
@@ -8546,7 +9116,7 @@ function renderJobs(){
   readDraft();
   var j=jobs.filter(function(x){return x.id===Number(b.getAttribute("data-job"))})[0];
   j.done=!j.done;if(j.done)j.help=false;
-  renderPeople();renderSalary();renderStats();
+  renderStages();renderDetail();renderPeople();renderSalary();renderStats();
   toast(j.done?"Đã hoàn thành — khối lượng vào lương khoán":"Đã mở lại việc");
  })});
  $$("#personJobs [data-help]").forEach(function(b){b.addEventListener("click",function(){
@@ -9923,8 +10493,16 @@ function dgRun(up){
    return;
   }
   dgApply(JSON.parse(raw));
-  $("#dgStatus").textContent="Đã tải dữ liệu từ Drive về ✓ Công trình, hạng mục, công việc, nhân sự, lương và kho vật tư đã theo bản trên Drive.";
-  toast("Đã tải dữ liệu từ Drive ✓");
+  var dupLoaded=dupGroups();
+  if(dupLoaded.length){
+   $("#dgStatus").textContent="Đã tải dữ liệu từ Drive về ✓ Báo trùng việc: đang có "
+    +dupLoaded.length+" nhóm việc trùng ("+dupExtraCount(dupLoaded)
+    +" bản trùng). Anh vào Giao việc bấm Vào diệt trùng việc để giữ 1 bản, xóa bản trùng nhé.";
+   toast("Báo trùng việc — "+dupLoaded.length+" nhóm trùng, vào diệt trùng nhé");
+  }else{
+   $("#dgStatus").textContent="Đã tải dữ liệu từ Drive về ✓ Công trình, hạng mục, công việc, nhân sự, lương và kho vật tư đã theo bản trên Drive. Kiểm tra trùng việc: không trùng.";
+   toast("Đã tải dữ liệu từ Drive ✓ Không trùng việc");
+  }
  }).catch(function(e){
   var em=e&&e.message?e.message:"";
   if(/failed to fetch|load failed|networkerror|aborted|timeout/i.test(em)){
