@@ -1900,6 +1900,318 @@ body.app .stage:last-child{min-height:104px}
    trong o cua no, khong cat chu, khong tran mep */
 .bottomnav button{white-space:normal;line-height:1.12;text-align:center}
 body.app .bottomnav button{min-height:56px}
+
+/* ===== CO GIAN CHU + KHUNG TREN MOI THIET BI (web + app) =====
+   Nguyen tac: khung tu xep lai theo be ngang that cua no, chu dai
+   xuong hang trong khung, nut / so luong / trang thai tu xuong hang
+   duoi chu khi hep — khong bop chu thanh cot tung tu, khong tran
+   mep, khong cat chu. Man rong giu nguyen bo cuc cu. */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-size:clamp(14px,13.2px + .25vw,16px);line-height:1.5;overflow-x:clip}
+#frame{width:100%;max-width:min(1240px,100%)}
+#scroller,section,.panel,.detail,.stage-assign,.sa-people,.sa-side,
+.time-board,.salary-board,.loc-board,.team-groups,.pframe,.tcard,
+.dash,.modal,.guide-sec,.dg-form,.ct-info,#ctStageList{min-width:0;max-width:100%}
+img,video,canvas{max-width:100%}
+button,input,select{max-width:100%;min-width:0}
+:where(p,small,b,span,div,li,td,label){overflow-wrap:break-word}
+/* Tieu de / nhan / nut: chu dai thi xuong hang, khong cham cham mat chu */
+.sec-head h2,.detail-head h3,.stage-assign h4,.panel h4,.modal h3,
+.time-board h5,.salary-board h5,.loc-board h5,.detail-col h4,
+.guide-panel h4,.auto-kit h5,.sa-person-jobs-label{
+ white-space:normal;overflow:visible;text-overflow:clip;min-width:0;max-width:100%;line-height:1.35}
+.sec-head h2{font-size:clamp(19px,17px + .7vw,25px)}
+.detail-head h3{font-size:clamp(17px,15.5px + .6vw,24px)}
+.stage-assign h4{font-size:clamp(14.5px,13.8px + .3vw,16.5px)}
+.panel h4,.detail-col h4{font-size:clamp(14px,13.5px + .25vw,15.5px)}
+.modal h3{font-size:clamp(16px,15px + .4vw,19px)}
+.f label{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.4}
+.btn{white-space:normal;text-align:center;line-height:1.3;height:auto}
+.chip,.pill,.status-pill,.dash-pill,.assign-chip,.team-count,
+.sa-person-count,.pd-count,.jg-pick,.pr-state,.team-meta{
+ white-space:normal;text-align:center;line-height:1.3}
+.seg button,.itabs button,.kho-tabs button,.subtabs button,
+.foot-btns button,.proj-actions .btn,.kit-actions button{
+ white-space:normal;line-height:1.2;min-width:0}
+.menu button,.bottomnav button{min-width:0}
+.bottomnav{grid-template-columns:repeat(8,minmax(0,1fr))}
+.bottomnav button{font-size:clamp(8.5px,2.35vw,10px);padding:5px 0;line-height:1.15}
+.bottomnav button svg{width:20px;height:20px;flex-basis:20px}
+/* Luoi: cot co gian minmax(0,1fr), o con khong day bung khung */
+.stats{grid-template-columns:repeat(4,minmax(0,1fr))}
+.stage-grid{grid-template-columns:repeat(5,minmax(0,1fr))}
+.people,.stock,.sal,.three,#stock{grid-template-columns:repeat(3,minmax(0,1fr))}
+.detail-body{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr)}
+.pgrid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}
+.two,.grid2,.form-grid,.kho-form,.req-form,.help-time-grid,
+.pay-row,.due-row,.time-tabs,.toi-actions,.own-actions,.kind-toggle{
+ grid-template-columns:repeat(2,minmax(0,1fr))}
+.grid-assign,.assign-grid{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+.sa-layout{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.ct-layout{grid-template-columns:minmax(min(100%,300px),360px) minmax(0,1fr)}
+.gallery,.quick,.kho-tabs,.itabs,.kit-actions,
+.person .nums,.pnums{grid-template-columns:repeat(3,minmax(0,1fr))}
+.dash-kpi{grid-template-columns:repeat(4,minmax(0,1fr))}
+.cal-grid{grid-template-columns:repeat(7,minmax(0,1fr))}
+.seg{grid-template-columns:repeat(2,minmax(0,1fr))}
+:where(.stats,.stage-grid,.people,.stock,.sal,.three,#stock,.detail-body,
+.pgrid,.two,.grid2,.form-grid,.kho-form,.req-form,.help-time-grid,
+.pay-row,.due-row,.time-tabs,.toi-actions,.own-actions,.kind-toggle,
+.grid-assign,.assign-grid,.sa-layout,.ct-layout,.gallery,.quick,
+.kho-tabs,.itabs,.kit-actions,.dash-kpi,.range-row,.job-row3,
+.sa-grid,.steps-grid,.desc-guide)>*{min-width:0}
+/* Hang co icon + chu + nut/so lieu: chu giu be ngang toi thieu,
+   phan con lai hep thi tu xuong hang duoi chu */
+.job-row,.team-job,.log-row,.kit-row,.step,.job,.irow,.req-row,
+.price-row,.ton-card,.ca-chip,.shift-row,.team-head,.team-person-head,
+.sa-person-head,.people-row,.dash-row,.proj-stage-row,.emp-row>button,
+.own-prog-job,.desc-task-head,.add-job-row,.kit-add-row,.ton-row,
+.person .who,.sal-row .who,.who-big,.assign-who,.detail-head,
+.pframe-head,.kho-project-row,.kho-item-row,.grand,.big-pct,
+.sec-head,.team-title,.kit-head,.photo-status,.modal .row,
+.guide-sec summary,.dg-actions,.title-row,.sal-line,.own-progress-head{
+ flex-wrap:wrap;min-width:0}
+.job-row .pr-tx{flex:1 1 190px;min-width:0}
+.team-job .tx{flex:1 1 210px;min-width:0}
+.log-row>span:nth-of-type(2){flex:1 1 210px;min-width:0}
+.kit-row .tx{flex:1 1 170px;min-width:0}
+.step .tx{flex:1 1 170px;min-width:0}
+.job .tx{flex:1 1 190px;min-width:0}
+.irow .tx{flex:1 1 210px;min-width:0}
+.req-row .tx{flex:1 1 220px;min-width:0}
+.price-row .tx{flex:1 1 180px;min-width:0}
+.price-row input{flex:0 1 128px;min-width:0}
+.ca-chip .tx{flex:1 1 190px;min-width:0}
+.ca-chip button{flex:1 1 150px}
+.shift-row .tx{flex:1 1 170px;min-width:0}
+.team-head .tx,.team-person-head .tx,.sa-person-head .pr-tx,
+.people-row .pr-tx,.dash-row .tx,.proj-stage-row .tx,.emp-row .tx,
+.own-prog-job .tx,.desc-task-head .tx,.add-job-row .tx,
+.kit-add-row .tx,.ton-row .nm{flex:1 1 180px;min-width:0}
+.sec-head>div{flex:1 1 220px;min-width:0}
+.detail-head .head-tx{flex:1 1 220px;min-width:0}
+.pframe-head select{flex:1 1 220px;min-width:0}
+.kho-project-row .kho-project{flex:1 1 240px;min-width:0}
+.kho-project-row .proj-actions{flex:1 1 300px;max-width:none;min-width:0}
+.kho-item-row select{flex:1 1 220px;min-width:0}
+.btn-del-item{flex:1 1 140px}
+.big-pct .mid{flex:1 1 160px;min-width:0}
+.big-pct .mid small{white-space:normal;overflow:visible;text-overflow:clip}
+.photo-status span{flex:1 1 190px;min-width:0}
+.modal .row .btn{flex:1 1 140px;justify-content:center}
+.guide-sec summary{white-space:normal;overflow:visible;text-overflow:clip;height:auto}
+.dg-actions .btn{flex:1 1 200px;justify-content:center}
+.title-input{flex:1 1 140px;max-width:none;min-width:0}
+.sal-line>span:first-child{flex:1 1 160px;min-width:0}
+.sal-line b{margin-left:auto;text-align:right;white-space:normal}
+.salary-done .tx{flex:1 1 180px;min-width:0}
+.team-title small{flex:1 1 220px;min-width:0}
+.kit-head h5{flex:1 1 160px;min-width:0}
+.job-row .job-qty,.job-row .pr-state,.team-job .status-pill,
+.log-row small,.kit-row .kit-qty,.step .step-photo,.step .step-assign,
+.step .sw,.job .money,.irow .num,.dash-row .pct,.proj-stage-row .pct,
+.emp-row .pct,.sa-person-count,.team-meta,.grand b{
+ margin-left:auto;flex:0 0 auto}
+.job .job-actions,.own-prog-job .btn-done-check,
+.own-prog-job .btn-receive{margin-left:auto}
+.decide-row{flex:1 1 100%;justify-content:flex-end}
+/* Ten nguoi / ten viec: xuong hang tron ven, khong cat "..." */
+.sa-person-head .pr-tx b,.sa-person-head .pr-tx small,
+.team-person-head .tx b,.people-row .pr-tx b,.people-row .pr-tx small,
+.emp-row .tx b,.person .who b,.person .who small,
+.sal-card .who b,.dash-head small,.time-tab b,.pick-btn small,
+.people-panel.always .people-row .pr-tx b,
+.people-panel.always .people-row .pr-tx small{
+ white-space:normal;overflow:visible;text-overflow:clip}
+.emp-row .tx b{font-size:clamp(16px,15px + .6vw,20px);line-height:1.3}
+.emp-progress>h4,.igroup.emp-prog-head,.igroup.emp-prog-person{
+ font-size:clamp(18px,16px + .8vw,25px);line-height:1.35;white-space:normal}
+.job-row .pr-tx b,.team-job .tx b,.kit-row .tx b,.job .tx b,
+.irow .tx b,.dash-row .top b,.proj-stage-row .tx b{
+ font-size:clamp(13.5px,13px + .2vw,14.5px);line-height:1.4;overflow-wrap:break-word}
+.job-row .pr-tx small,.team-job .tx small,.kit-row .tx small,
+.job .tx small,.irow .tx small,.dash-row .meta,.proj-stage-row .tx small{
+ font-size:clamp(11.5px,11px + .2vw,12.5px);line-height:1.5;overflow-wrap:break-word}
+/* Dem khung + chu dau trang co gian theo be ngang may */
+section{padding-left:clamp(12px,3vw,34px);padding-right:clamp(12px,3vw,34px)}
+.panel{padding:18px clamp(14px,2.5vw,28px)}
+.stage-assign{padding:18px clamp(14px,2.5vw,28px)}
+.detail-col,.pcol{padding:18px clamp(14px,2.5vw,28px)}
+.brand{flex:1 1 auto;min-width:0}
+.brand .brand-tx{min-width:0}
+.brand b{font-size:clamp(13.5px,12.5px + .5vw,16.5px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand small{font-size:clamp(11px,10.5px + .2vw,11.5px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hero-txt h1 .l1{font-size:clamp(20px,6vw,43px)}
+.hero-txt h1 .l2{font-size:clamp(19px,6.2vw,46px);gap:6px}
+.hero img.bg{height:clamp(210px,30vw,350px)}
+.assign-map{height:clamp(170px,42vw,210px)}
+.face-map{height:clamp(160px,40vw,190px)}
+#mapBox,.map-empty{height:clamp(260px,60vw,330px)}
+#helpMapBox{height:clamp(240px,55vw,300px)}
+.modal{width:min(430px,calc(100vw - 24px));padding:20px 18px}
+.face{width:min(168px,62vw);height:auto;aspect-ratio:168/208}
+.bio-ring{width:min(238px,72vw);height:min(292px,88vw)}
+.bio-scan.finger .bio-ring{width:min(208px,64vw);height:min(208px,64vw)}
+.dg-code,.dg-ex{white-space:pre-wrap;overflow-wrap:anywhere;overflow-x:visible}
+.dg-table td{overflow-wrap:break-word}
+.search{flex:1 1 200px;min-width:0}
+.proj-sum-stats{flex-wrap:wrap}
+.proj-stat{flex:1 1 96px;white-space:normal;overflow:visible;text-overflow:clip}
+.ct-name,.ct-line-unit{max-width:100%}
+input,select{font-size:15px}
+/* May vua / may tinh bang: luoi tu chia cot theo be ngang khung */
+@media(max-width:1020px){
+ .stats{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}
+ .stage-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+ .people,.stock,.sal{grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr))}
+ #stock{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+ .three{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+ .two,.pgrid,.assign-grid,.grid-assign{grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+ .grid2{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+ .form-grid,.kho-form,.req-form,.help-time-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+ .sa-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr))}
+ .job-row3{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}
+ .range-row{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}
+ .gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,96px),1fr))}
+ .dash-kpi{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}
+}
+@media(max-width:900px){
+ .ct-layout,.sa-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:none}
+ .sa-people,.sa-side{grid-area:auto}
+ .steps-grid{grid-template-columns:minmax(0,1fr)}
+ .detail-body{grid-template-columns:minmax(0,1fr)}
+ .detail-col+.detail-col,.pcol+.pcol{border-left:0;border-top:1px solid var(--line)}
+}
+@media(min-width:681px) and (max-width:980px){
+ .topbar-in{row-gap:6px}
+ .menu{order:4;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;width:100%;margin-left:0}
+ .menu button{justify-content:center;padding:9px 4px}
+}
+/* Dien thoai (web): mot cot, dem gon, chua le cho nut Chuyen app,
+   o nhap 16px de may khong tu phong nhay chu khi cham vao */
+@media(max-width:680px){
+ section{padding:18px 48px 4px 12px}
+ .panel,.stage-assign{padding:16px 14px}
+ .detail-col,.pcol{padding:16px 14px}
+ .sa-people,.time-board,.salary-board,.loc-board,.team-groups{padding:12px}
+ .tcard-body{padding:12px 14px}
+ .hero-txt{padding:14px 52px 14px 16px}
+ footer{padding-right:48px}
+ .side{top:auto;bottom:24%}
+ .side .switch{width:32px;padding:14px 6px 14px 8px;font-size:11.5px;min-height:112px}
+ .topbar-in{gap:8px;padding:10px 12px;row-gap:6px}
+ .brand{gap:8px}
+ .brand .mark{width:38px;height:38px;flex-basis:38px}
+ .login-btn,.bell-btn{width:40px;height:40px;flex:0 0 40px}
+ .menu{order:4;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:2px;width:100%;margin-left:0}
+ .menu button{flex-direction:column;justify-content:center;gap:3px;padding:7px 1px 6px;min-height:50px;font-size:clamp(9px,2.6vw,11px);line-height:1.15;white-space:nowrap;overflow:hidden}
+ .menu button svg{width:17px;height:17px;flex:0 0 17px}
+ .menu button span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+ input,select,.f input,.f select,.login-modal .f input,.login-modal .f select,
+ .job-qty input,.kit-qty input,.stepper input{font-size:16px}
+ .login-modal .f input,.login-modal .f select{min-height:42px;height:42px}
+ .job-qty input{width:76px}
+ .kit-qty input{width:62px}
+ .avatar{width:60px;height:44px;flex-basis:60px}
+ .sal-row .avatar{width:48px;height:36px;flex-basis:48px}
+ .avatar-lg{width:64px;height:64px;flex-basis:64px}
+ .stage .ic,.dash-row .ic{width:40px;height:40px;flex-basis:40px}
+ .team-job .ic,.team-head .ic{width:36px;height:36px;flex-basis:36px}
+ .dash-row .no,.dash-row .chev-r{display:none}
+ .dash-row,.proj-stage-row,.team-person-head,.sa-person-head{padding:11px 10px}
+ .job-row,.people-row{padding:10px}
+ .team-jobs{padding:2px 10px 10px}
+ .proj-actions .btn{font-size:clamp(10.5px,3vw,12px);padding:8px 3px;gap:4px}
+ .proj-actions .btn svg{width:12px;height:12px;flex-basis:12px}
+ .foot-btns button{font-size:12px;padding:8px 6px}
+ .quick button{font-size:12.5px;padding:8px 2px}
+ .cal-grid{gap:4px}
+ .cal-day{min-height:38px;font-size:13px}
+ .modal{padding:18px 14px}
+ .guide-body{padding:2px 12px 14px}
+ .dg-table td{padding:10px 6px}
+ .dg-table td:first-child{width:38px}
+ .dg-actions .btn{flex-basis:100%}
+ .salary-own,.req-panel{padding-right:14px}
+}
+/* App: khung hep 430px tren moi may — cung quy tac mot cot nhu dien thoai */
+body.app section{padding:18px 12px 4px}
+body.app .panel,body.app .stage-assign{padding:16px 14px}
+body.app .detail-col,body.app .pcol{padding:16px 14px}
+body.app .sa-people,body.app .time-board,body.app .salary-board,
+body.app .loc-board,body.app .team-groups{padding:12px}
+body.app .tcard-body{padding:12px 14px}
+body.app .ct-layout,body.app .sa-layout{
+ grid-template-columns:minmax(0,1fr);grid-template-areas:none}
+body.app .sa-people,body.app .sa-side{grid-area:auto}
+body.app .two,body.app .three,body.app .pgrid,body.app .assign-grid,
+body.app .grid-assign,body.app .grid2,body.app .people,body.app .stock,
+body.app .sal,body.app #stock,body.app .steps-grid,body.app .desc-guide,
+body.app .form-grid,body.app .kho-form,body.app .req-form,
+body.app .help-time-grid,body.app .sa-grid{
+ grid-template-columns:minmax(0,1fr)}
+body.app .stats,body.app .stage-grid,body.app .dash-kpi{
+ grid-template-columns:repeat(2,minmax(0,1fr))}
+body.app .job-row3{grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr))}
+body.app .range-row{grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr))}
+body.app .gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
+body.app input,body.app select,body.app .f input,body.app .f select,
+body.app .job-qty input,body.app .kit-qty input,body.app .stepper input{font-size:16px}
+body.app .job-qty input{width:76px}
+body.app .kit-qty input{width:62px}
+body.app .avatar{width:60px;height:44px;flex-basis:60px}
+body.app .dash-row .no,body.app .dash-row .chev-r{display:none}
+body.app .dash-row,body.app .proj-stage-row,
+body.app .team-person-head,body.app .sa-person-head{padding:11px 10px}
+body.app .job-row,body.app .people-row{padding:10px}
+body.app .team-jobs{padding:2px 10px 10px}
+body.app .sec-head h2{font-size:clamp(18px,5vw,21px)}
+body.app .brand b{font-size:clamp(13.5px,3.9vw,15px)}
+body.app .brand small{font-size:clamp(11px,3vw,11.5px)}
+/* May rat hep: nut tab bo icon lay cho chu, hang doi xuong mot cot */
+@media(max-width:420px){
+ .itabs button svg,.kho-tabs button svg{display:none}
+ .itabs button,.kho-tabs button{font-size:11.5px;padding:9px 2px}
+ .own-actions,.toi-actions,.kind-toggle{grid-template-columns:minmax(0,1fr)}
+ .team-meta{display:none}
+ .kit-actions button{font-size:12px;padding:8px 3px;gap:4px}
+ .kit-actions button svg{width:14px;height:14px;flex-basis:14px}
+ .seg button{font-size:11.5px;padding:7px 2px}
+ .big-pct{gap:10px;padding:12px 14px}
+ .big-pct .num{font-size:26px}
+ .big-pct .of{font-size:15px}
+}
+@media(max-width:360px){
+ .stats{grid-template-columns:minmax(0,1fr)}
+ .overlay{padding:10px}
+ .login-modal{width:calc(100vw - 20px);padding:16px 14px 14px}
+ .bio-ring{height:min(252px,80vw)}
+ .bio-scan.finger .bio-ring{height:min(184px,58vw)}
+}
+/* Ra soat tren dien thoai that: app cung chua le cho nut Chuyen web,
+   the hang muc gon, the nhan su thang hang, thong bao khong de khung bat len */
+#toast{z-index:90}
+@media(max-width:680px){
+ body.app section{padding-right:48px}
+ body.app .hero-txt{padding-right:52px}
+ .stage,body.app .stage{min-height:0;padding:11px 10px;gap:8px}
+ .stage .ic{width:34px;height:34px;flex-basis:34px;border-radius:11px}
+ .stage .ic svg{width:18px;height:18px}
+ .stage-head{gap:8px}
+ .stage .num{font-size:9.5px;letter-spacing:.04em}
+ .stage b{font-size:13px}
+ .stage small{font-size:11px;white-space:normal}
+ .person .who{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start;column-gap:12px;row-gap:8px}
+ .person .who>.pill{grid-column:2;justify-self:start}
+ .title-row{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:8px;row-gap:4px}
+ .title-row small{grid-column:2}
+ .title-input{width:100%}
+ .kind-toggle{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .kind-toggle button{font-size:12.5px;padding:9px 4px}
+}
+@media(max-width:340px){
+ .kind-toggle{grid-template-columns:minmax(0,1fr)}
+}
 </style>
 </head>
 <body>
@@ -2665,9 +2977,9 @@ function fitCtOneLine(){
  [["#ctName",16.5],["#ctUnitLine",13.5]].forEach(function(pair){
   var el=$(pair[0]);if(!el||!el.clientWidth)return;
   el.style.fontSize="";
-  /* Dien thoai mot cot: tru cho nut noi "Chuyen app" o mep phai
-     de duoi chu khong bi nut che */
-  var w=el.scrollWidth,box=el.clientWidth-(window.innerWidth<=760?36:0);
+  /* Dien thoai da chua le phai cho nut noi "Chuyen app" trong CSS;
+     chi khoang 681-760px (chua chua le) moi tru them cho nut noi */
+  var w=el.scrollWidth,box=el.clientWidth-((window.innerWidth>680&&window.innerWidth<=760)?36:0);
   if(w>box)el.style.fontSize=Math.max(11,Math.floor(pair[1]*box/w*10)/10)+"px";
  });
 }
@@ -8630,6 +8942,12 @@ function setMode(app){
  document.body.classList.toggle("app",app);
  $("#sideSwitchTx").textContent=app?"Chuyển web":"Chuyển app";
  goTo(curScreen);
+ /* Doi web <-> app la be ngang khung doi: co lai chu mot hang va
+    chu tren hop cap theo khung moi, khong giu co chu khung cu */
+ requestAnimationFrame(function(){
+  if(typeof fitCtOneLine==="function")fitCtOneLine();
+  if(typeof positionCableBoxLabel==="function")positionCableBoxLabel();
+ });
  toast(app?"Đã chuyển sang app — cùng dữ liệu với web":"Đã chuyển về web");
 }
 $("#sideSwitch").addEventListener("click",function(){setMode(!document.body.classList.contains("app"))});
