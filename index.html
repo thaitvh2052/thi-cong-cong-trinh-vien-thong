@@ -708,6 +708,24 @@ footer p{margin-top:4px}
 .toi-empty b{font-size:16px;display:block;margin-bottom:6px}
 .toi-empty p{color:var(--mut);font-size:13px;line-height:1.65;margin:0 auto 16px;max-width:38ch}
 #toi .proj-sum{margin:13px 0 0}
+#toiBody .person .proj-sum:first-child{margin-top:0}
+/* Muc Toi gom het Nhan su: nhan vien thay the cua minh truoc (ten ->
+   nhan dien guong mat -> vao/ra ca -> ngay cong -> bang luong), nut
+   viec / dang xuat xuong duoi; quan ly thay tong quan + the quan ly
+   roi the tung nhan vien. */
+#toi.screen-on{display:flex;flex-direction:column}
+#toi .sec-head{order:0}
+#peopleLogin{order:1}
+#toiBody{order:2}
+#addPersonPanel{order:3}
+#managerCard{order:4}
+#toiPeopleHead{order:5}
+#peopleList{order:6}
+body.staff-view #peopleList{order:1;grid-template-columns:1fr}
+body.staff-view #toiBody{order:7;margin-top:14px}
+.toi-people-head{font-size:17px;font-weight:800;margin:4px 0 13px;display:flex;align-items:center;gap:9px}
+.toi-people-head svg{width:21px;height:21px;color:var(--blue)}
+.ca-face-btn{width:100%;justify-content:center}
 .kho-tabs{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:0;background:#e2eef8;border-radius:14px;padding:4px;margin-bottom:16px;touch-action:pan-y}
 .kho-tabs i{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:11px;background:linear-gradient(90deg,var(--blue),var(--blue2));box-shadow:0 4px 12px rgba(0,91,170,.35);transition:transform .22s ease}
 .kho-tabs.pos1 i{transform:translateX(100%)}
@@ -756,6 +774,18 @@ footer p{margin-top:4px}
 .shift-status.in .tx b{color:#077a55}
 .shift-status.out .tx b{color:var(--blue)}
 .shift-status .tx small{color:var(--mut);font-size:11.5px;display:block;line-height:1.45}
+/* Dang ky nhan dien trong the tung nguoi o muc Nhan su: hai cho, guong mat + van tay */
+.bio-reg{border:1.5px solid var(--line);background:#f7fbfe;border-radius:14px;padding:11px}
+.bio-reg-head{font-size:12px;font-weight:800;color:var(--blue);margin:0 0 9px;display:flex;align-items:center;gap:7px}
+.bio-reg-head svg{width:17px;height:17px;flex:0 0 17px}
+.bio-reg-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:9px}
+.bio-reg-btn{font:inherit;cursor:pointer;border:1.5px solid #bcd9f2;background:#fff;color:var(--ink);border-radius:13px;padding:10px 6px;min-height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;min-width:0}
+.bio-reg-btn svg{width:25px;height:25px;flex:0 0 25px;color:var(--blue)}
+.bio-reg-btn b{font-size:13px;line-height:1.3;overflow-wrap:break-word}
+.bio-reg-btn small{font-size:11px;font-weight:700;color:var(--mut);line-height:1.35;overflow-wrap:break-word}
+.bio-reg-btn.on{border-color:#a8dfc7;background:#eefaf4}
+.bio-reg-btn.on svg,.bio-reg-btn.on small{color:var(--ok)}
+.bio-reg-btn:disabled{opacity:.55;cursor:default}
 @media(max-width:680px){.kho-form{grid-template-columns:1fr}.pay-row{gap:9px}.pay-row .seg button{font-size:11.5px;padding:8px 2px}.kho-tabs button{font-size:12.5px;gap:5px}.face-map{height:170px}}
 
 /* ===== toi uu the quy trinh: chu nho, anh trong khung buoc, hoan tat duoi cung ===== */
@@ -892,7 +922,25 @@ body.app .assign-map{height:172px}
 @keyframes bellring{0%,100%{transform:rotate(0)}25%{transform:rotate(16deg)}75%{transform:rotate(-16deg)}}
 #bellOverlay{z-index:118}
 .bell-modal{max-width:500px;text-align:left}
-.bell-modal h3,.bell-modal>p{text-align:center}
+/* Thanh tren cung khung chuong: tieu de trai, dau bung ra + dau gach tat
+   goc phai, dung yen khi cuon danh sach ben duoi. Icon bo nen, giu khung bao. */
+.modal.bell-modal{padding:0;display:flex;flex-direction:column;overflow:hidden}
+.bell-top{display:flex;align-items:center;gap:10px;padding:12px 14px 10px;border-bottom:1.5px solid var(--line);flex:0 0 auto;background:#fff}
+.bell-top h3{flex:1;min-width:0;margin:0;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bell-top-btns{display:flex;gap:8px;flex:0 0 auto}
+.bell-win-btn{width:40px;height:40px;border-radius:12px;border:1.5px solid #c3ddf3;background:transparent;color:var(--blue);display:grid;place-items:center;padding:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.bell-win-btn svg{width:20px;height:20px}
+.bell-win-btn:active{background:#eef6fd}
+.bell-win-off{border-color:#f3b8b8;color:var(--bad)}
+.bell-win-off:active{background:#fdf0f0}
+.bell-scroll{overflow-y:auto;min-height:0;padding:16px 18px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));-webkit-overflow-scrolling:touch}
+.bell-scroll>p{text-align:center}
+.bell-modal .ic-shrink{display:none}
+/* Bam dau bung ra: khung chuong bung het man hinh, dau doi thanh thu nho */
+#bellOverlay.expanded{padding:0}
+#bellOverlay.expanded .bell-modal{max-width:none;width:100%;height:100dvh;max-height:100dvh;border-radius:0}
+#bellOverlay.expanded .ic-expand{display:none}
+#bellOverlay.expanded .ic-shrink{display:block}
 .bell-item{border:1.5px solid #f3cf9a;background:linear-gradient(180deg,#fff,#fffaf2);border-radius:15px;padding:12px 14px;margin-top:11px}
 .bell-item b{font-size:13.5px;display:block;line-height:1.4}
 .bell-item small{color:var(--mut);font-size:12px;display:block;line-height:1.55;margin-top:2px;overflow-wrap:anywhere}
@@ -2327,7 +2375,7 @@ body.app .hero-txt{padding-right:16px}
    dien thoai — chu khong con bi bop thanh cot tung tu. Thanh duoi app
    bo muc Web (da co nut Chuyen web keo duoc o canh) nen 7 muc con lai
    gian ra, chu to hon. */
-.bottomnav,body.app .bottomnav{grid-template-columns:repeat(7,minmax(0,1fr))}
+.bottomnav,body.app .bottomnav{grid-template-columns:repeat(6,minmax(0,1fr))}
 .bottomnav button{font-size:clamp(9px,2.7vw,11px);min-height:52px}
 .bottomnav button svg{width:21px;height:21px;flex-basis:21px}
 .sa-person-head,.team-person-head,.people-row{
@@ -2409,6 +2457,75 @@ body.app .irow .num{grid-column:1/-1;justify-self:start;text-align:left;margin:0
 body.app .irow:has(>.ic) .num{grid-column:2}
 body.app .irow .num b{display:inline}
 body.app .irow .num small{display:inline;margin-left:6px}
+/* ===== NUT TRUOT + THANH KEO GIO KHONG BI DO TREN DIEN THOAI =====
+   Truoc day cac thanh truot de touch-action:pan-y nen keo ngang hoi
+   cheo la trinh duyet gian cu chi de cuon doc trang, ban pointercancel
+   giua chung, cuc xanh dung yen nhu bi do. Khoa cu chi ngay tren
+   thanh truot / thanh keo gio: keo ngang la truot theo ngon tay,
+   cuon doc trang van lam o ngoai thanh truot nhu thuong. */
+.seg,.itabs,.subtabs,.foot-btns,.login-actions,.proj-actions,.kho-tabs,
+.dual-slider,.dual-range,.time-slider{touch-action:none}
+.seg button,.itabs button,.subtabs button,.foot-btns button,
+.login-actions button,.proj-actions button,.kho-tabs button,
+.dual-slider input[type=range],.dual-range input[type=range],
+.time-slider input[type=range]{touch-action:none}
+.sw,.kind-toggle button,.time-tab,.quick button,.cal-day,.cal-head button{
+ touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.seg,.itabs,.subtabs,.foot-btns,.login-actions,.proj-actions,.kho-tabs{
+ -webkit-tap-highlight-color:transparent}
+/* ===== ICON BO NEN, KHUNG BAO VAN CON (chot 2027-01-01) =====
+   Toan bo icon trong app/web chi con hinh icon mau xanh trong khung
+   vien mong, khong to nen xanh / nen xanh nhat nua. Nut bam chinh,
+   thanh truot, huy hieu so va tinh trang ca van giu mau de nhan biet. */
+.ic{background:transparent!important;border:1.5px solid #c3ddf3!important;box-shadow:none!important;color:var(--blue)!important}
+.detail-head .ic{border-color:rgba(255,255,255,.55)!important;color:#fff!important}
+.dash-row.done .ic{color:var(--ok)!important;border-color:#a8dfc7!important}
+.dash-row.idle .ic{color:#8fb0cc!important}
+.guide-sec summary .num,.dg-step{background:transparent;color:var(--blue);border:1.5px solid #bcd9f2;box-shadow:none}
+.task-steps .n{background:transparent;color:var(--blue);border:1.5px solid #bcd9f2}
+.step .dot{background:transparent;border:1.5px solid #c9dcee;color:var(--mut)}
+.step.done .dot{background:transparent;border-color:#a8dfc7;color:var(--ok)}
+.step.active .dot{background:transparent;border-color:var(--blue);color:var(--blue);box-shadow:none}
+.desc-thumb,.desc-art{background:transparent}
+.lb-btn{background:transparent}
+.login-btn:hover,.bell-btn:hover{background:transparent}
+.step-photo .cnt{background:transparent;color:var(--blue);border:1px solid #bcd9f2}
+.desc-task-head .chev2,.team-chev,.pframe .chev{background:transparent;border:1.5px solid #c3ddf3;color:var(--blue)}
+.chev{background:transparent}
+.bottomnav button.on{background:transparent;color:var(--blue);box-shadow:inset 0 0 0 1.5px #bcd9f2}
+.menu button.on{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.8)}
+.menu button:hover{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.45)}
+.brand .mark{background:transparent;border:1.5px solid rgba(255,255,255,.65)}
+.brand .mark svg path{stroke:#fff}
+.brand .mark.user-initials{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.65)}
+.login-btn,.bell-btn{background:transparent}
+.avatar,.avatar-lg{background:transparent;color:var(--blue);border:1.5px solid #bcd9f2;box-shadow:none}
+.people-row.on .check-box,.job-row.on .check-box,
+.job-group-head.all .job-group-main .check-box{background:transparent;border-color:var(--blue);color:var(--blue)}
+.job-group-head.part .job-group-main .check-box{background:transparent;border-color:var(--sky);color:var(--blue)}
+/* The Toi cua chinh nhan vien: hinh + ten da co o dau trang, the chi
+   con tinh trang ca o tren cung, khong lap hinh/ten/so dien thoai. */
+.person.own .shift-status{margin:0}
+.manager-title-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.manager-title-row label{font-size:12px;font-weight:700;color:var(--mut)}
+.manager-title-row .title-input{flex:1 1 140px;min-width:0}
+/* ===== GIAO VIEC LIEN TUC THEO TUNG NGUOI (chot 2027-01-01) =====
+   Trong the cua tung nhan su: dau cong viec + kho theo viec, ke tiep
+   Thoi gian giao viec, roi Vi tri giao viec, Luong, Chot luong, cuoi
+   khung la nut Giao viec cua dung nguoi do; xong nguoi nay moi toi
+   the nguoi ke tiep o duoi, khong de thoi gian/vi tri/luong/giao viec
+   nam mot cum rieng duoi het danh sach nguoi gay lon xon trong app.
+   Web rong: viec ben trai, cum thoi gian/vi tri/luong ben phai trong
+   cung the nguoi do; app / man hep: mot cot lien tuc tu tren xuong. */
+.sa-person-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}
+.sa-person-main,.sa-person-flow{min-width:0}
+.sa-person-flow{display:flex;flex-direction:column;gap:12px}
+.sa-person-flow .sa-foot{margin-top:0;flex-direction:column;align-items:center;gap:8px}
+.sa-person-flow .sa-note{text-align:center}
+.sa-person-flow .btn-assign{width:fit-content;max-width:100%;min-width:0;padding:10px 26px;min-height:44px;align-self:center}
+body.app .sa-person-body{grid-template-columns:minmax(0,1fr)}
+@media(max-width:900px){.sa-person-body{grid-template-columns:minmax(0,1fr)}}
+
 </style>
 </head>
 <body>
@@ -2478,10 +2595,10 @@ body.app .irow .num small{display:inline;margin-left:6px}
         <div class="f" style="grid-column:1/-1"><button class="btn btn-b btn-sm" id="saveCodeBtn" style="justify-content:center">Lưu mã quản lý mới</button></div>
       </div>
       <div id="itabProjectBar"></div>
-      <div class="itabs" id="itabs" role="tablist" aria-label="Nút trượt quản lý nội bộ — kéo trượt hoặc bấm chọn Giao việc, Nhân sự, Kho vật tư">
+      <div class="itabs" id="itabs" role="tablist" aria-label="Nút trượt quản lý nội bộ — kéo trượt hoặc bấm chọn Giao việc, Bảng lương, Kho vật tư">
         <i class="itab-thumb" aria-hidden="true"></i>
         <button data-itab="giaoviec" role="tab" aria-selected="true" aria-label="Tab quản lý Giao việc — tiến độ hạng mục và từng nhân viên" class="on"><span data-ic="send"></span>Giao việc</button>
-        <button data-itab="nhansu" role="tab" aria-selected="false" aria-label="Tab quản lý Nhân sự"><span data-ic="users"></span>Nhân sự</button>
+        <button data-itab="nhansu" role="tab" aria-selected="false" aria-label="Tab quản lý Bảng lương"><span data-ic="wallet"></span>Bảng lương</button>
         <button data-itab="kho" role="tab" aria-selected="false" aria-label="Tab quản lý Kho vật tư"><span data-ic="box"></span>Kho vật tư</button>
       </div>
       <div id="itabBody"></div>
@@ -2512,34 +2629,6 @@ body.app .irow .num small{display:inline;margin-left:6px}
     <div id="progressBody"></div>
   </section>
 
-  <section id="nhansu" data-screen>
-    <div class="sec-head">
-      <span class="ic" data-ic="users"></span>
-      <div><h2>Nhân sự</h2></div>
-      <span class="sp"><button class="btn btn-b btn-sm hidden" id="addPersonBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Thêm nhân sự</button></span>
-    </div>
-    <div id="peopleLogin"></div>
-    <div class="panel hidden" id="addPersonPanel" style="margin-bottom:14px">
-      <h4>Thêm nhân sự mới</h4>
-      <div class="form-grid">
-        <div class="f"><label>Họ tên</label><input id="npName" placeholder="Ví dụ: Trần Văn B" autocomplete="off"></div>
-        <div class="f"><label>Chức danh</label><input id="npRole" list="roleList" placeholder="Nhập chức danh" autocomplete="off"><datalist id="roleList"><option value="Kỹ thuật kéo cáp"></option><option value="Kỹ thuật hàn nối"></option><option value="Kỹ thuật đo kiểm"></option><option value="Đội trưởng"></option><option value="Nhân viên hồ sơ"></option><option value="Nhân viên"></option></datalist></div>
-        <div class="f"><label>Số điện thoại</label><input id="npPhone" inputmode="tel" placeholder="09xx xxx xxx" autocomplete="off"></div>
-        <div class="f"><label>Lương cơ bản / tháng (đ)</label><span class="stepper"><button type="button" data-np-base-step="-1" aria-label="Giảm lương cơ bản">−</button><input id="npBase" inputmode="numeric" value="9.000.000" aria-label="Lương cơ bản một tháng"><button type="button" data-np-base-step="1" aria-label="Tăng lương cơ bản">+</button></span></div>
-      </div>
-      <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
-        <button class="btn btn-b btn-sm" id="npSave">Lưu nhân sự</button>
-        <button class="btn btn-o btn-sm" id="npCancel">Đóng</button>
-      </div>
-    </div>
-    <article class="person hidden" id="managerCard" style="margin-bottom:13px" aria-label="Quản lý Đặng Hoài Thuận">
-      <div class="who" style="flex-wrap:wrap"><span class="avatar"><img src="data:image/webp;base64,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" alt="Đặng Hoài Thuận đội mũ bảo hộ tại công trình"></span>
-        <span style="flex:1 1 150px;min-width:0"><b>Đặng Hoài Thuận</b><span class="title-row"><label for="managerTitle">Chức danh</label><input class="title-input" id="managerTitle" value="Quản lý" placeholder="Nhập chức danh" aria-label="Chức danh của Đặng Hoài Thuận" autocomplete="off"><small>0944 471 113</small></span></span>
-      </div>
-    </article>
-    <div class="people" id="peopleList"></div>
-  </section>
-
   <section id="kho" data-screen>
     <div class="sec-head">
       <span class="ic" data-ic="box"></span>
@@ -2558,52 +2647,52 @@ body.app .irow .num small{display:inline;margin-left:6px}
 <div class="panel guide-panel" id="guidePanel">
 <p class="lead" id="guideLead">Rà chuột / rà tay tới mục nào, mục đó tự sổ xuống; rời ra tự thu lại. Chạm vào mục để giữ mở.</p>
 <details class="guide-sec"><summary><span class="num">1</span>Đăng nhập<svg class="chev" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="guide-body">
-<p><span class="dg-line"><b>Giao việc, Tiến độ, Nhân sự, Kho vật tư</b> dùng chung <b>một khung Đăng nhập</b> đặt ngay dưới tiêu đề mục, giống hệt nhau, chỉ một nút <b>Đăng nhập</b>. Bấm nút đó hoặc icon <b>mũi tên đăng nhập</b> ở góc trên, cạnh chuông, khung đăng nhập nhảy ra. Khung chỉ có <b>một ô nhập số di động</b> — không chọn Nhân viên / Quản lý nữa, gõ số vào là <b>máy tự dò</b>: số quản lý thì hiện tên quản lý, số nhân viên đã có thì hiện đúng tên nhân viên đó, số mới hoàn toàn thì hiện ô họ tên + nhập lại mật khẩu để <b>đăng ký nhân viên mới</b>. Dưới cùng là <b>nút trượt Hủy / Đăng nhập</b>, kéo hoặc bấm như vậy.</span>
+<p><span class="dg-line"><b>Giao việc, Tiến độ, Kho vật tư, Tôi</b> dùng chung <b>một khung Đăng nhập</b> đặt ngay dưới tiêu đề mục, giống hệt nhau, chỉ một nút <b>Đăng nhập</b>. Bấm nút đó hoặc icon <b>mũi tên đăng nhập</b> ở góc trên, cạnh chuông, khung đăng nhập nhảy ra. Khung chỉ có <b>một ô nhập số di động</b> — không chọn Nhân viên / Quản lý nữa, gõ số vào là <b>máy tự dò</b>: số quản lý thì hiện tên quản lý, số nhân viên đã có thì hiện đúng tên nhân viên đó, số mới hoàn toàn thì hiện ô họ tên + nhập lại mật khẩu để <b>đăng ký nhân viên mới</b>. Dưới cùng là <b>nút trượt Hủy / Đăng nhập</b>, kéo hoặc bấm như vậy.</span>
 <span class="dg-line"><b>Quản lý</b> (Đặng Hoài Thuận) đăng nhập bằng số di động + mã quản lý, vào được toàn bộ: giao việc, Nội bộ, cấu hình đơn giá, bảng lương, hướng dẫn và nối Drive. Đổi mã quản lý ở nút <b>Đổi mã quản lý</b> ngay đầu Nội bộ: nhập ba ô <b>mã quản lý cũ — mã quản lý mới — nhập lại mã quản lý mới</b>, đúng mã cũ mới đổi được.</span>
 <span class="dg-line"><b>Nhân viên</b> đã có trong danh sách thì gõ đúng <b>số di động của mình</b>, máy hiện tên rồi chỉ nhập <b>mật khẩu</b> của mình, không nhập lại (bấm <b>con mắt</b> ở ô mật khẩu để hiện / ẩn mật khẩu); chưa đặt mật khẩu lần nào thì lần đầu nhập là đặt luôn. <b>Quy trình phân quyền:</b> quản lý toàn quyền giao việc và sửa mọi phần; nhân viên thi công chỉ xem việc của mình và kiểm tra người cùng đội, giống việc của mình ở hạng mục, nhận việc bằng quét mặt, xin hỗ trợ, xin cấp thêm / thay đổi vật tư, xem bảng lương của mình và xin ứng lương — ngoài ra không sửa được gì. <b>Số mới</b> chưa có trong danh sách mới hiện ô <b>Họ tên</b> + <b>Nhập lại mật khẩu</b>: gõ số vào, máy báo số mới, nhập đủ họ tên + mật khẩu hai lần rồi bấm <b>Đăng ký</b> là thành nhân viên mới.</span>
 <span class="dg-line"><b>Đăng nhập thật:</b> đúng nhân viên + mật khẩu (nhân viên) hoặc mã quản lý (quản lý) mới vào được, sai là báo ngay tại chỗ. Thanh gạt <b>Quét mặt / Vân tay</b> một hàng trong màn đăng nhập: <b>Quét mặt là nhận diện gương mặt thật</b> — lần đầu nhập đúng mật khẩu rồi bấm <b>Quét mặt</b> để <b>đăng ký gương mặt</b> (máy lấy 3 mẫu, chỉ lưu mẫu số vào hồ sơ, không lưu ảnh); từ lần sau bấm Quét mặt, máy mở camera trước đối chiếu, <b>gương mặt rõ, giữ yên trong khung là cho qua</b> (bản demo), không thấy mặt hoặc mặt chưa rõ thì chưa qua. <b>Vân tay</b> dùng vân tay/Face ID thật của chính máy đó, lần đầu cũng nhập đúng mật khẩu rồi bấm Vân tay để đăng ký trên máy. Mẫu gương mặt lưu vào đúng hồ sơ nhân viên / quản lý và lên Google Drive: đã nối Drive thì trang tự đồng bộ lên ngay, chưa nối thì đi theo lần đồng bộ Drive tới — máy khác tải dữ liệu Drive về là quét mặt đăng nhập được luôn. Lần đầu bấm quét mặt máy cần mạng để tải bộ nhận diện, sau đó trình duyệt nhớ.</span>
 <span class="dg-line">Đăng nhập user nào thì <b>đầu trang hiện hình + tên của user đó</b> (quản lý Đặng Hoài Thuận hoặc nhân viên đang đăng nhập) thay cho icon cột sóng và chữ Công trình viễn thông / Thi công cáp quang; đăng xuất thì đầu trang trở lại như cũ. Đăng xuất bằng icon mũi tên ở góc trên sau khi đã đăng nhập.</span>
-<span class="dg-line">Thanh dưới cùng trong app có mục <b>Tôi</b>: <b>chưa đăng nhập thì bấm Tôi là khung đăng nhập nhảy ra ngay</b> — lúc đó chưa biết là ai, gõ số di động vào khung là máy tự nhận quản lý / nhân viên (số mới thì đăng ký nhân viên mới), hủy thì ở nguyên màn đang xem. Đăng nhập rồi bấm Tôi mới vào phần của mình: nhân viên xem việc, vật tư được giao, ngày công và chấm công của riêng mình; quản lý xem công trình đang quản lý và đi thẳng Nội bộ, Hướng dẫn. <b>Hướng dẫn</b> nằm riêng trên menu nên ai đăng nhập, quản lý hay nhân viên, cũng xem được. Muốn ra bản web thì bấm nút <b>Chuyển web</b> ở cạnh phải màn hình (kéo dời được), vẫn đúng mục đang xem.</span></p></div></details>
+<span class="dg-line">Mục <b>Tôi</b> nằm ngay sau <b>Kho vật tư</b> cả trên menu web lẫn thanh dưới cùng trong app, và <b>nhân sự đã gom hết vào mục Tôi</b> vì đây là phần cá nhân: <b>chưa đăng nhập thì bấm Tôi là khung đăng nhập nhảy ra ngay</b> — lúc đó chưa biết là ai, gõ số di động vào khung là máy tự nhận quản lý / nhân viên (số mới thì đăng ký nhân viên mới), hủy thì ở nguyên màn đang xem. Đăng nhập rồi bấm Tôi mới vào phần của mình, đầy đủ trong một mục: <b>thẻ của mình chỉ hiện tình trạng ca ở trên cùng</b> (hình + tên đã có ở đầu trang, không lặp lại hình/tên/số điện thoại ở dưới), dưới tình trạng ca là <b>nhận diện gương mặt</b> (đăng ký gương mặt/vân tay) và nút <b>vào/ra ca quét mặt</b>, rồi ngày công, tình trạng ca và <b>bảng lương</b> kèm xin ứng lương; quản lý thì thấy thêm thẻ quản lý, thẻ từng nhân viên, nút <b>Thêm nhân sự</b> và đi thẳng Nội bộ, Hướng dẫn. Riêng <b>xin cấp / đổi vật tư nằm trong Việc của tôi</b>, không nằm ở Tôi hay Kho nữa. <b>Hướng dẫn</b> nằm riêng trên menu nên ai đăng nhập, quản lý hay nhân viên, cũng xem được. Muốn ra bản web thì bấm nút <b>Chuyển web</b> ở cạnh phải màn hình (kéo dời được), vẫn đúng mục đang xem.</span></p></div></details>
 <details class="guide-sec"><summary><span class="num">2</span>Công trình<svg class="chev" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="guide-body">
 <ul>
-<li>Menu <b>Công trình</b> là <b>dashboard</b>, ai coi cũng được: bên trái sổ chọn + thông tin công trình, dưới là <b>hình công trình</b> (chưa có hình thì bấm vào khung trống để chọn hình, có hình rồi thì <b>bấm đúp hai cái</b> vào hình để đổi hình khác, hình lưu riêng theo từng công trình) kèm nút nhanh theo vai khi đã đăng nhập (quản lý <b>Giao việc / Tiến độ</b>, nhân viên <b>Việc của tôi</b>); bên phải dải số liệu chung (tiến độ chung, hạng mục xong, việc xong, việc chưa xong / xin hỗ trợ; chưa đăng nhập thì việc đã giao, việc xong) rồi <b>5 hạng mục</b> một mạch: trạng thái <b>Chưa giao / Chờ nhận / Đang làm / Xin hỗ trợ / Đã xong</b>, làm tới bước nào, thanh tiến độ, phần trăm và giao cho ai. Quản lý thấy giao cho từng nhân viên, nhân viên chỉ thấy việc của mình, chưa đăng nhập chỉ thấy tiến độ. Bấm hạng mục là qua đúng hạng mục đó: quản lý giao việc, nhân viên xem việc của mình. Giao việc, Tiến độ, Nhân sự, Kho vật tư và Nội bộ đều theo đúng công trình đã chọn.</li>
+<li>Menu <b>Công trình</b> là <b>dashboard</b>, ai coi cũng được: bên trái sổ chọn + thông tin công trình, dưới là <b>hình công trình</b> (chưa có hình thì bấm vào khung trống để chọn hình, có hình rồi thì <b>bấm đúp hai cái</b> vào hình để đổi hình khác, hình lưu riêng theo từng công trình) kèm nút nhanh theo vai khi đã đăng nhập (quản lý <b>Giao việc / Tiến độ</b>, nhân viên <b>Việc của tôi</b>); bên phải dải số liệu chung (tiến độ chung, hạng mục xong, việc xong, việc chưa xong / xin hỗ trợ; chưa đăng nhập thì việc đã giao, việc xong) rồi <b>5 hạng mục</b> một mạch: trạng thái <b>Chưa giao / Chờ nhận / Đang làm / Xin hỗ trợ / Đã xong</b>, làm tới bước nào, thanh tiến độ, phần trăm và giao cho ai. Quản lý thấy giao cho từng nhân viên, nhân viên chỉ thấy việc của mình, chưa đăng nhập chỉ thấy tiến độ. Bấm hạng mục là qua đúng hạng mục đó: quản lý giao việc, nhân viên xem việc của mình. Giao việc, Tiến độ, Kho vật tư, Tôi và Nội bộ đều theo đúng công trình đã chọn.</li>
 <li>Kế sổ chọn công trình là <b>nút trượt Công trình mới / Sửa / Xóa</b>: kéo cục xanh qua lại rồi thả, hoặc bấm thẳng vào mục. Trượt tới <b>Công trình mới</b> để khai báo: tên công trình, đơn vị quản lý, người quản lý, địa chỉ, số điện thoại. Thêm xong công trình mới vào ngay trong sổ chọn. <b>Sửa</b> mở thông tin công trình đang chọn, <b>Xóa</b> hỏi chắc trước khi xóa.</li>
 <li>Thông tin công trình đang chọn chỉ để xem. Muốn sửa bấm <b>Sửa</b> — mở sẵn thông tin đã nhập, lưu xong tên và thông tin mới theo xuyên suốt giao việc, nhân sự, kho.</li>
 <li>Bấm <b>Xóa</b> sẽ hỏi chắc trước; xóa là xóa hết công việc, vật tư, phiếu nhập/xuất, ảnh và tiến độ của công trình đó.</li>
 </ul></div></details>
 <details class="guide-sec"><summary><span class="num">3</span>Giao việc<svg class="chev" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="guide-body">
 <ul>
-<li><b>Menu Giao việc</b> để quản lý giao việc theo hạng mục; nhân viên đăng nhập vào cùng menu đó (lúc này ghi <b>Việc của tôi</b>) chỉ xem / nhận việc của mình. <b>Menu Tiến độ</b> riêng trên thanh menu để xem từng nhân viên làm tới đâu. Nhân sự và Kho vật tư giữ nguyên.</li>
+<li><b>Menu Giao việc</b> để quản lý giao việc theo hạng mục; nhân viên đăng nhập vào cùng menu đó (lúc này ghi <b>Việc của tôi</b>) chỉ xem / nhận việc của mình. <b>Menu Tiến độ</b> riêng trên thanh menu để xem từng nhân viên làm tới đâu. Kho vật tư giữ nguyên; nhân sự đã gom vào mục <b>Tôi</b> ngay sau Kho vật tư, cả trên web lẫn trong app.</li>
 <li>Đủ 5 hạng mục: <b>Khảo sát &amp; Thiết kế, Kéo rải cáp, Hàn đấu nối, Đo kiểm &amp; Nghiệm thu, Hoàn thiện hồ sơ hoàn công</b>. Chạm ô hạng mục mới hiện quy trình + ảnh hiện trường của ô đó, theo công trình đang chọn.</li>
 <li><b>Đội cùng làm ở hạng mục:</b> giao một việc như <b>Kéo rải cáp quang</b> cho nhiều người thì ngay lúc chép chọn người đã hiện <b>Đội cùng làm</b> gồm đúng những người đó, giao xong dưới khung giao việc hiện từng việc kèm đội của việc đó — <b>bấm từng người để trải việc của người đó</b>, bấm lại thu lên. Chỉ giao một người thì chỉ hiện <b>một mình người đó</b>. Nhân viên đăng nhập kiểm tra được người <b>cùng đội, giống việc của mình</b> (cùng công trình, cùng hạng mục, cùng một việc) và bấm vào người đó để xem việc giống mình của họ; việc khác không giống việc của mình không hiện.</li>
 <li>Mỗi bước quy trình bình thường thun lại, rà chuột hoặc chạm mới bung. Gạt bật từng bước đã làm xong, phần trăm tiến độ tự nhảy.</li>
 <li>Cuối hạng mục là <b>nút trượt Làm lại các bước / Hoàn tất các quy trình</b>: kéo cục xanh qua lại rồi thả, hoặc bấm thẳng vào bên cần — trượt tới <b>Hoàn tất các quy trình</b> để lên 100%, trượt về <b>Làm lại các bước</b> để đưa về đầu.</li>
 <li>Bước đang sáng có nút <b>Ảnh hiện trường</b>: thanh kéo <b>Chụp ảnh / Tải lên</b> ngay giữa khung hình. Chụp ảnh thì máy quét độ rõ, ảnh rõ tự chụp trong 10 giây; quá hạn giữ yên tay, đưa máy ra vào rồi nhấn chụp. Dưới ô ảnh báo xanh thành công hoặc đỏ chưa được kèm nút làm lại; xem ảnh phóng to kéo qua lại được.</li>
-<li><b>Quản lý toàn quyền giao việc</b> — phải đăng nhập quản lý Đặng Hoài Thuận mới hiện khung giao việc và sửa được công trình, hạng mục, nhân sự, kho, đơn giá, bảng lương. Nhân viên đăng nhập chỉ xem việc quản lý đã giao cho mình và kiểm tra người cùng đội, giống việc của mình ở hạng mục, nhận việc bằng quét mặt, xin hỗ trợ, xin cấp thêm / thay đổi vật tư, xem bảng lương của mình và xin ứng lương; nhân viên không giao việc, không sửa kho hay lương được; làm xong việc của mình thì tự check <b>Đã xong</b> ở Việc của tôi / Tiến độ. <b>Quản lý giao việc thì nhân viên mới có việc.</b> Chưa giao thì khung <b>Việc của tôi</b> bên nhân viên để trống, không ghi tên nhân viên nữa vì tên đã hiện ở đầu trang. Cách giao chính: chọn <b>Công trình</b> (mục Công trình liệt kê từng hạng mục giao cho ai, tiến độ bao nhiêu) → menu <b>Giao việc</b> → bấm hạng mục (ví dụ Kéo rải cáp) → ngay trên đầu hạng mục là khung giao việc theo từng nhân sự, <b>bằng khung Thời gian giao việc</b> bên phải (cùng bề ngang, cùng cỡ chữ, không còn chữ Công việc giao ở ngoài vì trong thẻ từng người đã có): <b>bấm tên ai (Nguyễn Văn Việt, Lương Thanh Liêm…) thì công việc giao sổ ngay dưới tên người đó</b>, ban đầu dưới tên người đó <b>chỉ liệt kê đúng đề mục đang chọn ở trên</b> (chọn Kéo rải cáp thì chỉ có Kéo rải cáp); <b>bấm thẳng vào đề mục là chọn hết luôn</b> mọi công việc + bước của đề mục đó; <b>đã chọn hết rồi thì nút đó thành Xóa chọn, bấm lại là xóa hết chọn của đề mục đó cho nhanh (một nút hai chức năng)</b>, muốn bỏ riêng việc nào thì bỏ ô chép của việc đó; <b>nút mũi tên sổ xuống ở mép phải đề mục: bấm giữ thì sổ xuống, buông ra thun lại</b>; muốn thêm việc của đề mục khác (ví dụ Đo kiểm) thì bấm <b>Thêm công việc</b> ở dưới, danh sách trải xuống, chọn việc nào thì đề mục của việc đó <b>mọc ra thêm</b> ngay dưới và việc đó được gắn luôn, bấm đề mục mới mọc ra cũng chọn hết đề mục đó. Khối lượng riêng ngay trên hàng việc. <b>Kho theo việc</b> ngay trong thẻ từng người kèm tồn kho và hàng ngang <b>Thêm / Xóa / Sửa</b>: trong kho không có món nào thì bấm chọn dòng đó rồi <b>Xóa</b> để bỏ ra, <b>Thêm</b> để đưa món khác trong kho vào, <b>Sửa</b> để đổi số lượng; giao xong vật tư đủ tồn tự xuất cho người đó theo đúng danh sách đã sửa, thiếu ghi rõ để xin cấp thêm. <b>Thời gian giao việc</b> chỉ hai ô <b>Thời gian bắt đầu / Hạn kết thúc</b>, bấm ô mới sổ tờ lịch: trên cùng <b>Hôm nay / Ngày mai / Ngày kia</b> (bấm ngày nào khoảng việc nằm trọn ngày đó), rồi tờ lịch chọn ngày, dưới cùng <b>thanh kéo hai nút khoảng giờ</b> bắt đầu — kết thúc: Hôm nay nút bắt đầu khóa tại giờ hiện tại, Ngày mai / Ngày kia kéo tự do cả hai nút; bấm <b>Chốt thời gian</b>, ngay sau đó là <b>Vị trí giao việc</b> (chạm bản đồ để ghim), rồi mới tới khung <b>Lương</b> của người đang chọn để <b>Chốt lương</b>, cuối cùng mới bấm <b>Giao việc</b> ở dưới cùng. <b>Chưa hoàn thành bước nào mà bấm Giao việc thì máy nhắc rõ còn thiếu gì</b> (chưa gắn việc, chưa chốt thời gian, chưa ghim vị trí, chưa chốt lương cho ai) và kéo tới đúng chỗ thiếu. Giao xong việc mới hiện bên nhân viên để nhận bằng quét mặt; xem người nào làm tới đâu thì qua <b>menu Tiến độ</b> trên thanh menu.</li>
+<li><b>Quản lý toàn quyền giao việc</b> — phải đăng nhập quản lý Đặng Hoài Thuận mới hiện khung giao việc và sửa được công trình, hạng mục, nhân sự, kho, đơn giá, bảng lương. Nhân viên đăng nhập chỉ xem việc quản lý đã giao cho mình và kiểm tra người cùng đội, giống việc của mình ở hạng mục, nhận việc bằng quét mặt, xin hỗ trợ, xin cấp thêm / thay đổi vật tư, xem bảng lương của mình và xin ứng lương; nhân viên không giao việc, không sửa kho hay lương được; làm xong việc của mình thì tự check <b>Đã xong</b> ở Việc của tôi / Tiến độ. <b>Quản lý giao việc thì nhân viên mới có việc.</b> Chưa giao thì khung <b>Việc của tôi</b> bên nhân viên để trống, không ghi tên nhân viên nữa vì tên đã hiện ở đầu trang. Cách giao chính: chọn <b>Công trình</b> (mục Công trình liệt kê từng hạng mục giao cho ai, tiến độ bao nhiêu) → menu <b>Giao việc</b> → bấm hạng mục (ví dụ Kéo rải cáp) → ngay trên đầu hạng mục là khung giao việc theo từng nhân sự, <b>mỗi người một khung liên tục</b> (không còn chữ Công việc giao ở ngoài vì trong thẻ từng người đã có): <b>bấm tên ai (Nguyễn Văn Việt, Lương Thanh Liêm…) thì công việc giao sổ ngay dưới tên người đó</b>, ban đầu dưới tên người đó <b>chỉ liệt kê đúng đề mục đang chọn ở trên</b> (chọn Kéo rải cáp thì chỉ có Kéo rải cáp); <b>bấm thẳng vào đề mục là chọn hết luôn</b> mọi công việc + bước của đề mục đó; <b>đã chọn hết rồi thì nút đó thành Xóa chọn, bấm lại là xóa hết chọn của đề mục đó cho nhanh (một nút hai chức năng)</b>, muốn bỏ riêng việc nào thì bỏ ô chép của việc đó; <b>nút mũi tên sổ xuống ở mép phải đề mục: bấm giữ thì sổ xuống, buông ra thun lại</b>; muốn thêm việc của đề mục khác (ví dụ Đo kiểm) thì bấm <b>Thêm công việc</b> ở dưới, danh sách trải xuống, chọn việc nào thì đề mục của việc đó <b>mọc ra thêm</b> ngay dưới và việc đó được gắn luôn, bấm đề mục mới mọc ra cũng chọn hết đề mục đó. Khối lượng riêng ngay trên hàng việc. <b>Kho theo việc</b> ngay trong thẻ từng người kèm tồn kho và hàng ngang <b>Thêm / Xóa / Sửa</b>: trong kho không có món nào thì bấm chọn dòng đó rồi <b>Xóa</b> để bỏ ra, <b>Thêm</b> để đưa món khác trong kho vào, <b>Sửa</b> để đổi số lượng; giao xong vật tư đủ tồn tự xuất cho người đó theo đúng danh sách đã sửa, thiếu ghi rõ để xin cấp thêm. Ngay kế tiếp dưới công việc + kho theo việc của chính người đó là <b>Thời gian giao việc</b> chỉ hai ô <b>Thời gian bắt đầu / Hạn kết thúc</b>, bấm ô mới sổ tờ lịch: trên cùng <b>Hôm nay / Ngày mai / Ngày kia</b> (bấm ngày nào khoảng việc nằm trọn ngày đó), rồi tờ lịch chọn ngày, dưới cùng <b>thanh kéo hai nút khoảng giờ</b> bắt đầu — kết thúc: Hôm nay nút bắt đầu khóa tại giờ hiện tại, Ngày mai / Ngày kia kéo tự do cả hai nút; bấm <b>Chốt thời gian</b>, ngay sau đó là <b>Vị trí giao việc</b> (chạm bản đồ để ghim), rồi mới tới khung <b>Lương</b> của người đang chọn để <b>Chốt lương</b>, cuối cùng mới bấm <b>Giao việc</b> ngay cuối khung của người đó; giao xong người này máy tự mở sẵn người kế tiếp (thời gian + vị trí giữ nguyên để giao tiếp cho nhanh) — người nào xong trọn người đó rồi mới tới người kế, không lộn xộn. <b>Chưa hoàn thành bước nào mà bấm Giao việc thì máy nhắc rõ còn thiếu gì</b> (chưa gắn việc, chưa chốt thời gian, chưa ghim vị trí, chưa chốt lương cho ai) và kéo tới đúng chỗ thiếu. Giao xong việc mới hiện bên nhân viên để nhận bằng quét mặt; xem người nào làm tới đâu thì qua <b>menu Tiến độ</b> trên thanh menu.</li>
 <li><b>Thời gian bắt đầu / Hạn kết thúc</b> trong khung Thời gian giao việc: bấm ô mở tờ lịch <b>Hôm nay / Ngày mai / Ngày kia</b> + thanh kéo hai nút khoảng giờ; hôm nay nút bắt đầu khóa cứng giờ hiện tại, đầu kéo có icon ổ khóa, không kéo lùi được.</li>
 <li><b>Vị trí giao việc</b> nằm ngay sau <b>Thời gian giao việc</b>, trước <b>Lương</b>: chạm bản đồ tự định vị/ghim, chạm lại dời ghim, địa chỉ sửa lại được. Chưa ghim vị trí thì chưa chốt lương / giao việc được, máy sẽ nhắc còn thiếu vị trí.</li>
-<li><b>Lương khoán và thưởng chỉ quản lý đặt</b> — nhân viên không giao việc, không đặt lương khoán, không tự chia tiền khoán hỗ trợ và không đặt thưởng. Phía nhân viên (thẻ nhân sự, mục Tôi, việc của nhân viên) không hiện khung đặt chế độ lương / tiền khoán; nhân viên chỉ xem bảng lương của mình và xin ứng lương. Thưởng từng nhân viên quản lý đặt ở <b>Nội bộ → Nhân sự → Bảng lương</b>; chia tiền khoán hỗ trợ quản lý chốt ở chuông khi xử lý xin hỗ trợ. Quản lý gạt <b>Lương khoán – Lương tháng</b> và <b>Một ngày – Một gói</b> ngay khung Lương sau Vị trí giao việc, theo đúng người đang chọn (ví dụ anh Việt): lương tháng tự tính; lương khoán theo ngày thì máy tính số ngày từ khoảng thời gian đã kéo (8 giờ = 1 ngày) nhân tiền một ngày, khoán một gói thì trọn gói, gõ số tiền kèm tăng giảm, để trống thì tự tính theo khối lượng × đơn giá; <b>Chốt lương</b> từng người xong nút <b>Giao việc</b> ở cuối cùng mới giao được, tiền khoán đã chốt chia đều cho các việc của người đó để bảng lương cộng đúng tổng.</li>
-<li>Ngay sau khung Giao việc là <b>Mô tả công việc</b> đang chọn: mỗi việc một hình vẽ nét mảnh, rà chuột/chạm sổ xuống hình lớn kèm <b>Bước 1 / Bước 2 / Bước 3</b>, chạm lại thu lên. <b>Tiến độ từng nhân viên</b> nằm ở <b>menu Tiến độ</b> riêng: quản lý xem từng người làm tới đâu (việc xong / đang làm / chờ nhận / xin hỗ trợ, hạn gần nhất, dụng cụ vật tư theo việc), nhân viên chỉ xem tiến độ của mình: <b>Việc của tôi</b> theo đúng trật tự — trên cùng là tình trạng ca (<b>Đang trong ca — vào ca lúc 07:15 · ngày/tháng/năm</b>, đăng nhập nhận ca lúc nào ghi đủ giờ và ngày tháng đó), dưới là <b>Việc quản lý đã giao</b> trải sẵn hết việc (mọi công trình, không sổ chọn công trình, không hạng mục, không thông tin lặp), mỗi việc có nút <b>Nhận việc</b> phía sau kèm lương và vị trí như lúc giao, rồi tới <b>Xin cấp / đổi vật tư</b> và <b>Lương · ứng lương</b>, ở dưới là <b>Mô tả công việc</b> đúng hạng mục được giao (giao Đo kiểm &amp; Nghiệm thu thì chỉ mô tả đo kiểm nghiệm thu) trải dài từng việc kèm Bước 1 / 2 / 3; <b>Tiến độ</b> của nhân viên cũng không sổ chọn công trình, chỉ việc của mình, đã làm được bao nhiêu phần trăm và nút check <b>Đã xong</b> từng việc.</li>
+<li><b>Lương khoán và thưởng chỉ quản lý đặt</b> — nhân viên không giao việc, không đặt lương khoán, không tự chia tiền khoán hỗ trợ và không đặt thưởng. Phía nhân viên (thẻ nhân sự, mục Tôi, việc của nhân viên) không hiện khung đặt chế độ lương / tiền khoán; nhân viên chỉ xem bảng lương của mình và xin ứng lương. Thưởng từng nhân viên quản lý đặt ở <b>Nội bộ → Bảng lương</b>; chia tiền khoán hỗ trợ quản lý chốt ở chuông khi xử lý xin hỗ trợ. Quản lý gạt <b>Lương khoán – Lương tháng</b> và <b>Một ngày – Một gói</b> ngay khung Lương sau Vị trí giao việc, theo đúng người đang chọn (ví dụ anh Việt): lương tháng tự tính; lương khoán theo ngày thì máy tính số ngày từ khoảng thời gian đã kéo (8 giờ = 1 ngày) nhân tiền một ngày, khoán một gói thì trọn gói, gõ số tiền kèm tăng giảm, để trống thì tự tính theo khối lượng × đơn giá; <b>Chốt lương</b> xong nút <b>Giao việc</b> ngay dưới lương trong khung của người đó mới giao được cho người đó, tiền khoán đã chốt chia đều cho các việc của người đó để bảng lương cộng đúng tổng.</li>
+<li>Ngay sau khung Giao việc là <b>Mô tả công việc</b> đang chọn: mỗi việc một hình vẽ nét mảnh, rà chuột/chạm sổ xuống hình lớn kèm <b>Bước 1 / Bước 2 / Bước 3</b>, chạm lại thu lên. <b>Tiến độ từng nhân viên</b> nằm ở <b>menu Tiến độ</b> riêng: quản lý xem từng người làm tới đâu (việc xong / đang làm / chờ nhận / xin hỗ trợ, hạn gần nhất, dụng cụ vật tư theo việc), nhân viên chỉ xem tiến độ của mình: <b>Việc của tôi</b> theo đúng trật tự — trên cùng là tình trạng ca (<b>Đang trong ca — vào ca lúc 07:15 · ngày/tháng/năm</b>, đăng nhập nhận ca lúc nào ghi đủ giờ và ngày tháng đó), dưới là <b>Việc quản lý đã giao</b> trải sẵn hết việc (mọi công trình, không sổ chọn công trình, không hạng mục, không thông tin lặp), mỗi việc có nút <b>Nhận việc</b> phía sau kèm lương và vị trí như lúc giao, ngay dưới là khung <b>Xin cấp thêm / thay đổi vật tư</b> gửi quản lý duyệt (nút <b>Xin cấp / đổi vật tư</b> chạy xuống đúng khung đó; <b>lương và ứng lương nằm ở mục Tôi</b>, Việc của tôi không còn phần lương nữa), ở dưới là <b>Mô tả công việc</b> đúng hạng mục được giao (giao Đo kiểm &amp; Nghiệm thu thì chỉ mô tả đo kiểm nghiệm thu) trải dài từng việc kèm Bước 1 / 2 / 3; <b>Tiến độ</b> của nhân viên cũng không sổ chọn công trình, chỉ việc của mình, đã làm được bao nhiêu phần trăm và nút check <b>Đã xong</b> từng việc.</li>
 <li>Nhân viên nhận việc bằng quét mặt, làm xong tự check <b>Đã xong</b> từng việc của mình (bấm lại để mở lại nếu check nhầm); quản lý xem ở menu Tiến độ. Cần người phụ thì nhân viên bấm <b>Xin hỗ trợ</b> ở việc của mình: vị trí bản đồ, nhân sự cần hỗ trợ, công việc, ngày + khung giờ tự tính số giờ, nội dung — gửi xong tới quản lý qua chuông và hiện ở Nội bộ. Nhân viên không tự chia tiền khoán; quản lý chốt phần trăm chia khoán hỗ trợ ở chuông.</li>
 <li><b>Chuông</b> góc trên để nhắn quản lý khi gặp khó; có tin mới chuông rung kèm huy hiệu.</li>
 </ul></div></details>
-<details class="guide-sec"><summary><span class="num">4</span>Nhân sự<svg class="chev" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="guide-body">
+<details class="guide-sec"><summary><span class="num">4</span>Tôi — thẻ nhân sự, nhận diện, bảng lương<svg class="chev" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="guide-body">
 <ul>
-<li>Bấm <b>Thêm nhân sự</b> khai báo họ tên, chức danh (nhập tự do khi chưa có), số điện thoại, lương cơ bản. Avatar lấy xuống ngang ngực.</li>
-<li>Ở mục <b>Nhân sự</b> chỉ <b>xem tình trạng</b> của từng người — <b>Đã vào ca</b>, <b>Đã ra ca</b> hay <b>Chưa vào ca</b> kèm giờ và vị trí — không có nút quét ở đây. Nhân viên tự vào/ra ca ở phần của mình; vào/ra ca và nhận việc đều quét gương mặt thật + GPS trên bản đồ vị trí: gương mặt rõ, giữ yên trong khung là máy xác nhận (bản demo); nhân viên chưa đăng ký gương mặt thì lần quét đầu đăng ký luôn. Vào ca bắt buộc quét mặt và không tính giờ vượt; ra ca mới tính giờ vượt theo giờ công việc đã giao.</li>
+<li>Nhân sự nằm trong mục <b>Tôi</b> (sau Kho vật tư, cả web lẫn app). Quản lý bấm <b>Thêm nhân sự</b> ở đầu mục Tôi để khai báo họ tên, chức danh (nhập tự do khi chưa có), số điện thoại, lương cơ bản. Avatar lấy xuống ngang ngực.</li>
+<li>Ở mục <b>Tôi</b>, nhân viên vào <b>Tôi</b> thì thẻ của mình <b>chỉ hiện tình trạng ca ở trên cùng</b> — <b>Trong ca</b>, <b>Đã ra ca</b> hay <b>Chưa vào ca</b> kèm giờ và vị trí — vì hình + tên đã có ở đầu trang, không lặp lại ở dưới; quản lý xem thẻ từng nhân viên vẫn có hình/tên của người đó kèm tình trạng ca. Ngay dưới tình trạng ca là <b>nhận diện gương mặt</b> với <b>hai chỗ đăng ký</b>: <b>Đăng ký gương mặt</b> (mở camera lấy 3 mẫu, đăng ký lại thì thay mẫu cũ) và <b>Đăng ký vân tay</b> (vân tay/Face ID của máy đang dùng), mỗi chỗ hiện rõ <b>Đã đăng ký</b> hay <b>Chưa đăng ký</b>. Quản lý đăng ký được cho từng nhân viên ngay trên thẻ của người đó (người đó phải có mặt để quét), nhân viên chỉ đăng ký cho chính mình; đăng ký xong dùng để đăng nhập, vào/ra ca và nhận việc. Nhân viên tự vào/ra ca ngay trên thẻ của mình ở mục Tôi bằng nút <b>Vào ca — quét mặt / Ra ca — quét mặt</b> ngay dưới phần nhận diện; vào/ra ca và nhận việc đều quét gương mặt thật + GPS trên bản đồ vị trí: gương mặt rõ, giữ yên trong khung là máy xác nhận (bản demo); nhân viên chưa đăng ký gương mặt thì lần quét đầu đăng ký luôn. Vào ca bắt buộc quét mặt và không tính giờ vượt; ra ca mới tính giờ vượt theo giờ công việc đã giao.</li>
 <li>Gạt lương tháng / lương khoán từng người. Lương tháng = lương cơ bản + phụ cấp + giờ vượt × đơn giá giờ vượt; lương cơ bản tăng/giảm từng 500.000 đ.</li>
-<li>Cấu hình đơn giá và bảng lương toàn bộ chỉ quản lý xem/sửa trong <b>Nội bộ</b>. Nhân viên xem <b>bảng lương của riêng mình</b> ở mục <b>Tôi</b> hoặc thẻ nhân sự của mình, và bấm <b>Gửi xin ứng lương cho quản lý</b> kèm số tiền + lý do; quản lý duyệt ở chuông hoặc Nội bộ thì tiền đã ứng tự trừ vào thực nhận, chưa duyệt thì hiện <b>Chờ quản lý duyệt</b>. Nhân viên không sửa được dòng lương nào.</li>
+<li>Cấu hình đơn giá và bảng lương toàn bộ chỉ quản lý xem/sửa trong <b>Nội bộ</b>. Nhân viên xem <b>bảng lương của riêng mình</b> ở mục <b>Tôi</b>, ngay dưới thẻ nhân sự của mình, và bấm <b>Gửi xin ứng lương cho quản lý</b> kèm số tiền + lý do; quản lý duyệt ở chuông hoặc Nội bộ thì tiền đã ứng tự trừ vào thực nhận, chưa duyệt thì hiện <b>Chờ quản lý duyệt</b>. Nhân viên không sửa được dòng lương nào.</li>
 </ul></div></details>
 <details class="guide-sec"><summary><span class="num">5</span>Kho vật tư<svg class="chev" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="guide-body">
 <ul>
-<li>Kho theo từng công trình đang chọn: vật tư, tồn, phiếu nhập/xuất của công trình nào theo công trình đó. <b>Nhân viên</b> chỉ thấy vật tư quản lý đã xuất giao cho mình; chưa được xuất thì hiện <b>Chưa có vật tư được giao</b>. Nhân viên được <b>xin cấp vật tư thêm</b> hoặc <b>thay đổi vật tư</b> ngay ở mục Kho vật tư: chọn loại yêu cầu, vật tư, số lượng, vật tư thay thế (nếu đổi), việc liên quan và lý do rồi gửi quản lý duyệt. Quản lý duyệt thì kho mới xuất thêm / đổi vật tư thật; nhân viên không tự nhập, xuất hay xóa kho được.</li>
+<li>Kho theo từng công trình đang chọn: vật tư, tồn, phiếu nhập/xuất của công trình nào theo công trình đó. <b>Nhân viên</b> chỉ thấy vật tư quản lý đã xuất giao cho mình; chưa được xuất thì hiện <b>Chưa có vật tư được giao</b>. <b>Xin cấp vật tư thêm</b> hoặc <b>thay đổi vật tư</b> nằm trong <b>Việc của tôi</b> (khung ngay dưới việc quản lý đã giao): chọn loại yêu cầu, vật tư, số lượng, vật tư thay thế (nếu đổi), việc liên quan và lý do rồi gửi quản lý duyệt; ở Kho vật tư nhân viên chỉ xem vật tư đã được giao, có nút chạy qua Việc của tôi để xin cấp / đổi. Quản lý duyệt thì kho mới xuất thêm / đổi vật tư thật; nhân viên không tự nhập, xuất hay xóa kho được.</li>
 <li>Thanh kéo ba nấc <b>Nhập – Xuất – Tồn</b> vừa trượt vừa bấm được. Dưới là sổ xuống chọn vật tư/thiết bị, số lượng, ngày, xuất cho nhân viên nào, người nhận.</li>
 <li>Người chưa có trong danh sách: nhập kho bấm <b>Thêm người nhận</b>, xuất kho <b>Thêm người xuất / Thêm người nhận</b> — nhập tên, đơn vị, công ty, địa chỉ, số điện thoại, lưu xong người mới vào danh sách chọn sẵn kèm phiếu.</li>
 <li>Xóa loại vật tư ở Tồn/Nhập/Xuất đều hỏi chắc trước khi xóa khỏi kho công trình đang chọn.</li>
 </ul></div></details>
 <details class="guide-sec"><summary><span class="num">6</span>Nội bộ<svg class="chev" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="guide-body">
 <ul>
-<li>Quản lý đã đăng nhập bấm <b>Nội bộ quản lý</b> ở mục <b>Tôi</b> để vào <b>Nội bộ</b>. Yêu cầu xin hỗ trợ, cấp / thay đổi vật tư và ứng lương của nhân viên hiện ở <b>chuông</b> và đúng tab Nội bộ để quản lý duyệt. Hàng ba mục trong Nội bộ cũng là <b>nút trượt</b> cả trên web lẫn trong app: kéo cục xanh qua lại rồi thả, hoặc bấm thẳng vào mục — <b>Giao việc</b> (tiến độ hạng mục + theo dõi từng nhân viên), <b>Nhân sự</b> (khai báo, lương từ ngày đến ngày, đơn giá/bảng lương/lương tháng), <b>Kho vật tư</b> (tồn, phiếu nhập/xuất giao cho ai) — tất cả theo công trình đang chọn ở sổ phía trên.</li>
+<li>Quản lý đã đăng nhập bấm <b>Nội bộ quản lý</b> ở mục <b>Tôi</b> để vào <b>Nội bộ</b>. Yêu cầu xin hỗ trợ, cấp / thay đổi vật tư và ứng lương của nhân viên hiện ở <b>chuông</b> và đúng tab Nội bộ để quản lý duyệt. Hàng ba mục trong Nội bộ cũng là <b>nút trượt</b> cả trên web lẫn trong app: kéo cục xanh qua lại rồi thả, hoặc bấm thẳng vào mục — <b>Giao việc</b> (tiến độ hạng mục + theo dõi từng nhân viên), <b>Bảng lương</b> (khai báo, lương từ ngày đến ngày, đơn giá/bảng lương/lương tháng), <b>Kho vật tư</b> (tồn, phiếu nhập/xuất giao cho ai) — tất cả theo công trình đang chọn ở sổ phía trên.</li>
 <li><b>Hướng dẫn</b> nằm riêng trên <b>menu</b> (trong app là thanh dưới cùng), không nằm trong Nội bộ nữa: ai đăng nhập, quản lý hay nhân viên, cũng bấm vào xem được. Riêng mục <b>Google Drive</b> và khung nhập link Web app + mật khẩu ngay dưới mục đó chỉ quản lý đăng nhập mới thấy để nối đồng bộ; khung nhập đó trải sẵn luôn, không thun lại.</li>
 <li>Chưa nối Drive thì thay đổi chỉ nằm trong phiên mở trang này, đóng trang là mất. Quản lý nối Drive ở mục 7 trong <b>Hướng dẫn</b> trên menu một lần để dữ liệu nằm trong Drive của chủ trang.</li>
 </ul></div></details>
@@ -2712,7 +2801,34 @@ body.app .irow .num small{display:inline;margin-left:6px}
   </section>
 
   <section id="toi" data-screen aria-label="Tôi">
+    <div class="sec-head">
+      <span class="ic" data-ic="user"></span>
+      <div><h2>Tôi</h2><p id="toiSub">Thẻ nhân sự, nhận diện gương mặt, bảng lương của mình.</p></div>
+      <span class="sp"><button class="btn btn-b btn-sm hidden" id="addPersonBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Thêm nhân sự</button></span>
+    </div>
+    <div id="peopleLogin"></div>
     <div id="toiBody"></div>
+    <div class="panel hidden" id="addPersonPanel" style="margin-bottom:14px">
+      <h4>Thêm nhân sự mới</h4>
+      <div class="form-grid">
+        <div class="f"><label>Họ tên</label><input id="npName" placeholder="Ví dụ: Trần Văn B" autocomplete="off"></div>
+        <div class="f"><label>Chức danh</label><input id="npRole" list="roleList" placeholder="Nhập chức danh" autocomplete="off"><datalist id="roleList"><option value="Kỹ thuật kéo cáp"></option><option value="Kỹ thuật hàn nối"></option><option value="Kỹ thuật đo kiểm"></option><option value="Đội trưởng"></option><option value="Nhân viên hồ sơ"></option><option value="Nhân viên"></option></datalist></div>
+        <div class="f"><label>Số điện thoại</label><input id="npPhone" inputmode="tel" placeholder="09xx xxx xxx" autocomplete="off"></div>
+        <div class="f"><label>Lương cơ bản / tháng (đ)</label><span class="stepper"><button type="button" data-np-base-step="-1" aria-label="Giảm lương cơ bản">−</button><input id="npBase" inputmode="numeric" value="9.000.000" aria-label="Lương cơ bản một tháng"><button type="button" data-np-base-step="1" aria-label="Tăng lương cơ bản">+</button></span></div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+        <button class="btn btn-b btn-sm" id="npSave">Lưu nhân sự</button>
+        <button class="btn btn-o btn-sm" id="npCancel">Đóng</button>
+      </div>
+    </div>
+    <article class="person hidden" id="managerCard" style="margin-bottom:13px" aria-label="Thẻ nhân sự của quản lý Đặng Hoài Thuận">
+      <!-- Hinh + ten + so quan ly da co o dau trang: the nay khong lap lai,
+           chi giu chuc danh va dang ky nhan dien o duoi -->
+      <div class="manager-title-row"><label for="managerTitle">Chức danh</label><input class="title-input" id="managerTitle" value="Quản lý" placeholder="Nhập chức danh" aria-label="Chức danh của Đặng Hoài Thuận" autocomplete="off"></div>
+      <div id="managerBioReg"></div>
+    </article>
+    <h3 class="toi-people-head hidden" id="toiPeopleHead"><span data-ic="users"></span>Thẻ nhân sự</h3>
+    <div class="people" id="peopleList"></div>
   </section>
 
   <footer>
@@ -2872,18 +2988,26 @@ body.app .irow .num small{display:inline;margin-left:6px}
   </div>
 </div>
 
-<div class="overlay" id="bellOverlay" role="dialog" aria-modal="true">
+<div class="overlay" id="bellOverlay" role="dialog" aria-modal="true" aria-label="Chuông quản lý">
   <div class="modal bell-modal">
-    <h3>Chuông quản lý</h3>
-    <p>Nhập nội dung, chọn nhắn cho ai rồi gửi — chuông của người nhận sẽ rung</p>
-    <div class="form-grid" style="margin-top:16px">
-      <div class="f"><label>Người nhắn</label><select id="bellFrom" aria-label="Người nhắn"></select></div>
-      <div class="f"><label>Nhắn cho</label><select id="bellTo" aria-label="Nhắn cho ai"></select></div>
-      <div class="f" style="grid-column:1/-1"><label>Nội dung nhắn</label><input id="bellText" aria-label="Nội dung nhắn" placeholder="Ví dụ: Anh ơi tuyến này thiếu người kéo cáp, hỗ trợ em với…" autocomplete="off"></div>
+    <div class="bell-top">
+      <h3>Chuông quản lý</h3>
+      <div class="bell-top-btns">
+        <button type="button" class="bell-win-btn" id="bellExpand" aria-label="Bung ra toàn màn hình" aria-pressed="false" title="Bung ra"><svg class="ic-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg><svg class="ic-shrink" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/></svg></button>
+        <button type="button" class="bell-win-btn bell-win-off" id="bellOff" aria-label="Tắt chuông quản lý" title="Tắt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 12h14"/></svg></button>
+      </div>
     </div>
-    <div style="display:flex;justify-content:center;margin-top:12px"><button class="btn btn-b btn-assign" id="bellSend">Gửi tin nhắn</button></div>
-    <div id="bellList"></div>
-    <div class="row" style="margin-top:16px"><button class="btn btn-o" id="bellClose">Đóng</button></div>
+    <div class="bell-scroll">
+      <p>Nhập nội dung, chọn nhắn cho ai rồi gửi — chuông của người nhận sẽ rung</p>
+      <div class="form-grid" style="margin-top:16px">
+        <div class="f"><label>Người nhắn</label><select id="bellFrom" aria-label="Người nhắn"></select></div>
+        <div class="f"><label>Nhắn cho</label><select id="bellTo" aria-label="Nhắn cho ai"></select></div>
+        <div class="f" style="grid-column:1/-1"><label>Nội dung nhắn</label><input id="bellText" aria-label="Nội dung nhắn" placeholder="Ví dụ: Anh ơi tuyến này thiếu người kéo cáp, hỗ trợ em với…" autocomplete="off"></div>
+      </div>
+      <div style="display:flex;justify-content:center;margin-top:12px"><button class="btn btn-b btn-assign" id="bellSend">Gửi tin nhắn</button></div>
+      <div id="bellList"></div>
+      <div class="row" style="margin-top:16px"><button class="btn btn-o" id="bellClose">Đóng</button></div>
+    </div>
   </div>
 </div>
 
@@ -3018,12 +3142,15 @@ var IC={
 };
 $$("[data-ic]").forEach(function(el){el.innerHTML=IC[el.getAttribute("data-ic")]||""});
 
+/* Nhan su da gom vao muc Toi (ca nhan): menu web lan thanh duoi app
+   deu la Cong trinh, Giao viec/Viec cua toi, Tien do, Kho vat tu,
+   Toi (ngay sau Kho), Huong dan. */
 var MODULES=[
  {id:"congtrinh",label:"Công trình",short:"Công trình",icon:"folder"},
  {id:"giaoviec",label:"Giao việc",short:"Giao việc",icon:"send"},
  {id:"tiendo",label:"Tiến độ",short:"Tiến độ",icon:"steps"},
- {id:"nhansu",label:"Nhân sự",short:"Nhân sự",icon:"users"},
  {id:"kho",label:"Kho vật tư",short:"Kho",icon:"box"},
+ {id:"toi",label:"Tôi",short:"Tôi",icon:"user"},
  {id:"huongdan",label:"Hướng dẫn",short:"Hướng dẫn",icon:"book"}
 ];
 var internalOpen=false;
@@ -3567,13 +3694,14 @@ function gvMenuLabel(){
  return (typeof sessionUser!=="undefined"&&sessionUser&&sessionUser.roleLabel!=="Quản lý")?"Việc của tôi":"Giao việc";
 }
 function renderNav(){
- $("#menu").innerHTML=MODULES.map(function(m){var lb=m.id==="giaoviec"?gvMenuLabel():m.label;return '<button data-go="'+m.id+'" aria-label="'+lb+'" class="'+(m.id===curScreen?"on":"")+'">'+IC[m.icon]+'<span>'+lb+'</span></button>'}).join("");
- /* Thanh duoi co them muc Toi sat goc phai: chua dang nhap thi bam Toi
-    la khung dang nhap nhay ra ngay (chua biet nhan vien hay quan ly);
-    dang nhap roi thi Toi la phan rieng cua nguoi do (nhan vien coi
-    viec/vat tu cua minh, quan ly vao Noi bo) */
- $("#bottomnav").innerHTML=MODULES.concat([{id:"toi",short:"Tôi",icon:"user"}]).map(function(m){var sh=m.id==="giaoviec"?gvMenuLabel():m.short;return '<button data-go="'+m.id+'" aria-label="'+(m.id==="toi"?((typeof sessionUser!=="undefined"&&sessionUser)?"Tôi — phần của "+sessionUser.name:"Tôi — đăng nhập nhân viên hoặc quản lý"):sh)+'" class="'+(m.id===curScreen?"on":"")+'">'+IC[m.icon]+sh+'</button>'}).join("")
-;
+ /* Menu web va thanh duoi app cung mot thu tu, Toi nam sau Kho vat tu:
+    chua dang nhap thi bam Toi la khung dang nhap nhay ra ngay (chua
+    biet nhan vien hay quan ly); dang nhap roi thi Toi la phan ca nhan
+    cua nguoi do (the nhan su, nhan dien, bang luong; quan ly them
+    the tung nhan vien va loi vao Noi bo) */
+ function toiLabel(){return (typeof sessionUser!=="undefined"&&sessionUser)?"Tôi — phần của "+sessionUser.name:"Tôi — đăng nhập nhân viên hoặc quản lý"}
+ $("#menu").innerHTML=MODULES.map(function(m){var lb=m.id==="giaoviec"?gvMenuLabel():m.label;return '<button data-go="'+m.id+'" aria-label="'+(m.id==="toi"?toiLabel():lb)+'" class="'+(m.id===curScreen?"on":"")+'">'+IC[m.icon]+'<span>'+lb+'</span></button>'}).join("");
+ $("#bottomnav").innerHTML=MODULES.map(function(m){var sh=m.id==="giaoviec"?gvMenuLabel():m.short;return '<button data-go="'+m.id+'" aria-label="'+(m.id==="toi"?toiLabel():sh)+'" class="'+(m.id===curScreen?"on":"")+'">'+IC[m.icon]+sh+'</button>'}).join("");
 }
 var curScreen="congtrinh";
 /* Huong dan len menu rieng: ai dang nhap (quan ly hay nhan vien) cung
@@ -3592,6 +3720,7 @@ function goTo(id){
     trong khung do — khong vao trang "Chua dang nhap" thua mot buoc.
     Dang nhap roi bam Toi moi vao phan cua minh. Huy dang nhap thi o
     nguyen man dang xem. */
+ if(id==="nhansu")id="toi"; /* Nhan su da gom vao Toi */
  if(id==="toi"&&(typeof sessionUser==="undefined"||!sessionUser)){
   if(curScreen==="toi")goTo("congtrinh");
   openLogin();
@@ -3601,11 +3730,11 @@ function goTo(id){
  if(id==="noibo"){curScreen="giaoviec";showSub(true)}
  else{curScreen=id;if(id==="giaoviec")showSub(false)}
  $$("section[data-screen]").forEach(function(sec){sec.classList.toggle("screen-on",sec.id===curScreen)});
- if(curScreen==="toi"&&typeof renderToi==="function")renderToi();
+ if(curScreen==="toi"){if(typeof renderPeopleList==="function")renderPeopleList();if(typeof renderToi==="function")renderToi()}
  if(curScreen==="tiendo"&&typeof renderProgress==="function")renderProgress();
  if(curScreen==="huongdan")renderGuideAccess();
  /* Hinh bia chi o ngoai dashboard (Cong trinh) — vao trong
-    (Giao viec / Tien do / Nhan su / Kho / Toi) bo het */
+    (Giao viec / Tien do / Kho / Toi / Huong dan) bo het */
  document.body.classList.toggle("show-hero",curScreen==="congtrinh");
  renderNav();
  if(typeof positionCableBoxLabel==="function")requestAnimationFrame(positionCableBoxLabel);
@@ -3750,22 +3879,29 @@ function updateBrandUser(){
  name.textContent=u.name;
  sub.textContent=u.roleLabel+(u.phone?" · "+u.phone:"");
 }
-/* Muc Toi o thanh duoi chi co khi da dang nhap (chua dang nhap bam Toi
-   la khung dang nhap nhay ra, xem goTo): nhan vien chi thay phan cua
-   minh (viec, vat tu duoc giao, ngay cong); quan ly thay tong quan
-   cong trinh dang chon + loi vao Noi bo / Huong dan */
+/* Muc Toi (sau Kho vat tu, ca web lan app) gom het Nhan su vi day la
+   phan ca nhan: chua dang nhap bam Toi la khung dang nhap nhay ra
+   (xem goTo). Nhan vien: the nhan su cua minh (ten -> nhan dien
+   guong mat/van tay -> vao/ra ca quet mat -> ngay cong, tinh trang
+   ca) + bang luong/ung luong, o renderPeopleList ngay tren; o day
+   chi con tom tat cong trinh dang lam + nut di viec/kho/huong dan/
+   dang xuat o duoi. Quan ly: tom tat + loi vao Noi bo o tren, the
+   quan ly (nhan dien cua quan ly) va the tung nhan vien o duoi,
+   them nhan su o nut tren dau muc. Xin cap/doi vat tu khong o day
+   nua, nam trong Viec cua toi. */
 function renderToi(){
  var box=$("#toiBody");if(!box)return;
  var acts='<div class="toi-actions">';
+ var sub=$("#toiSub");
+ if(sub)sub.textContent=isManager()
+  ?"Thẻ quản lý, thẻ nhân sự, nhận diện gương mặt, bảng lương."
+  :"Thẻ nhân sự, nhận diện gương mặt, bảng lương của mình.";
  if(!sessionUser){
   box.innerHTML="";
  }else if(isManager()){
   var pj=projectJobs(),pk=khoStock();
   var pkLow=pk.filter(function(i){return i.qty<=i.min}).length;
   box.innerHTML='<article class="person">'
-   +'<div class="who"><span class="avatar"><img src="data:image/webp;base64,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" alt="Đặng Hoài Thuận đội mũ bảo hộ tại công trình"></span>'
-   +'<span style="flex:1;min-width:0"><b>'+esc(MANAGER_NAME)+'</b><small>Quản lý · '+esc(sessionUser.phone)+'</small></span>'
-   +'<span class="pill in"><span class="led"></span>Quản lý</span></div>'
    +projectSumHTML("Đang quản lý",[
      [pj.filter(function(j){return !j.done}).length,"việc đang làm"],
      [pk.length,"mặt hàng vật tư"]
@@ -3788,12 +3924,9 @@ function renderToi(){
   }else{
    var mine=jobs.filter(function(j){return j.person===p.id&&(j.project||"A")===khoProject});
    var myStock=stockLog.filter(function(l){return l.kind==="out"&&(l.project||"A")===khoProject&&l.personId===p.id}).length;
+   /* The nhan su + nhan dien + vao/ra ca + bang luong o peopleList
+      ngay tren; o day chi tom tat + nut di tiep, khong lap lai ten */
    box.innerHTML='<article class="person">'
-    +'<div class="who"><span class="avatar">'+(p.photo?'<img src="'+p.photo+'" alt="Hình '+esc(p.name)+'">':initials(p.name))+'</span>'
-    +'<span style="flex:1;min-width:0"><b>'+esc(p.name)+'</b><small>'+esc(p.role)+' · '+esc(p.phone)+'</small></span>'
-    +'<span class="pill'+(p.inShift?" in":"")+'"><span class="led"></span>'+(p.inShift?"Trong ca":"Ngoài ca")+'</span></div>'
-    +'<div class="nums" style="grid-template-columns:1fr 1fr"><div><b>'+p.days+'</b><small>Ngày công</small></div>'
-    +'<div><b>'+p.ot+'h</b><small>Giờ vượt</small></div></div>'
     +projectSumHTML("Đang làm tại",[
       [mine.filter(function(j){return !j.done}).length,"việc đang làm"],
       [mine.filter(function(j){return j.done}).length,"việc đã xong"],
@@ -3801,14 +3934,10 @@ function renderToi(){
      ])
     +acts
     +'<button class="btn btn-b btn-sm" data-toi-act="jobs">'+IC.send+'Việc của tôi</button>'
-    +'<button class="btn btn-o btn-sm" data-toi-act="kho">'+IC.box+'Vật tư · xin cấp / đổi</button>'
-    +'<button class="btn btn-o btn-sm" data-toi-act="face">'+IC.face+(p.inShift?"Ra ca — quét mặt":"Vào ca — quét mặt")+'</button>'
-    +'<button class="btn btn-o btn-sm" data-toi-act="nhansu">'+IC.users+'Thẻ nhân sự</button>'
+    +'<button class="btn btn-o btn-sm" data-toi-act="kho">'+IC.box+'Kho vật tư</button>'
     +'<button class="btn btn-o btn-sm" data-toi-act="guide">'+IC.book+'Hướng dẫn</button>'
-    +'<button class="btn btn-sm btn-danger-o full" data-toi-act="logout">Đăng xuất</button>'
-    +'</div></article>'
-    +salaryOwnHTML(p);
-   bindSalaryAdvance(box,p);
+    +'<button class="btn btn-sm btn-danger-o" data-toi-act="logout">Đăng xuất</button>'
+    +'</div></article>';
   }
  }
  $$("#toiBody [data-toi-act]").forEach(function(b){
@@ -3824,10 +3953,8 @@ function renderToi(){
    else if(a==="bell")$("#bellBtn").click();
    else if(a==="jobs")goTo("giaoviec");
    else if(a==="kho")goTo("kho");
-   else if(a==="nhansu")goTo("nhansu");
    else if(a==="internal"){goTo("giaoviec");showSub(true)}
    else if(a==="guide")goTo("huongdan");
-   else if(a==="face"){var p2=staffPerson();if(p2)openFace(p2)}
   });
  });
 }
@@ -3879,7 +4006,7 @@ function peopleRowsHTML(prefix,selectedIds){
 /* List nhan vien giao viec hien san ngay duoi Giao viec (khong so xuong):
    chep o vuong truoc ten nguoi nao thi giao viec cho nguoi do. */
 function peopleListHTML(prefix,selectedIds){
- if(!people.length)return '<div class="sa-empty"><b>Chưa có nhân viên nào</b>Thêm nhân viên ở mục Nhân sự rồi quay lại giao việc nhé.</div>';
+ if(!people.length)return '<div class="sa-empty"><b>Chưa có nhân viên nào</b>Thêm nhân viên ở mục Tôi rồi quay lại giao việc nhé.</div>';
  return '<div class="people-panel always" role="group" aria-label="Danh sách nhân viên — chép ô vuông trước tên để giao việc">'
   +peopleRowsHTML(prefix,selectedIds)+'</div>';
 }
@@ -3894,7 +4021,7 @@ function peopleDropHTML(prefix,selectedIds,open){
   +(open?'<div class="people-panel" role="group" aria-label="Danh sách nhân viên — chép ô vuông trước tên để chọn">'+rows+'</div>':"")
   +'</div>';
 }
-var stageAssign={people:[],jobKey:null,jobs:[],steps:[],openGroups:{},qtys:{},jobsOpen:true,stageId:"",qty:"",start:"",end:"",peopleOpen:false,editTime:"start",calMonth:"",timeNote:"",khoan:"",byPerson:{},openPerson:null,timeOpen:false,timeDone:false,salaryOpen:true,missing:[]};
+var stageAssign={people:[],jobKey:null,jobs:[],steps:[],openGroups:{},qtys:{},jobsOpen:true,stageId:"",qty:"",start:"",end:"",peopleOpen:false,editTime:"start",calMonth:"",timeNote:"",khoan:"",byPerson:{},openPerson:null,timeOpen:false,timeDone:false,salaryOpen:true,missing:[],missingPerson:null};
 /* Nut mui ten so xuong de muc: bam giu thi so xuong, buong thun lai */
 var saGroupHold=null,saGroupHoldClickUntil=0;
 /* Cong viec giao gan thang duoi tung nhan su: moi nguoi mot ban nhap
@@ -4106,7 +4233,7 @@ function saKitHTML(personId,derived){
    viec cua nguoi do. Nguoi chua bam chi con mot hang ten gon. */
 function saPeopleAssignHTML(){
  if(!people.length)
-  return '<div class="sa-empty"><b>Chưa có nhân viên nào</b>Thêm nhân viên ở mục Nhân sự rồi quay lại giao việc nhé.</div>';
+  return '<div class="sa-empty"><b>Chưa có nhân viên nào</b>Thêm nhân viên ở mục Tôi rồi quay lại giao việc nhé.</div>';
  var chev='<svg class="pd-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>';
  return people.map(function(x){
   var d=saPersonDraft(x.id);
@@ -4127,9 +4254,12 @@ function saPeopleAssignHTML(){
    +(names.length?" · "+esc(names.join(", ")):"")+'</small></span>'
    +'<span class="sa-person-count'+(count?"":" none")+'">'+(count?count+" việc":"Chưa giao")+'</span>'+chev+'</button>'
    +(open?'<div class="sa-person-body">'
+     +'<div class="sa-person-main">'
      +'<div class="sa-person-jobs-label">'+IC.list+'Công việc giao</div>'
      +jobListHTML(x.id)
      +(count?'<div data-sa-kit-person="'+x.id+'">'+saKitHTML(x.id,aggregateKit(kitItems))+'</div>':"")
+     +'</div>'
+     +saPersonFlowHTML(x)
      +'</div>':"")
    +'</div>';
  }).join("");
@@ -4493,6 +4623,31 @@ function saTeamPreviewHTML(jobNames){
   +'<span class="tx"><b>Đội cùng làm: '+(chosen.length===1?"Chỉ mình "+esc(names[0]):esc(names.join(", ")))+'</b>'
   +'<small>'+esc(jobText)+" · "+(chosen.length===1?"1 người":chosen.length+" người cùng đội")+'</small></span></div>';
 }
+/* Cum lien tuc ngay trong the cua MOT nguoi, ke tiep dau cong viec +
+   kho theo viec cua nguoi do: Thoi gian giao viec -> Vi tri giao
+   viec -> Luong (Chot luong) -> nut Giao viec cua dung nguoi do o
+   cuoi khung. Xong nguoi nay moi toi the nguoi ke tiep o duoi. */
+function saPersonFlowHTML(x){
+ var d=saPersonDraft(x.id),count=d.jobs.length+d.steps.length;
+ var missingHTML=(stageAssign.missing&&stageAssign.missing.length
+   &&(stageAssign.missingPerson==null||stageAssign.missingPerson===x.id))
+  ?'<div class="sa-missing" id="saMissing" role="alert"><b>Chưa giao được — còn thiếu:</b><ul>'
+   +stageAssign.missing.map(function(m){return '<li>'+esc(m)+'</li>'}).join("")+'</ul></div>'
+  :"";
+ return '<div class="sa-person-flow">'+stageTimeBoardHTML()
+  +'<div class="loc-board" id="saLocBoard"><h5>'+IC.pin+'Vị trí giao việc</h5>'
+  +'<div class="assign-map" id="pfMapTap" role="button" tabindex="0" aria-label="Bản đồ vị trí giao việc của '+esc(x.name)+' — chạm vào bản đồ để ghim vị trí"><div id="assignMapBox"></div></div>'
+  +(draft.locLabel
+     ?'<div class="loc-addr">'+IC.pin.replace("<svg",'<svg width="14" height="14" style="vertical-align:-2px"')+' '+esc(draft.locLabel)+'</div>'
+     :'<div class="loc-missing">Chưa có vị trí giao việc — chạm vào bản đồ để ghim vị trí.</div>')
+  +'</div>'
+  +saSalaryHTML()
+  +missingHTML
+  +'<div class="sa-foot"><span class="sa-note" id="saNote">'
+  +(count?esc(x.name)+": "+count+" việc":"Chưa gắn việc cho "+esc(x.name))+'</span>'
+  +'<button type="button" class="btn btn-b btn-assign" data-sa-add-person="'+x.id+'" aria-label="Giao việc cho '+esc(x.name)+'">'+IC.send+'Giao việc</button></div>'
+  +'</div>';
+}
 function stageAssignHTML(s){
  var cats=JOBCAT.filter(function(c){return c.stage===s.id});
  /* Doi hang muc thi hang muc do trai san cong viec / buoc, chep san
@@ -4522,38 +4677,13 @@ function stageAssignHTML(s){
    +listHTML+'</div>';
  }
  saSyncLegacy();
- var totalJobs=people.reduce(function(n,x){
-  var d=stageAssign.byPerson[x.id];
-  return n+(d?d.jobs.length+d.steps.length:0);
- },0);
- var summary=stageAssign.people.map(function(id){
-  var x=personById(id),d=saPersonDraft(id);
-  return (x?x.name:"")+": "+(d.jobs.length+d.steps.length)+" việc";
- }).join(" · ");
- var missingHTML=(stageAssign.missing&&stageAssign.missing.length)
-  ?'<div class="sa-missing" id="saMissing" role="alert"><b>Chưa giao được — còn thiếu:</b><ul>'
-   +stageAssign.missing.map(function(m){return '<li>'+esc(m)+'</li>'}).join("")+'</ul></div>'
-  :"";
+ /* Moi nguoi mot khung lien tuc: dau cong viec + kho theo viec, ke
+    tiep Thoi gian giao viec -> Vi tri giao viec -> Luong -> Chot
+    luong -> Giao viec cua dung nguoi do, roi moi toi nguoi ke tiep.
+    Thieu buoc nao bam Giao viec se nhac ro ngay khung nguoi do. */
  return '<div class="stage-assign"><h4>'+IC.send+'Giao việc — '+esc(s.name)+'</h4>'
-  +'<p class="sa-sub">Bấm tên nhân viên → gắn việc → thời gian → vị trí → lương → Giao việc.</p>'
-  +'<div class="sa-layout">'
+  +'<p class="sa-sub">Mỗi người một khung liên tục: gắn việc → kho theo việc → thời gian → vị trí → lương → Giao việc. Xong người này mới tới người kế tiếp.</p>'
   +'<div class="sa-people">'+saPeopleAssignHTML()+'</div>'
-  /* Ben phai theo dung thu tu anh chot: Thoi gian giao viec (chot
-     thoi gian) -> Vi tri giao viec -> Luong (chot luong) -> nut
-     Giao viec o cuoi cung. Thieu buoc nao bam Giao viec se nhac ro. */
-  +'<div class="sa-side">'+stageTimeBoardHTML()
-  +'<div class="loc-board" id="saLocBoard"><h5>'+IC.pin+'Vị trí giao việc</h5>'
-  +'<div class="assign-map" id="pfMapTap" role="button" tabindex="0" aria-label="Bản đồ vị trí giao việc — chạm vào bản đồ để ghim vị trí"><div id="assignMapBox"></div></div>'
-  +(draft.locLabel
-     ?'<div class="loc-addr">'+IC.pin.replace("<svg",'<svg width="14" height="14" style="vertical-align:-2px"')+' '+esc(draft.locLabel)+'</div>'
-     :'<div class="loc-missing">Chưa có vị trí giao việc — chạm vào bản đồ để ghim vị trí.</div>')
-  +'</div>'
-  +saSalaryHTML()
-  +missingHTML
-  +'<div class="sa-foot"><span class="sa-note" id="saNote">'+(totalJobs?esc(summary):"Chưa gắn việc cho ai")+'</span>'
-  +'<button type="button" class="btn btn-b btn-assign" id="saAdd">'+IC.send+'Giao việc</button></div>'
-  +'</div>'
-  +'</div>'
   +listHTML+'</div>';
 }
 function bindStageAssign(s){
@@ -5039,20 +5169,20 @@ function bindStageAssign(s){
    keepDraft();
    if(!stageAssign.timeDone){
     stageAssign.timeOpen=true;
-    stageAssign.missing=["Chốt thời gian giao việc trước (thời gian bắt đầu → hạn kết thúc), rồi mới tới Vị trí giao việc và Lương"];
+    stageAssign.missing=["Chốt thời gian giao việc trước (thời gian bắt đầu → hạn kết thúc), rồi mới tới Vị trí giao việc và Lương"];stageAssign.missingPerson=x.id;
     rerender("#saTimeClose");
     toast("Còn thiếu: chốt thời gian giao việc trước nhé");
     return;
    }
    if(!draft.locLabel&&draft.locLat===null){
-    stageAssign.missing=["Ghim Vị trí giao việc trên bản đồ (nằm ngay sau Thời gian giao việc), rồi mới chốt lương"];
+    stageAssign.missing=["Ghim Vị trí giao việc trên bản đồ (nằm ngay sau Thời gian giao việc), rồi mới chốt lương"];stageAssign.missingPerson=x.id;
     rerender("#pfMapTap");
     var lb=$("#saLocBoard");if(lb)lb.scrollIntoView({behavior:"smooth",block:"center"});
     toast("Còn thiếu: vị trí giao việc — chạm bản đồ để ghim nhé");
     return;
    }
    if(!(d.jobs.length+d.steps.length)){
-    toast("Anh gắn công việc cho "+x.name+" ở khung bên trái trước rồi chốt lương nhé");
+    toast("Anh gắn công việc cho "+x.name+" ở khung công việc ngay trên trước rồi chốt lương nhé");
     rerender('[data-sa-person-head="'+x.id+'"]');return;
    }
    var c=saSalaryCalc(x);
@@ -5065,7 +5195,7 @@ function bindStageAssign(s){
     return m.indexOf("Chốt lương cho "+x.name)!==0;
    });
    rerender("#saSalaryEdit");
-   toast("Đã chốt lương cho "+x.name+": "+saSalarySummary(x)+" — bấm Giao việc ở dưới cùng nhé");
+   toast("Đã chốt lương cho "+x.name+": "+saSalarySummary(x)+" — bấm Giao việc ngay cuối khung của "+x.name+" nhé");
   });
   var editBtn=$("#saSalaryEdit");
   if(editBtn)editBtn.addEventListener("click",function(){
@@ -5075,13 +5205,15 @@ function bindStageAssign(s){
   });
  })();
 
- var add=$("#saAdd");
- if(add)add.addEventListener("click",function(){
+ $$("#stageDetail [data-sa-add-person]").forEach(function(add){
+ add.addEventListener("click",function(){
   if(!isManager()){openManagerLogin();return}
   keepDraft();
-  /* Giao dung viec da gan duoi tung nguoi: Viet viec cua Viet,
-     Liem viec cua Liem, kho di theo viec cua tung nguoi. */
-  var plan=people.map(function(x){
+  /* Nut Giao viec o cuoi khung nguoi nao thi giao dung nguoi do:
+     Viet xong tron khung Viet, roi moi toi nguoi ke tiep. Viec da
+     gan san cho nguoi khac van giu nguyen, khong giao lan. */
+  var pid=Number(add.getAttribute("data-sa-add-person"));
+  var plan=people.filter(function(x){return x.id===pid}).map(function(x){
    var d=saPersonDraft(x.id);
    var cats=d.jobs.map(function(k){return catByKey(k)})
     .concat(d.steps.map(function(key){
@@ -5096,11 +5228,10 @@ function bindStageAssign(s){
      vi tri giao viec -> chot luong tung nguoi -> giao viec. */
   var missing=[],focusSel=null,scrollSel=null;
   if(!plan.length){
-   missing.push("Gắn công việc cho nhân viên — bấm tên nhân viên rồi bấm đề mục để chọn hết, hoặc bấm Thêm công việc ở dưới");
-   if(people.length){
-    stageAssign.openPerson=people[0].id;
-    focusSel='[data-sa-person-head="'+people[0].id+'"]';
-   }
+   var who=personById(pid);
+   missing.push("Gắn công việc cho "+(who?who.name:"nhân viên")+" — bấm đề mục để chọn hết, hoặc bấm Thêm công việc ở dưới");
+   stageAssign.openPerson=pid;
+   focusSel='[data-sa-person-head="'+pid+'"]';
   }
   plan.forEach(function(row){
    row.cats.forEach(function(c){
@@ -5140,14 +5271,14 @@ function bindStageAssign(s){
    }
   });
   if(missing.length){
-   stageAssign.missing=missing;
+   stageAssign.missing=missing;stageAssign.missingPerson=pid;
    rerender(focusSel);
    var target=$(scrollSel||focusSel||"#saMissing");
    if(target)target.scrollIntoView({behavior:"smooth",block:"center"});
    toast("Chưa giao được — còn thiếu: "+missing.join(" · "));
    return;
   }
-  stageAssign.missing=[];
+  stageAssign.missing=[];stageAssign.missingPerson=null;
   var endParts=end.split("T"),summary=[],total=0;
   plan.forEach(function(row){
    var x=row.person;
@@ -5194,12 +5325,35 @@ function bindStageAssign(s){
   curPerson=plan[0].person.id;
   if(typeof draft!=="undefined")draft.people=plan.map(function(row){return row.person.id});
   stageAssign.timeOpen=false;
+  /* Xong tron nguoi nay: xoa ban nhap viec/kho/luong da giao cua
+     nguoi do de khong giao trung, thoi gian + vi tri giu nguyen de
+     giao tiep cho nhanh, roi tu mo san nguoi ke tiep. */
+  var doneDraft=saPersonDraft(pid);
+  doneDraft.jobs=[];doneDraft.steps=[];doneDraft.qtys={};
+  doneDraft.kitRemoved=[];doneDraft.kitAdded=[];doneDraft.kitQty={};
+  doneDraft.kitSel="";doneDraft.kitAddOpen=false;doneDraft.kitEdit=false;
+  doneDraft.addOpen=false;doneDraft.salaryDone=false;
+  saSyncLegacy();
+  var idx=people.map(function(x){return x.id}).indexOf(pid);
+  var nextPerson=(idx>=0&&idx<people.length-1)?people[idx+1]:null;
+  if(nextPerson){
+   stageAssign.openPerson=nextPerson.id;
+   stageAssign.salaryOpen=!saPersonDraft(nextPerson.id).salaryDone;
+  }else{
+   stageAssign.openPerson=pid;stageAssign.salaryOpen=true;
+  }
   renderStages();renderPeople();renderSalary();renderStats();renderDetail();
   if(typeof renderProgress==="function")renderProgress();
   if(typeof internalOpen!=="undefined"&&internalOpen)renderInternal();
+  if(nextPerson)setTimeout(function(){
+   var head=document.querySelector('[data-sa-person-head="'+nextPerson.id+'"]');
+   if(head)head.scrollIntoView({behavior:"smooth",block:"start"});
+  },80);
   toast("Quản lý "+MANAGER_NAME+" đã giao "+total+" việc — "+summary.join(" · ")
    +" · "+curProjectName()+" · bắt đầu "+fmtDTLocal(start)+" · kết thúc "+fmtDTLocal(end)
-   +" · kho đã tự theo việc từng người — nhân viên bấm Nhận việc, quét mặt để nhận");
+   +" · kho đã tự theo việc — nhân viên bấm Nhận việc, quét mặt để nhận"
+   +(nextPerson?" — đã mở sẵn "+nextPerson.name+" để giao tiếp":""));
+ });
  });
 }
 
@@ -6079,13 +6233,14 @@ function bindSegDrag(seg,leftVal,rightVal,choose){
    choose(b.getAttribute("data-val"));
   });
  });
- var dragX=null;
+ var dragX=null,dragId=null;
  seg.addEventListener("pointerdown",function(e){
-  dragX=e.clientX;
+  if(e.button!==undefined&&e.button>0)return;
+  dragX=e.clientX;dragId=e.pointerId;
   if(seg.setPointerCapture){try{seg.setPointerCapture(e.pointerId)}catch(err){}}
  });
  seg.addEventListener("pointermove",function(e){
-  if(dragX===null)return;
+  if(dragX===null||e.pointerId!==dragId)return;
   var dx=e.clientX-dragX,thumb=seg.querySelector("i");
   if(thumb&&Math.abs(dx)>6){
    thumb.style.transition="none";
@@ -6094,8 +6249,8 @@ function bindSegDrag(seg,leftVal,rightVal,choose){
   }
  });
  function end(e){
-  if(dragX===null)return;
-  var dx=e.clientX-dragX;dragX=null;
+  if(dragX===null||e.pointerId!==dragId)return;
+  var dx=e.clientX-dragX;dragX=null;dragId=null;
   var thumb=seg.querySelector("i");
   if(thumb){thumb.style.transition="";thumb.style.left=""}
   var val;
@@ -6106,7 +6261,13 @@ function bindSegDrag(seg,leftVal,rightVal,choose){
   choose(val);
  }
  seg.addEventListener("pointerup",end);
- seg.addEventListener("pointercancel",function(){dragX=null;renderPeople()});
+ seg.addEventListener("pointercancel",function(){
+  /* Huy giua chung thi cuc xanh tra ve dung ben dang chon, khong de
+     lech mot cho roi dung do nhu bi do */
+  dragX=null;dragId=null;
+  var thumb=seg.querySelector("i");
+  if(thumb){thumb.style.transition="";thumb.style.left=""}
+ });
 }
 function renderPeople(){
  updateBrandUser(); /* doi hinh / dong bo Drive xong dau trang theo hinh user moi */
@@ -6213,18 +6374,21 @@ function renderPeople(){
   ?'<div class="panel own-jobs">'+caChipOwn
    +'<h4>'+IC.list+'Việc quản lý đã giao</h4><div id="personJobs"></div>'
    +'<div class="own-actions">'
-   +'<button type="button" class="btn btn-o" id="pfMaterialBtn">'+IC.box+'Xin cấp / đổi vật tư</button>'
-   +'<button type="button" class="btn btn-o" id="pfSalaryBtn">'+IC.wallet+'Lương · ứng lương</button>'
+   +'<button type="button" class="btn btn-o" id="pfMaterialBtn" style="grid-column:1/-1">'+IC.box+'Xin cấp / đổi vật tư</button>'
    +'</div></div>'
+   /* Viec cua toi chi con xin cap/doi vat tu: form nam ngay duoi
+      viec da giao, tren mo ta cong viec. Luong/ung luong o muc Toi */
+   +materialRequestHTML(p)
    +ownDescHTML(p)
   :'<div style="margin-top:14px">'+descPanel+'</div>'
    +'<div class="panel jobs-below"><h4>'+IC.list+'Việc của '+esc(p.name)+'</h4><div id="personJobs"></div></div>';
  var pfb=$("#pfFaceBtn");
  if(pfb)pfb.addEventListener("click",function(){readDraft();openFace(p)});
  var pfm=$("#pfMaterialBtn");
- if(pfm)pfm.addEventListener("click",function(){goTo("kho")});
- var pfs=$("#pfSalaryBtn");
- if(pfs)pfs.addEventListener("click",function(){goTo("toi")});
+ if(pfm)pfm.addEventListener("click",function(){
+  var mp=$("#matReqPanel");if(mp)mp.scrollIntoView({behavior:"smooth",block:"start"});
+ });
+ if(!canAssign)bindMaterialRequest($("#personFrame"),p);
  if(typeof renderProgress==="function")renderProgress();
  updateKhoanAuto();
  mountAssignMap();
@@ -6257,18 +6421,197 @@ function mountAssignMap(){
 
 /* Phan he Nhan su: ly lich, ngay cong, vuot cong, cham cong Face ID + GPS,
    gat luong thang / luong khoan cho tung nguoi (dong bo voi Cong viec). */
+
+/* ===== Dang ky nhan dien ngay trong muc Nhan su =====
+   The cua tung nguoi co hai cho dang ky: guong mat va van tay.
+   Guong mat: mo camera lay 3 mau, luu mau so vao dung ho so nguoi do
+   (dang ky lai thi thay mau cu), dong bo Drive nhu dang ky o dang nhap.
+   Van tay: van tay/Face ID cua chinh may dang dung (WebAuthn), luu
+   ma khoa vao ho so nguoi do tren may nay.
+   Phan quyen: quan ly dang ky duoc cho tung nhan vien (nguoi do co mat
+   de quet); nhan vien chi dang ky cho chinh minh. */
+var FINGER_ICON_SVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M6.5 10.5a6 6 0 0 1 11 0c0 3-.5 5.5-1.5 8"/><path d="M9.5 11a3.2 3.2 0 0 1 5.6 2.1c-.2 2.4-.8 4.7-1.8 6.9"/><path d="M12 11.5v3c0 2.2-.4 4.4-1.2 6.5"/><path d="M5 13.5c.3 2.8 1 5 2 7M19.5 8.5A9 9 0 0 0 5 6"/><path d="M3.6 10.2c.4-2.4 1.6-4.5 3.4-6"/></svg>';
+function bioRegHTML(rec,name,idKey){
+ var faceOn=faceSamplesOf(rec).length>0;
+ var fingerOn=!!(rec&&rec.fingerCred);
+ return '<div class="bio-reg" aria-label="Đăng ký nhận diện của '+esc(name)+'">'
+  +'<p class="bio-reg-head">'+IC.face+'Đăng ký nhận diện</p>'
+  +'<div class="bio-reg-row">'
+  +'<button type="button" class="bio-reg-btn'+(faceOn?" on":"")+'" data-bio-reg="face" data-bio-id="'+idKey+'" aria-label="'+(faceOn?"Đăng ký lại gương mặt":"Đăng ký gương mặt")+' của '+esc(name)+' — '+(faceOn?"đã đăng ký":"chưa đăng ký")+'">'
+  +IC.face+'<b>'+(faceOn?"Đăng ký lại gương mặt":"Đăng ký gương mặt")+'</b><small>'+(faceOn?"Đã đăng ký ✓":"Chưa đăng ký")+'</small></button>'
+  +'<button type="button" class="bio-reg-btn'+(fingerOn?" on":"")+'" data-bio-reg="finger" data-bio-id="'+idKey+'" aria-label="'+(fingerOn?"Đăng ký lại vân tay":"Đăng ký vân tay")+' của '+esc(name)+' — '+(fingerOn?"đã đăng ký trên máy này":"chưa đăng ký")+'">'
+  +FINGER_ICON_SVG+'<b>'+(fingerOn?"Đăng ký lại vân tay":"Đăng ký vân tay")+'</b><small>'+(fingerOn?"Đã đăng ký trên máy này ✓":"Chưa đăng ký trên máy này")+'</small></button>'
+  +'</div></div>';
+}
+function bioRegTarget(idKey){
+ if(idKey==="manager"){
+  if(!isManager()){toast("Chỉ quản lý "+MANAGER_NAME+" mới đăng ký nhận diện cho quản lý được");return null}
+  return {rec:managerBio,name:MANAGER_NAME,faceStamp:"face",fingerStamp:"finger",userKey:"manager-"+MANAGER_PHONE};
+ }
+ var p=personById(Number(idKey));if(!p)return null;
+ var sp=staffPerson();
+ if(!isManager()&&(!sp||sp.id!==p.id)){toast("Nhân viên chỉ đăng ký gương mặt / vân tay cho chính mình");return null}
+ return {rec:p,name:p.name,faceStamp:"bioFaceAt",fingerStamp:"bioFingerAt",userKey:"staff-"+p.id};
+}
+function bindBioReg(root){
+ if(!root)return;
+ $$("[data-bio-reg]",root).forEach(function(b){
+  b.addEventListener("click",function(){
+   var target=bioRegTarget(b.getAttribute("data-bio-id"));if(!target)return;
+   if(b.getAttribute("data-bio-reg")==="face")openBioFaceRegister(target);
+   else registerFingerFor(target,b);
+  });
+ });
+}
+/* Van tay / Face ID cua may nay cho dung nguoi tren the */
+function registerFingerFor(target,btn){
+ if(!window.PublicKeyCredential||!navigator.credentials||!window.crypto||!crypto.getRandomValues){
+  toast("Máy/trình duyệt này chưa hỗ trợ vân tay/Face ID trong trang — anh mở trang trực tiếp bằng trình duyệt trên máy có vân tay/Face ID nhé.");
+  return;
+ }
+ var oldHTML=btn.innerHTML;
+ btn.disabled=true;
+ btn.innerHTML=FINGER_ICON_SVG+'<b>Đang mở vân tay…</b><small>Anh xác nhận theo máy nhé</small>';
+ var challenge=new Uint8Array(32);crypto.getRandomValues(challenge);
+ var req;
+ try{
+  req=navigator.credentials.create({publicKey:{challenge:challenge,
+   rp:{name:"Thi công công trình viễn thông"},
+   user:{id:new TextEncoder().encode(target.userKey),name:target.name,displayName:target.name},
+   pubKeyCredParams:[{type:"public-key",alg:-7},{type:"public-key",alg:-257}],
+   authenticatorSelection:{authenticatorAttachment:"platform",
+    userVerification:"preferred",residentKey:"discouraged"},
+   timeout:60000,attestation:"none"}});
+ }catch(e){req=Promise.reject(e)}
+ req.then(function(cred){
+  if(!cred){btn.disabled=false;btn.innerHTML=oldHTML;
+   toast("Chưa xác nhận được vân tay/Face ID — anh bấm Đăng ký vân tay lại nhé.");return}
+  target.rec.fingerCred=bufToB64url(cred.rawId);
+  target.rec[target.fingerStamp]=new Date().toISOString();
+  var saved=(typeof dgAutoSave==="function")&&dgAutoSave();
+  renderPeopleList();
+  toast("Đã đăng ký vân tay/Face ID của "+target.name+" trên máy này ✓"+(saved?" Đang lưu lên Google Drive…":""));
+ },function(){
+  btn.disabled=false;btn.innerHTML=oldHTML;
+  toast("Chưa đăng ký được vân tay/Face ID cho "+target.name+" (hủy hoặc khung mở trang chặn) — anh mở trang trực tiếp bằng trình duyệt rồi bấm Đăng ký vân tay lại nhé.");
+ });
+}
+/* Dang ky guong mat tu the nhan su: dung lai khung quet mat, chi dang ky,
+   khong vao/ra ca, khong can GPS */
+var bioFaceReg=null;
+function openBioFaceRegister(target){
+ warmFaceEngine();
+ bioFaceReg=target;
+ facePerson=null;faceJob=null;gpsText="";faceLat=null;faceLng=null;faceDone=false;faceCamOk=false;stopFace();
+ faceOkMsg="";
+ $("#faceTitle").textContent="Đăng ký gương mặt — "+target.name;
+ $("#faceSub").textContent=(faceSamplesOf(target.rec).length
+  ?target.name+" đã có gương mặt đăng ký — quét lần này đăng ký lại, thay mẫu cũ. "
+  :"Đăng ký gương mặt lần đầu cho "+target.name+". ")
+  +"Anh đưa mặt của "+target.name+" vào giữa khung, đủ sáng, nhìn thẳng, giữ yên — máy lấy đủ 3 mẫu là xong.";
+ $("#faceScanTx").textContent="Quét gương mặt";
+ $("#faceBox").className="face scanning";
+ var fm=$("#faceMeter");if(fm)fm.style.width="0%";
+ var gpsRow=$("#faceOverlay .gps");if(gpsRow)gpsRow.classList.add("hidden");
+ var fmap=$("#faceMap");if(fmap)fmap.classList.add("hidden");
+ $("#otWrap").classList.add("hidden");
+ faceMsg("Đang mở camera trước để đăng ký gương mặt…");
+ $("#faceOverlay").classList.add("open");
+ startBioFaceRegCamera();
+}
+function startBioFaceRegCamera(){
+ if(!bioFaceReg)return;
+ faceMsg("Đang mở camera trước để đăng ký gương mặt của "+bioFaceReg.name+"…");
+ $("#faceBox").className="face scanning";
+ $("#faceScanTx").textContent="Quét gương mặt";
+ if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){
+  faceCamOk=false;$("#faceBox").className="face";
+  $("#faceScanTx").textContent="Mở camera quét mặt";
+  faceMsg("Máy chưa mở được camera trước — chưa đăng ký gương mặt được. Anh kiểm tra camera / quyền camera rồi nhấn Mở camera quét mặt nhé.","bad");
+  return;
+ }
+ navigator.mediaDevices.getUserMedia(
+  {video:{facingMode:{ideal:"user"},width:{ideal:640},height:{ideal:480}},audio:false})
+ .then(function(stream){
+  if(faceDone||!bioFaceReg||!$("#faceOverlay").classList.contains("open")){
+   stream.getTracks().forEach(function(t){t.stop()});return;
+  }
+  faceStream=stream;faceCamOk=true;
+  var v=$("#faceVideo");v.srcObject=stream;v.classList.remove("hidden");
+  $("#faceIcon").classList.add("hidden");
+  return v.play();
+ }).then(function(){
+  if(faceStream&&!faceDone&&bioFaceReg)startBioFaceRegScan();
+ }).catch(function(){
+  faceCamOk=false;faceStream=null;
+  $("#faceBox").className="face";
+  $("#faceScanTx").textContent="Mở camera quét mặt";
+  faceMsg("Chưa cho phép mở camera trước — chưa đăng ký gương mặt được. Anh cho phép camera rồi nhấn Mở camera quét mặt nhé.","bad");
+ });
+}
+function startBioFaceRegScan(){
+ if(faceTimer){clearInterval(faceTimer);faceTimer=null}
+ var target=bioFaceReg;
+ if(!target||faceDone||faceScanning)return;
+ faceScanning=true;
+ $("#faceBox").className="face scanning";
+ $("#faceScanTx").textContent="Quét gương mặt";
+ faceMsg("Đang đăng ký gương mặt của "+target.name+" — anh nhìn thẳng vào khung, giữ yên nhé…");
+ loadFaceEngine(function(t){if(!faceDone&&bioFaceReg)faceMsg(t)}).then(function(){
+  if(faceDone||!bioFaceReg||!faceStream||!$("#faceOverlay").classList.contains("open")){
+   faceScanning=false;return;
+  }
+  /* samples rong: luon lay 3 mau moi, dang ky lai thi thay mau cu */
+  runFaceScan({video:$("#faceVideo"),samples:[],who:target.name,timeoutMs:30000,
+   alive:function(){return !faceDone&&!!bioFaceReg&&!!faceStream&&$("#faceOverlay").classList.contains("open")},
+   onMsg:function(t,c){faceMsg(t,c)},
+   onMeter:function(pct){var m=$("#faceMeter");if(m)m.style.width=pct+"%"},
+   onDone:function(res){
+    faceScanning=false;
+    if(faceDone||!bioFaceReg)return;
+    if(res.ok&&res.enrolled){
+     var saved=saveFaceEnrollment(target.rec,res.samples,target.faceStamp);
+     faceDone=true;stopFace();
+     $("#faceBox").className="face ok";
+     $("#faceScanTx").textContent="Đã đăng ký ✓";
+     faceMsg("Đã đăng ký gương mặt của "+target.name+" ✓"+(saved?" Đang lưu lên Google Drive…":" Mẫu gương mặt đã lưu vào hồ sơ — sẽ lên Google Drive ở lần đồng bộ tới."),"ok");
+     setTimeout(function(){
+      bioFaceReg=null;
+      $("#faceOverlay").classList.remove("open");
+      renderPeopleList();
+      toast("Đã đăng ký gương mặt của "+target.name+" ✓");
+     },950);
+    }else if(res.reason==="timeout"){
+     $("#faceBox").className="face";
+     $("#faceScanTx").textContent="Quét lại gương mặt";
+     faceMsg("Chưa lấy đủ mẫu gương mặt của "+target.name+" — anh đủ sáng, đưa mặt vào giữa khung, nhìn thẳng rồi nhấn Quét lại gương mặt nhé.","bad");
+    }
+   }});
+ },function(){
+  faceScanning=false;
+  if(faceDone||!bioFaceReg)return;
+  $("#faceBox").className="face";
+  $("#faceScanTx").textContent="Quét lại gương mặt";
+  faceMsg("Chưa tải được bộ nhận diện gương mặt (mạng yếu hoặc bị chặn) — anh kiểm tra mạng rồi nhấn Quét lại gương mặt nhé.","bad");
+ });
+}
+
 function renderPeopleList(){
  var box=$("#peopleList");if(!box)return;
- /* Phan quyen: nhan vien chi coi cua minh, quan ly coi het */
+ /* The nhan su nam trong muc Toi: nhan vien chi coi the cua minh,
+    quan ly coi the quan ly + the tung nhan vien */
  var staff=staffPerson();
+ var ph=$("#toiPeopleHead");if(ph)ph.classList.toggle("hidden",!isManager());
  var mc=$("#managerCard");if(mc)mc.classList.toggle("hidden",!isManager());
+ var mbr=$("#managerBioReg");
+ if(mbr){mbr.innerHTML=(isManager()&&typeof managerBio!=="undefined")?bioRegHTML(managerBio,MANAGER_NAME,"manager"):"";bindBioReg(mbr)}
  var mt0=$("#managerTitle");if(mt0)mt0.readOnly=!isManager();
  var ap=$("#addPersonBtn");if(ap)ap.classList.toggle("hidden",!isManager());
  if(!isManager()){var app0=$("#addPersonPanel");if(app0)app0.classList.add("hidden")}
  var plogin=$("#peopleLogin");
  if(!isManager()&&!staff){
-  /* Khung dang nhap nam ngay duoi tieu de Nhan su, truoc moi phan con lai,
-     dung vi tri nhu o Cong viec va Kho vat tu */
+  /* Chua dang nhap ma o muc Toi: khung dang nhap ngay duoi tieu de
+     Toi, truoc moi phan con lai */
   box.innerHTML="";
   if(plogin){plogin.innerHTML=loginPromptHTML();bindLoginPrompt(plogin)}
   return;
@@ -6276,12 +6619,24 @@ function renderPeopleList(){
  if(plogin)plogin.innerHTML="";
  var list=staff?[staff]:people;
  box.innerHTML=list.map(function(p){
-  return '<article class="person'+(p.id===curPerson?" on":"")+'">'
-   +'<div class="who">'+(isManager()
+  var own=!!(staff&&p.id===staff.id);
+  var shiftBox='<div class="shift-status'+(p.inShift?" in":(p.outAt?" out":""))+'" role="status" aria-label="Tình trạng ca: '+(p.inShift?"trong ca, đã vào ca":(p.outAt?"đã ra ca":"chưa vào ca"))+'"><span class="dot" aria-hidden="true"></span><span class="tx"><b>Tình trạng: '+(p.inShift?"Trong ca":(p.outAt?"Đã ra ca":"Chưa vào ca"))+'</b>'
+   +'<small>'+(p.inShift?("Vào ca lúc "+shiftWhen(p.since,p.sinceDate)+" · Vị trí: "+esc(p.gps||"Đã ghi vị trí GPS")):(p.outAt?("Ra ca lúc "+shiftWhen(p.outAt,p.outDate)+(p.since?" · Vào ca lúc "+shiftWhen(p.since,p.sinceDate):"")+(p.gps?" · Vị trí: "+esc(p.gps):"")):"Chưa có lượt vào ca"))+'</small></span></div>';
+  /* The cua chinh nhan vien dang dang nhap: hinh + ten + so da co o
+     dau trang nen bo han khoi nay, chi de tinh trang ca o tren cung.
+     Quan ly xem the tung nhan vien thi van co hinh/ten de phan biet. */
+  return '<article class="person'+(p.id===curPerson?" on":"")+(own?" own":"")+'">'
+   +(own?shiftBox:'<div class="who">'+(isManager()
      ?'<button class="avatar avatar-btn" data-list-photo="'+p.id+'" aria-label="Hình của '+esc(p.name)+' — chạm để đổi hình">'+(p.photo?'<img src="'+p.photo+'" alt="Hình '+esc(p.name)+'">':initials(p.name))+'</button>'
      :'<span class="avatar">'+(p.photo?'<img src="'+p.photo+'" alt="Hình '+esc(p.name)+'">':initials(p.name))+'</span>')
    +'<span style="flex:1;min-width:0"><b>'+esc(p.name)+'</b><span class="title-row"><label for="title-'+p.id+'">Chức danh</label><input class="title-input" id="title-'+p.id+'" data-person-title="'+p.id+'" value="'+esc(p.role)+'" placeholder="Nhập chức danh" aria-label="Chức danh của '+esc(p.name)+'" autocomplete="off"'+(isManager()?"":" readonly")+'><small>'+esc(p.phone)+'</small></span></span>'
-   +'<span class="pill'+(p.inShift?" in":"")+'"><span class="led"></span>'+(p.inShift?"Đã vào ca":(p.outAt?"Đã ra ca":"Chưa vào ca"))+'</span></div>'
+   +'<span class="pill'+(p.inShift?" in":"")+'"><span class="led"></span>'+(p.inShift?"Đã vào ca":(p.outAt?"Đã ra ca":"Chưa vào ca"))+'</span></div>')
+   /* Nhan dien guong mat ngay duoi ten/chuc danh; the cua chinh
+      nhan vien dang dang nhap co them nut vao/ra ca quet mat */
+   +bioRegHTML(p,p.name,p.id)
+   +(staff&&p.id===staff.id
+     ?'<button type="button" class="btn btn-b ca-face-btn" data-own-face>'+IC.face+(p.inShift?"Ra ca — quét mặt":"Vào ca — quét mặt")+'</button>'
+     :"")
    +'<div class="nums"'+(isManager()?"":' style="grid-template-columns:1fr 1fr"')+'><div><b>'+p.days+'</b><small>Ngày công</small></div><div><b>'+p.ot+'h</b><small>Giờ vượt</small></div>'
    +(isManager()?'<div><b>'+(p.mode==="thang"?"Tháng":"Khoán")+'</b><small>Chế độ lương</small></div>':"")+'</div>'
    +(isManager()
@@ -6289,9 +6644,12 @@ function renderPeopleList(){
       +'<button data-list-mode="thang" data-id="'+p.id+'" class="'+(p.mode==="thang"?"on":"")+'">Lương tháng</button>'
       +'<button data-list-mode="khoan" data-id="'+p.id+'" class="'+(p.mode==="khoan"?"on":"")+'">Lương khoán</button></div>'
      :"")
-   +'<div class="shift-status'+(p.inShift?" in":(p.outAt?" out":""))+'" role="status" aria-label="Tình trạng của '+esc(p.name)+': '+(p.inShift?"đã vào ca":(p.outAt?"đã ra ca":"chưa vào ca"))+'"><span class="dot" aria-hidden="true"></span><span class="tx"><b>Tình trạng: '+(p.inShift?"Đã vào ca":(p.outAt?"Đã ra ca":"Chưa vào ca"))+'</b>'
-   +'<small>'+(p.inShift?("Vào ca lúc "+shiftWhen(p.since,p.sinceDate)+" · Vị trí: "+esc(p.gps||"Đã ghi vị trí GPS")):(p.outAt?("Ra ca lúc "+shiftWhen(p.outAt,p.outDate)+(p.since?" · Vào ca lúc "+shiftWhen(p.since,p.sinceDate):"")+(p.gps?" · Vị trí: "+esc(p.gps):"")):"Chưa có lượt vào ca"))+'</small></span></div>'
+   +(own?"":shiftBox)
    +'</article>'}).join("")+(staff?salaryOwnHTML(staff):"");
+ bindBioReg(box);
+ $$("#peopleList [data-own-face]").forEach(function(b){b.addEventListener("click",function(){
+  var sp=staffPerson();if(sp)openFace(sp);
+ })});
  if(staff)bindSalaryAdvance(box,staff);
  $$("#peopleList [data-list-mode]").forEach(function(b){b.addEventListener("click",function(){
    if(!requireManager())return;
@@ -6994,7 +7352,7 @@ $("#bellSend").addEventListener("click",function(){
  var sp=staffPerson();
  if(!isManager()&&!sp){
   toast("Đăng nhập trước nhé — nhân viên nhắn quản lý, quản lý nhắn nhân viên");
-  $("#bellOverlay").classList.remove("open");openStaffLogin();return;
+  closeBell();openStaffLogin();return;
  }
  var text=$("#bellText").value.trim();
  if(!text){toast("Anh nhập nội dung nhắn trước nhé");$("#bellText").focus();return}
@@ -7611,7 +7969,23 @@ function loginGoAction(){
  if(!p.inShift){toast(p.name+" chưa vào ca — bắt buộc quét gương mặt để vào ca");openFace(p)}
  else toast(isNewReg?("Đã đăng ký nhân viên mới: "+p.name+" · "+p.phone):("Đã đăng nhập nhân viên: "+p.name+" · "+p.phone));
 }
-$("#bellClose").addEventListener("click",function(){$("#bellOverlay").classList.remove("open")});
+/* Thanh tren khung chuong: dau gach tat luon, dau bung ra / thu nho.
+   Tat xong mo lai ve khung thuong, muon bung thi bam dau bung ra. */
+function closeBell(){
+ var ov=$("#bellOverlay");ov.classList.remove("open");ov.classList.remove("expanded");
+ var ex=$("#bellExpand");
+ ex.setAttribute("aria-pressed","false");
+ ex.setAttribute("aria-label","Bung ra toàn màn hình");
+ ex.title="Bung ra";
+}
+$("#bellClose").addEventListener("click",closeBell);
+$("#bellOff").addEventListener("click",closeBell);
+$("#bellExpand").addEventListener("click",function(){
+ var on=$("#bellOverlay").classList.toggle("expanded");
+ this.setAttribute("aria-pressed",on?"true":"false");
+ this.setAttribute("aria-label",on?"Thu nhỏ khung chuông quản lý":"Bung ra toàn màn hình");
+ this.title=on?"Thu nhỏ":"Bung ra";
+});
 
 /* ===== Quan ly noi bo theo tab: Hang muc / Giao viec / Nhan su / Kho ===== */
 var itab="giaoviec",itabFrom="",itabTo="",itabSuppressClickUntil=0;
@@ -8002,7 +8376,10 @@ function openFace(p,job){
  if(!isManager()&&(!spFace||spFace.id!==p.id)){
   toast("Nhân viên chỉ quét mặt vào / ra ca và nhận việc của mình");return;
  }
+ bioFaceReg=null;
  facePerson=p;faceJob=job||null;gpsText="";faceLat=null;faceLng=null;faceDone=false;faceCamOk=false;stopFace();
+ var gpsRow0=$("#faceOverlay .gps");if(gpsRow0)gpsRow0.classList.remove("hidden");
+ var fmap0=$("#faceMap");if(fmap0)fmap0.classList.remove("hidden");
  var fm0=$("#faceMap");
  if(fm0)fm0.innerHTML='<div class="map-empty">'+IC.pin+'<span>Đang lấy vị trí '+faceAction()+'…<br>Bản đồ hiện ở đây khi có GPS.</span></div>';
  faceOkMsg="";
@@ -8060,9 +8437,18 @@ function openFace(p,job){
  }
 }
 $("#faceCancel").addEventListener("click",function(){
- faceDone=true;faceJob=null;stopFace();$("#faceOverlay").classList.remove("open");
+ faceDone=true;faceJob=null;bioFaceReg=null;stopFace();$("#faceOverlay").classList.remove("open");
 });
 $("#faceScan").addEventListener("click",function(){
+ if(bioFaceReg){
+  if(faceDone)return;
+  if(!faceCamOk||!faceStream){startBioFaceRegCamera();return}
+  if(faceScanning){
+   faceMsg("Đang đăng ký gương mặt của "+bioFaceReg.name+" — anh nhìn thẳng vào khung, giữ yên nhé…");
+   return;
+  }
+  startBioFaceRegScan();return;
+ }
  if(!facePerson||faceDone)return;
  if(!faceCamOk||!faceStream){
   /* Chua mo duoc camera: chi mo lai camera de quet, tuyet doi khong xac nhan chay */
@@ -8233,7 +8619,7 @@ function advanceRowHTML(r,manager){
 function salaryOwnHTML(p){
  var sal=salaryOf(p),adv=approvedAdvanceTotal(p),gross=sal.total+adv;
  var mine=salaryAdvances.filter(function(r){return r.personId===p.id});
- return '<div class="panel salary-own"><h4>'+IC.wallet+'Bảng lương của '+esc(p.name)+'</h4>'
+ return '<div class="panel salary-own"><h4>'+IC.wallet+'Bảng lương của tôi</h4>'
   +'<p style="color:var(--mut);font-size:12.5px;line-height:1.6;margin:0 0 10px">'+esc(sal.note)
   +' · nhân viên chỉ xem bảng lương của mình và xin ứng lương, không sửa được số liệu.</p>'
   +sal.lines.map(function(l){
@@ -8350,7 +8736,7 @@ function materialRequestHTML(p){
    +'<div class="f full"><button type="button" class="btn btn-b mat-send" style="justify-content:center">'+IC.send+'Gửi yêu cầu cho quản lý duyệt</button></div>'
    +'</div>'
   :'<div class="sa-empty" style="margin-top:12px"><b>Công trình này chưa có vật tư trong kho</b>Quản lý nhập kho trước thì nhân viên mới xin cấp / thay đổi vật tư được.</div>';
- return '<div class="panel req-panel"><h4>'+IC.box+'Xin cấp thêm / thay đổi vật tư</h4>'
+ return '<div class="panel req-panel" id="matReqPanel"><h4>'+IC.box+'Xin cấp thêm / thay đổi vật tư</h4>'
   +'<p style="color:var(--mut);font-size:12.5px;line-height:1.6;margin:0">Nhân viên chỉ gửi yêu cầu. Quản lý '+esc(MANAGER_NAME)+' duyệt thì kho mới cấp thêm hoặc đổi vật tư cho '+esc(p.name)+'.</p>'
   +form
   +(mine.length?'<h4 style="margin:18px 0 2px">'+IC.history+'Yêu cầu vật tư của tôi</h4>'
@@ -8370,7 +8756,7 @@ function readMatDraft(root){
 function bindMaterialRequest(root,p){
  if(!root)return;
  $$("[data-mat-kind]",root).forEach(function(b){b.addEventListener("click",function(){
-  readMatDraft(root);matReqDraft.kind=b.getAttribute("data-mat-kind");renderKho();
+  readMatDraft(root);matReqDraft.kind=b.getAttribute("data-mat-kind");renderPeople();
  })});
  var send=root.querySelector(".mat-send");
  if(send)send.addEventListener("click",function(){
@@ -8917,8 +9303,7 @@ function renderKho(){
      ?mine.map(function(l){
         return '<div class="log-row"><span class="tag out">Được giao</span><span>'+esc(l.text)+'</span><small>'+esc(l.time)+'</small></div>'}).join("")
      :'<div class="sa-empty"><b>Chưa có vật tư được giao</b>Quản lý '+esc(MANAGER_NAME)+' chưa xuất vật tư cho '+esc(staffKho.name)+' ở '+esc(khoProjectLabel(khoProject))+'. Khi quản lý xuất kho giao cho nhân viên, vật tư sẽ hiện ở đây.</div>')
-   +materialRequestHTML(staffKho);
-  bindMaterialRequest(box,staffKho);
+   +'<div class="own-actions"><button type="button" class="btn btn-o" data-go="giaoviec">'+IC.box+'Xin cấp / đổi vật tư ở Việc của tôi</button></div>';
   return;
  }
  if(!isManager()){
@@ -9031,16 +9416,52 @@ function renderKho(){
  /* Thanh keo ba nac Nhap - Xuat - Ton: keo ngang toi nac nao thi mo nac do */
  (function(){
   var seg=$("#khoSeg");if(!seg)return;
-  var order=["nhap","xuat","ton"],dragging=false;
-  function pick(e){
+  var order=["nhap","xuat","ton"],drag=null;
+  function idxAt(e){
    var r=seg.getBoundingClientRect();
-   var idx=Math.max(0,Math.min(2,Math.round((e.clientX-r.left)/r.width*2)));
-   if(order[idx]!==khoTab){khoTab=order[idx];renderKho()}
+   return Math.max(0,Math.min(2,Math.floor((e.clientX-r.left)/r.width*3)));
   }
-  seg.addEventListener("pointerdown",function(e){dragging=true;try{seg.setPointerCapture(e.pointerId)}catch(err){}});
-  seg.addEventListener("pointermove",function(e){if(dragging)pick(e)});
-  seg.addEventListener("pointerup",function(e){if(dragging){pick(e);dragging=false}});
-  seg.addEventListener("pointercancel",function(){dragging=false});
+  /* Keo thi cuc xanh theo ngon tay + sang chu muc sap toi, tha ra moi
+     doi muc va ve lai kho. Truoc day keo toi dau ve lai kho toi do,
+     thanh truot bi thay moi giua chung nen mat dau ngon tay, dung do. */
+  function preview(e){
+   var r=seg.getBoundingClientRect(),step=(r.width-8)/3;
+   var off=Math.max(0,Math.min(2*step,e.clientX-r.left-4-step/2));
+   var thumb=seg.querySelector("i");
+   if(thumb){thumb.style.transition="none";thumb.style.transform="translateX("+off+"px)"}
+   var idx=Math.round(off/step);
+   $$("button",seg).forEach(function(b,i){b.classList.toggle("on",i===idx)});
+   return idx;
+  }
+  seg.addEventListener("pointerdown",function(e){
+   if(e.button!==undefined&&e.button>0)return;
+   drag={id:e.pointerId,startX:e.clientX,moved:false};
+   try{seg.setPointerCapture(e.pointerId)}catch(err){}
+  });
+  seg.addEventListener("pointermove",function(e){
+   if(!drag||e.pointerId!==drag.id)return;
+   if(!drag.moved&&Math.abs(e.clientX-drag.startX)>6)drag.moved=true;
+   if(drag.moved)preview(e);
+  });
+  seg.addEventListener("pointerup",function(e){
+   if(!drag||e.pointerId!==drag.id)return;
+   var idx=drag.moved?preview(e):idxAt(e);drag=null;
+   var thumb=seg.querySelector("i");
+   if(thumb){thumb.style.transition="";thumb.style.transform=""}
+   if(order[idx]!==khoTab){khoTab=order[idx];renderKho()}
+   else{
+    seg.className="kho-tabs pos"+idx;
+    $$("button",seg).forEach(function(b,i){b.classList.toggle("on",i===idx)});
+   }
+  });
+  seg.addEventListener("pointercancel",function(){
+   drag=null;
+   var thumb=seg.querySelector("i");
+   if(thumb){thumb.style.transition="";thumb.style.transform=""}
+   var cur=Math.max(0,order.indexOf(khoTab));
+   seg.className="kho-tabs pos"+cur;
+   $$("button",seg).forEach(function(b,i){b.classList.toggle("on",i===cur)});
+  });
  })();
  $$("#khoApp [data-ton]").forEach(function(b){b.addEventListener("click",function(){
    khoForm.tonItem=Number(b.getAttribute("data-ton"));renderKho();
@@ -9645,6 +10066,70 @@ $$(".guide-sec").forEach(function(sec){
   else{delete sec.dataset.pinned;sec.open=false}
  });
 });
+
+/* ===== THANH KEO CHON GIO: KEO TAY TREN DIEN THOAI KHONG BI DO =====
+   Thanh hai dau (gio bat dau - ket thuc, khung gio ho tro) xep hai o
+   range chong nhau va chi cho bam vao cuc keo; tren dien thoai cuc keo
+   nho, cham lech mot chut la khong an, keo cheo lai bi cuon trang gian
+   mat. Nay cham vao dau nao gan hon thi keo dau do theo ngon tay tren
+   ca be ngang thanh, cham thang vao thanh cung nhay toi gio do; thanh
+   mot dau (lich hen) cung keo nhu vay. Gia tri van di qua su kien
+   input/change nhu cu nen khoa gio hom nay, chot thoi gian giu nguyen. */
+(function(){
+ var drag=null;
+ function thumbW(box){return box.classList.contains("dual-range")?30:28}
+ function valAt(inp,box,x){
+  var r=inp.getBoundingClientRect(),tw=thumbW(box);
+  var min=parseFloat(inp.min)||0,max=parseFloat(inp.max)||100;
+  var step=parseFloat(inp.step)||1;
+  var ratio=(x-r.left-tw/2)/Math.max(1,r.width-tw);
+  var v=min+Math.max(0,Math.min(1,ratio))*(max-min);
+  v=Math.round((v-min)/step)*step+min;
+  return Math.max(min,Math.min(max,Math.round(v*100)/100));
+ }
+ function thumbX(inp,box){
+  var r=inp.getBoundingClientRect(),tw=thumbW(box);
+  var min=parseFloat(inp.min)||0,max=parseFloat(inp.max)||100;
+  var v=parseFloat(inp.value)||min;
+  return r.left+tw/2+(max>min?(v-min)/(max-min):0)*(r.width-tw);
+ }
+ function setVal(inp,box,x){
+  var v=valAt(inp,box,x);
+  if(String(v)!==inp.value){
+   inp.value=String(v);
+   inp.dispatchEvent(new Event("input",{bubbles:true}));
+  }
+ }
+ document.addEventListener("pointerdown",function(e){
+  if(e.button!==undefined&&e.button>0)return;
+  var box=e.target&&e.target.closest?e.target.closest(".dual-slider,.dual-range,.time-slider"):null;
+  if(!box)return;
+  var inputs=$$("input[type=range]",box).filter(function(i){return !i.disabled});
+  if(!inputs.length)return;
+  var inp=inputs[0],best=Infinity;
+  inputs.forEach(function(i){
+   var d=Math.abs(e.clientX-thumbX(i,box));
+   if(d<best){best=d;inp=i}
+  });
+  drag={id:e.pointerId,inp:inp,box:box};
+  e.preventDefault();
+  try{box.setPointerCapture(e.pointerId)}catch(err){}
+  setVal(inp,box,e.clientX);
+ },true);
+ document.addEventListener("pointermove",function(e){
+  if(!drag||e.pointerId!==drag.id)return;
+  e.preventDefault();
+  setVal(drag.inp,drag.box,e.clientX);
+ },true);
+ function end(e){
+  if(!drag||e.pointerId!==drag.id)return;
+  var inp=drag.inp;drag=null;
+  inp.dispatchEvent(new Event("change",{bubbles:true}));
+  try{inp.focus({preventScroll:true})}catch(err){}
+ }
+ document.addEventListener("pointerup",end,true);
+ document.addEventListener("pointercancel",end,true);
+})();
 
 /* init */
 renderStats();renderStages();renderPrices();renderPeople();renderSalary();renderKho();
