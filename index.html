@@ -1177,6 +1177,55 @@ body.app .itabs button svg{display:none}
 .itabs button *{pointer-events:none}
 .itabs button.on{background:transparent;box-shadow:none;color:#fff}
 @media(prefers-reduced-motion:reduce){.itab-thumb{transition:none}}
+/* Nut truot, ca web lan app: Cong viec / Noi bo, Lam lai cac buoc /
+   Hoan tat cac quy trinh va dang nhap (Nhan vien / Quan ly, Huy /
+   Dang nhap). Cuc xanh truot muot qua lai, keo tay / keo chuot duoc,
+   tha ra an vao muc gan nhat; bam thang vao muc nao thi truot toi muc
+   do roi moi chay. */
+.subtabs,.foot-btns,.login-actions,.proj-actions,#loginSeg{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.subtabs:active,.foot-btns:active,.login-actions:active,.proj-actions:active,#loginSeg:active{cursor:grabbing}
+.subtabs{display:inline-grid;grid-template-columns:1fr 1fr;gap:4px}
+.foot-btns,.login-actions,.proj-actions{gap:4px;background:#e2eef8;border-radius:14px;padding:4px}
+.slide-thumb{position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - (var(--slide-n,2) + 1)*4px)/var(--slide-n,2));border-radius:10px;background:linear-gradient(90deg,var(--blue),var(--sky));box-shadow:0 4px 12px rgba(0,91,170,.35);transform:translateX(calc(var(--slide-i,0)*(100% + 4px)));transition:transform .3s cubic-bezier(.22,.9,.28,1);pointer-events:none}
+.dragging .slide-thumb{transition:none}
+.subtabs button,.foot-btns button,.login-actions button,.proj-actions button,#loginSeg button{position:relative;z-index:1;transition:color .25s}
+.subtabs button{justify-content:center}
+.subtabs button *,.foot-btns button *,.login-actions button *,.proj-actions button *{pointer-events:none}
+.subtabs button.on{background:transparent;box-shadow:none;color:#fff}
+.btn-redo,.btn-finish{flex:1 1 0;background:transparent;border:0;box-shadow:none;color:var(--mut);border-radius:10px}
+.btn-redo.on,.btn-finish.on{color:#fff}
+.btn-finish:active,.btn-redo:active{transform:none}
+/* Dang nhap: Nhan vien / Quan ly cung cuc xanh truot nhu cac nut tren */
+#loginSeg{padding:4px;gap:4px}
+#loginSeg i.slide-thumb{top:4px;bottom:4px;left:4px;width:calc((100% - 12px)/2);border-radius:9px;background:linear-gradient(90deg,var(--blue),var(--sky));transition:transform .3s cubic-bezier(.22,.9,.28,1)}
+#loginSeg.dragging i.slide-thumb{transition:none}
+#loginSeg.right i.slide-thumb{left:4px}
+/* Dang nhap: Huy / Dang nhap (da dang nhap thi them Dang xuat o giua),
+   cuc xanh dung o Dang nhap, truot toi ben nao xong moi chay ben do */
+.login-actions .btn{flex:1 1 0;min-width:0;background:transparent;border:0;box-shadow:none;color:var(--mut);border-radius:10px;justify-content:center}
+.login-actions .btn.on{color:#fff}
+.login-actions .btn:active{transform:none}
+/* Cong trinh moi / Sua / Xoa: nut truot ba doan ke ben so chon cong
+   trinh, cuc xanh truot toi muc nao xong moi mo muc do (Xoa van hoi
+   chac truoc nhu cu) */
+.proj-actions{display:flex;flex:1 1 380px;max-width:470px;min-width:0}
+.proj-actions .btn{flex:1 1 0;min-width:0;background:transparent;border:0;box-shadow:none;color:var(--mut);border-radius:10px;justify-content:center;padding:8px 6px;font-size:12.5px;gap:6px;overflow:hidden}
+.proj-actions .btn svg{width:15px;height:15px;flex:0 0 15px}
+.proj-actions .btn.on{color:#fff}
+.proj-actions .btn:active{transform:none}
+@media(max-width:680px){
+ .kho-project-row .proj-actions{flex:1 1 100%;max-width:none}
+ .proj-actions .btn{font-size:11px;padding:7px 2px;gap:4px;letter-spacing:-.02em}
+ .proj-actions .btn svg{width:12px;height:12px;flex-basis:12px}
+}
+body.app .proj-actions .btn{font-size:11px;padding:7px 2px;gap:4px;letter-spacing:-.02em}
+body.app .proj-actions .btn svg{width:12px;height:12px;flex-basis:12px}
+/* Doi ma quan ly: ba o ma cu / ma moi / nhap lai ma moi mot hang,
+   dien thoai xep doc tung o */
+#changeCodeForm{grid-template-columns:repeat(3,1fr)}
+@media(max-width:680px){#changeCodeForm{grid-template-columns:1fr}}
+body.app #changeCodeForm{grid-template-columns:1fr}
+@media(prefers-reduced-motion:reduce){.slide-thumb{transition:none}}
 /* Trong app, khung "Dang quan ly" xep nhu phan quan ly da lam: mot hang
    ten cong trinh, ten dai cham cham, hang so lieu mot hang khong nhay chu */
 body.app .proj-sum-top,body.app .proj-sum-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1242,9 +1291,10 @@ body.app .proj-stat b{font-size:13px}
     <div class="sec-head">
       <span class="ic" data-ic="send"></span>
       <div><h2>Công việc</h2></div>
-      <span class="sp subtabs" role="tablist" aria-label="Công việc hoặc nội bộ">
-        <button data-sub="assign" class="on"><span data-ic="send"></span>Công việc</button>
-        <button data-sub="internal"><span data-ic="clip"></span>Nội bộ</button>
+      <span class="sp subtabs" role="tablist" aria-label="Nút trượt công việc hoặc nội bộ — kéo trượt hoặc bấm chọn">
+        <i class="slide-thumb" aria-hidden="true"></i>
+        <button data-sub="assign" role="tab" aria-selected="true" class="on"><span data-ic="send"></span>Công việc</button>
+        <button data-sub="internal" role="tab" aria-selected="false"><span data-ic="clip"></span>Nội bộ</button>
       </span>
     </div>
     <div id="personFrame"></div>
@@ -1253,8 +1303,9 @@ body.app .proj-stat b{font-size:13px}
       <h4 class="internal-head"><span class="ih-title"><span data-ic="clip"></span>Quản lý theo công trình</span>
         <span class="ih-actions"><button class="btn btn-b btn-sm" id="guideBtn"><span data-ic="book"></span>Hướng dẫn</button><button class="btn btn-o btn-sm" id="changeCodeBtn">Đổi mã quản lý</button></span></h4>
       <div class="form-grid hidden" id="changeCodeForm" style="margin-bottom:14px">
-        <div class="f"><label>Mã quản lý mới</label><input id="newCode" type="password" aria-label="Mã quản lý mới" placeholder="Nhập mã mới"></div>
-        <div class="f"><label>Nhập lại mã mới</label><input id="newCode2" type="password" aria-label="Nhập lại mã quản lý mới" placeholder="Nhập lại mã mới"></div>
+        <div class="f"><label>Mã quản lý cũ</label><input id="oldCode" type="password" aria-label="Mã quản lý cũ" placeholder="Nhập mã cũ" autocomplete="current-password"></div>
+        <div class="f"><label>Mã quản lý mới</label><input id="newCode" type="password" aria-label="Mã quản lý mới" placeholder="Nhập mã mới" autocomplete="new-password"></div>
+        <div class="f"><label>Nhập lại mã quản lý mới</label><input id="newCode2" type="password" aria-label="Nhập lại mã quản lý mới" placeholder="Nhập lại mã mới" autocomplete="new-password"></div>
         <div class="f" style="grid-column:1/-1"><button class="btn btn-b btn-sm" id="saveCodeBtn" style="justify-content:center">Lưu mã quản lý mới</button></div>
       </div>
       <div id="itabProjectBar"></div>
@@ -1287,8 +1338,8 @@ body.app .proj-stat b{font-size:13px}
 <h4><span data-ic="book"></span>Hướng dẫn sử dụng</h4>
 <p class="lead">Rà chuột / rà tay tới mục nào, mục đó tự sổ xuống; rời ra tự thu lại. Chạm vào mục để giữ mở. Mục cuối là gắn Google Drive để đồng bộ, làm một lần là xong.</p>
 <details class="guide-sec"><summary><span class="num">1</span>Đăng nhập<svg class="chev" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="guide-body">
-<p><span class="dg-line">Bấm icon <b>mũi tên đăng nhập</b> ở góc trên, cạnh chuông. Gạt chọn <b>Nhân viên</b> hoặc <b>Quản lý</b>.</span>
-<span class="dg-line"><b>Quản lý</b> (Đặng Hoài Thuận) đăng nhập bằng số di động + mã quản lý, vào được toàn bộ: giao việc, Nội bộ, cấu hình đơn giá, bảng lương, hướng dẫn và nối Drive. Đổi mã quản lý ở nút <b>Đổi mã quản lý</b> ngay đầu Nội bộ.</span>
+<p><span class="dg-line">Bấm icon <b>mũi tên đăng nhập</b> ở góc trên, cạnh chuông. <b>Nút trượt Nhân viên / Quản lý</b>: kéo cục xanh qua lại rồi thả, hoặc bấm thẳng vào vai trò. Dưới cùng cũng là <b>nút trượt Hủy / Đăng nhập</b>, kéo hoặc bấm như vậy.</span>
+<span class="dg-line"><b>Quản lý</b> (Đặng Hoài Thuận) đăng nhập bằng số di động + mã quản lý, vào được toàn bộ: giao việc, Nội bộ, cấu hình đơn giá, bảng lương, hướng dẫn và nối Drive. Đổi mã quản lý ở nút <b>Đổi mã quản lý</b> ngay đầu Nội bộ: nhập ba ô <b>mã quản lý cũ — mã quản lý mới — nhập lại mã quản lý mới</b>, đúng mã cũ mới đổi được.</span>
 <span class="dg-line"><b>Nhân viên</b> đăng nhập bằng số di động + password của mình, chỉ xem việc và thẻ của mình, nhận việc bằng quét mặt.</span>
 <span class="dg-line"><b>Đăng nhập thật:</b> đúng số di động + password (nhân viên) hoặc mã quản lý (quản lý) mới vào được, sai là báo ngay tại chỗ. Thanh gạt <b>Quét mặt / Vân tay</b> một hàng trong màn đăng nhập dùng nhận dạng thật của máy (Face ID / vân tay): lần đầu trên máy này nhập đúng password để đăng ký, từ lần sau chỉ cần quét mặt / vân tay là vào. Máy chưa hỗ trợ thì đăng nhập bằng password.</span>
 <span class="dg-line">Đăng xuất bằng icon mũi tên ở góc trên sau khi đã đăng nhập.</span>
@@ -1296,7 +1347,7 @@ body.app .proj-stat b{font-size:13px}
 <details class="guide-sec"><summary><span class="num">2</span>Công trình<svg class="chev" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="guide-body">
 <ul>
 <li>Menu <b>Công trình</b> đứng đầu. <b>Sổ chọn công trình</b> chọn công trình nào thì Hạng mục, Công việc, Nhân sự, Kho vật tư và Nội bộ đều theo đúng công trình đó, không lẫn qua công trình khác.</li>
-<li>Bấm <b>Công trình mới</b> để khai báo: tên công trình, đơn vị quản lý, người quản lý, địa chỉ, số điện thoại. Thêm xong công trình mới vào ngay trong sổ chọn.</li>
+<li>Kế sổ chọn công trình là <b>nút trượt Công trình mới / Sửa / Xóa</b>: kéo cục xanh qua lại rồi thả, hoặc bấm thẳng vào mục. Trượt tới <b>Công trình mới</b> để khai báo: tên công trình, đơn vị quản lý, người quản lý, địa chỉ, số điện thoại. Thêm xong công trình mới vào ngay trong sổ chọn. <b>Sửa</b> mở thông tin công trình đang chọn, <b>Xóa</b> hỏi chắc trước khi xóa.</li>
 <li>Thông tin công trình đang chọn chỉ để xem. Muốn sửa bấm <b>Sửa</b> — mở sẵn thông tin đã nhập, lưu xong tên và thông tin mới theo xuyên suốt hạng mục, công việc, nhân sự, kho.</li>
 <li>Bấm <b>Xóa</b> sẽ hỏi chắc trước; xóa là xóa hết công việc, vật tư, phiếu nhập/xuất, ảnh và tiến độ của công trình đó.</li>
 </ul></div></details>
@@ -1304,7 +1355,7 @@ body.app .proj-stat b{font-size:13px}
 <ul>
 <li>Đủ 5 hạng mục: <b>Khảo sát &amp; Thiết kế, Kéo rải cáp, Hàn đấu nối, Đo kiểm &amp; Nghiệm thu, Hoàn thiện hồ sơ hoàn công</b>. Chạm ô hạng mục mới hiện quy trình + ảnh hiện trường của ô đó, theo công trình đang chọn.</li>
 <li>Mỗi bước quy trình bình thường thun lại, rà chuột hoặc chạm mới bung. Gạt bật từng bước đã làm xong, phần trăm tiến độ tự nhảy.</li>
-<li>Quên bấm từng bước thì bấm <b>Hoàn tất các quy trình</b> để lên 100%; bấm <b>Làm lại các bước</b> để đưa về đầu.</li>
+<li>Cuối hạng mục là <b>nút trượt Làm lại các bước / Hoàn tất các quy trình</b>: kéo cục xanh qua lại rồi thả, hoặc bấm thẳng vào bên cần — trượt tới <b>Hoàn tất các quy trình</b> để lên 100%, trượt về <b>Làm lại các bước</b> để đưa về đầu.</li>
 <li>Bước đang sáng có nút <b>Ảnh hiện trường</b>: thanh kéo <b>Chụp ảnh / Tải lên</b> ngay giữa khung hình. Chụp ảnh thì máy quét độ rõ, ảnh rõ tự chụp trong 10 giây; quá hạn giữ yên tay, đưa máy ra vào rồi nhấn chụp. Dưới ô ảnh báo xanh thành công hoặc đỏ chưa được kèm nút làm lại; xem ảnh phóng to kéo qua lại được.</li>
 </ul></div></details>
 <details class="guide-sec"><summary><span class="num">4</span>Công việc<svg class="chev" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="guide-body">
@@ -1334,7 +1385,7 @@ body.app .proj-stat b{font-size:13px}
 </ul></div></details>
 <details class="guide-sec"><summary><span class="num">7</span>Nội bộ<svg class="chev" width="19" height="19" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="guide-body">
 <ul>
-<li>Vào <b>Công việc → Nội bộ</b> (chỉ quản lý đã đăng nhập). Hàng bốn mục là <b>nút trượt</b> cả trên web lẫn trong app: kéo cục xanh qua lại rồi thả, hoặc bấm thẳng vào mục — <b>Hạng mục</b> (tiến độ), <b>Công việc</b> (theo dõi từng nhân viên), <b>Nhân sự</b> (khai báo, lương từ ngày đến ngày, đơn giá/bảng lương/lương tháng), <b>Kho vật tư</b> (tồn, phiếu nhập/xuất giao cho ai) — tất cả theo công trình đang chọn ở sổ phía trên.</li>
+<li>Kéo <b>nút trượt Công việc / Nội bộ</b> ở đầu mục Công việc qua <b>Nội bộ</b> (chỉ quản lý đã đăng nhập), hoặc bấm thẳng vào Nội bộ. Hàng bốn mục trong Nội bộ cũng là <b>nút trượt</b> cả trên web lẫn trong app: kéo cục xanh qua lại rồi thả, hoặc bấm thẳng vào mục — <b>Hạng mục</b> (tiến độ), <b>Công việc</b> (theo dõi từng nhân viên), <b>Nhân sự</b> (khai báo, lương từ ngày đến ngày, đơn giá/bảng lương/lương tháng), <b>Kho vật tư</b> (tồn, phiếu nhập/xuất giao cho ai) — tất cả theo công trình đang chọn ở sổ phía trên.</li>
 <li>Nút <b>Hướng dẫn</b> đầu Nội bộ chạy xuống phần hướng dẫn này; mục cuối là nối Google Drive.</li>
 <li>Chưa nối Drive thì thay đổi chỉ nằm trong phiên mở trang này, đóng trang là mất. Nối Drive ở mục 8 một lần để dữ liệu nằm trong Drive của chủ trang.</li>
 </ul></div></details>
@@ -1658,7 +1709,7 @@ body.app .proj-stat b{font-size:13px}
   <div class="modal login-modal">
     <h3 id="loginTitle">Đăng nhập</h3>
     <p id="loginSub" class="hidden"></p>
-    <div class="seg" id="loginSeg" role="group" aria-label="Đăng nhập nhân viên hoặc quản lý"><i></i>
+    <div class="seg" id="loginSeg" role="group" aria-label="Nút trượt đăng nhập nhân viên hoặc quản lý — kéo trượt hoặc bấm chọn"><i class="slide-thumb" aria-hidden="true"></i>
       <button type="button" data-login-role="staff" class="on">Nhân viên</button>
       <button type="button" data-login-role="manager">Quản lý</button>
     </div>
@@ -1682,10 +1733,11 @@ body.app .proj-stat b{font-size:13px}
       <div class="bio-ring" id="bioRing"><span class="scanline"></span><span id="bioIcon"></span></div>
       <div class="bio-msg" id="bioMsg"></div>
     </div>
-    <div class="row">
+    <div class="row login-actions" id="loginActions" role="group" aria-label="Nút trượt hủy hoặc đăng nhập — kéo trượt hoặc bấm chọn" style="--slide-i:1">
+      <i class="slide-thumb" aria-hidden="true"></i>
       <button class="btn btn-o" id="loginCancel">Hủy</button>
       <button class="btn btn-danger-o hidden" id="loginOut">Đăng xuất</button>
-      <button class="btn btn-b" id="loginGo" aria-label="Đăng nhập vào hệ thống">Đăng nhập</button>
+      <button class="btn btn-b on" id="loginGo" aria-label="Đăng nhập vào hệ thống">Đăng nhập</button>
     </div>
   </div>
 </div>
@@ -1789,6 +1841,54 @@ var MODULES=[
  {id:"kho",label:"Kho vật tư",short:"Kho",icon:"box"}
 ];
 var internalOpen=false;
+/* Nut truot 2 muc dung chung: keo cuc xanh qua lai (web keo chuot, app
+   keo tay), tha ra an vao muc gan nhat; cham / bam thang vao muc nao thi
+   truot toi muc do. Cuon doc trang van thuong. getIdx tra muc dang dung
+   (0 trai, 1 phai), choose(idx) chay khi chon xong. */
+var footSlide="finish";
+function bindSlide2(box,getIdx,choose){
+ if(!box)return;
+ var thumb=box.querySelector(".slide-thumb"),drag=null;
+ function btns(){return $$("button",box).filter(function(b){return !b.classList.contains("hidden")})}
+ function step(){var n=Math.max(2,btns().length);return (box.getBoundingClientRect().width-(n+1)*4)/n+4}
+ function preview(idx){btns().forEach(function(b,i){b.classList.toggle("on",i===idx)})}
+ box.addEventListener("pointerdown",function(e){
+  if(e.button!==undefined&&e.button>0)return;
+  drag={id:e.pointerId,startX:e.clientX,startOff:getIdx()*step(),step:step(),max:Math.max(1,btns().length-1),moved:false};
+  if(box.setPointerCapture){try{box.setPointerCapture(e.pointerId)}catch(err){}}
+ });
+ box.addEventListener("pointermove",function(e){
+  if(!drag||e.pointerId!==drag.id)return;
+  var dx=e.clientX-drag.startX;
+  if(!drag.moved&&Math.abs(dx)>6){drag.moved=true;box.classList.add("dragging")}
+  if(!drag.moved)return;
+  var off=Math.max(0,Math.min(drag.max*drag.step,drag.startOff+dx));
+  if(thumb)thumb.style.transform="translateX("+off+"px)";
+  preview(Math.round(off/drag.step));
+ });
+ box.addEventListener("pointerup",function(e){
+  if(!drag||e.pointerId!==drag.id)return;
+  var d=drag;drag=null;
+  box.classList.remove("dragging");
+  if(thumb)thumb.style.transform="";
+  box.setAttribute("data-slide-suppress",String(Date.now()+400));
+  if(d.moved){
+   var off=Math.max(0,Math.min(d.max*d.step,d.startOff+(e.clientX-d.startX)));
+   choose(Math.round(off/d.step));
+  }else{
+   var r=box.getBoundingClientRect();
+   choose(Math.max(0,Math.min(d.max,Math.floor((e.clientX-r.left-4)/d.step))));
+  }
+ });
+ box.addEventListener("pointercancel",function(){
+  drag=null;box.classList.remove("dragging");
+  if(thumb)thumb.style.transform="";
+  preview(getIdx());
+ });
+}
+function slideSuppressed(box){
+ return !!box&&Date.now()<Number(box.getAttribute("data-slide-suppress")||0);
+}
 function showSub(internal){
  /* Noi bo (don gia + bang luong) chi quan ly da dang nhap moi mo duoc */
  if(internal&&!(typeof sessionUser!=="undefined"&&sessionUser&&sessionUser.roleLabel==="Quản lý")){
@@ -1804,11 +1904,22 @@ function showSub(internal){
  var pf=$("#personFrame"),nb=$("#noibo");
  if(pf)pf.classList.toggle("hidden",internal);
  if(nb)nb.classList.toggle("hidden",!internal);
- $$("[data-sub]").forEach(function(b){b.classList.toggle("on",(b.getAttribute("data-sub")==="internal")===internal)});
+ $$("[data-sub]").forEach(function(b){
+  var on=(b.getAttribute("data-sub")==="internal")===internal;
+  b.classList.toggle("on",on);
+  b.setAttribute("aria-selected",on?"true":"false");
+ });
+ var subBox=$(".subtabs");
+ if(subBox)subBox.style.setProperty("--slide-i",internal?1:0);
  if(internal&&typeof renderInternal==="function")renderInternal();
 }
 function openInternal(){showSub(true)}
 function closeInternal(){showSub(false)}
+/* Nut truot Cong viec / Noi bo: keo hoac bam, chua dang nhap quan ly ma
+   keo qua Noi bo thi cuc xanh tu truot ve Cong viec (showSub chan). */
+bindSlide2($(".subtabs"),
+ function(){return internalOpen?1:0},
+ function(idx){showSub(idx===1)});
 /* Chon cong trinh mot lan roi theo suot: hang muc, cong viec, nhan su, kho,
    noi bo deu cua cong trinh dang chon, khong chon lan qua cong trinh khac.
    Cong trinh A la cong trinh khai bao ban dau, cac cong trinh sau luu rieng. */
@@ -2087,7 +2198,10 @@ document.addEventListener("click",function(e){
   return;
  }
  var sub=e.target.closest("[data-sub]");
- if(sub){showSub(sub.getAttribute("data-sub")==="internal");return}
+ if(sub){
+  if(slideSuppressed(sub.closest(".subtabs")))return;
+  showSub(sub.getAttribute("data-sub")==="internal");return;
+ }
  var g=e.target.closest("[data-go]");if(g){goTo(g.getAttribute("data-go"))}
 });
 /* Ra khoi viec vua bam dong thi bo khoa dong, ra vao lai van so xuong */
@@ -2557,6 +2671,7 @@ function bindStageAssign(s){
 
 function renderDetail(){
  var s=stageById(curStage),act=stageActiveFor(s),done=act>=s.steps.length;
+ if(done)footSlide="finish";
  var steps=s.steps.map(function(st,i){
   var cls=i<act?"done":(i===act?"active":"");
   var stTx=i<act?"Đã xong":(i===act?"Đang làm":"Chờ");
@@ -2577,13 +2692,43 @@ function renderDetail(){
   +'<div class="big-pct"><span class="num">'+stagePct(s)+'%</span>'
   +'<span class="mid"><small>'+s.name+'</small><span class="bar"><i style="width:'+stagePct(s)+'%"></i></span></span>'
   +'<span class="of">'+(done?s.steps.length:act+1)+'/'+s.steps.length+'<small>'+(done?"Đã hoàn thành":"Bước đang làm")+'</small></span></div>'
-  +'<div class="foot-btns"><button class="btn-redo" id="btnResetStage">'+IC.reset+'Làm lại các bước</button>'
-  +'<button class="btn-finish" id="btnCompleteAll">'+IC.check+'Hoàn tất các quy trình</button></div>'
+  +'<div class="foot-btns" role="group" aria-label="Nút trượt làm lại các bước hoặc hoàn tất các quy trình — kéo trượt hoặc bấm chọn" style="--slide-i:'+(footSlide==="finish"?1:0)+'"><i class="slide-thumb" aria-hidden="true"></i>'
+  +'<button class="btn-redo'+(footSlide==="redo"?" on":"")+'" id="btnResetStage">'+IC.reset+'Làm lại các bước</button>'
+  +'<button class="btn-finish'+(footSlide==="finish"?" on":"")+'" id="btnCompleteAll">'+IC.check+'Hoàn tất các quy trình</button></div>'
   +'</div>';
+ /* Nut truot Lam lai / Hoan tat: cuc xanh truot toi ben nao xong moi
+    chay ben do, dung yen o ben vua chon. Keo tha nua chung tu an vao
+    ben gan nhat, bam thang cung truot toi. */
+ function doFoot(side){
+  detailOpen=true;
+  if(side==="finish"){
+   setStageActive(s,s.steps.length);
+   renderStages();renderStats();toast("Đã bật hết quy trình — "+s.name+" hoàn tất 100%");
+  }else{
+   setStageActive(s,0);
+   renderStages();renderStats();toast("Đã làm lại các bước — "+s.name+" về bước 1");
+  }
+ }
+ function chooseFoot(idx){
+  var side=idx===1?"finish":"redo";
+  if(side===footSlide){doFoot(side);return}
+  footSlide=side;
+  var box=$("#stageDetail .foot-btns");
+  if(box){
+   box.style.setProperty("--slide-i",idx);
+   $$("button",box).forEach(function(b,i){b.classList.toggle("on",i===idx)});
+  }
+  var wait=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches?0:280;
+  setTimeout(function(){doFoot(side)},wait);
+ }
+ bindSlide2($("#stageDetail .foot-btns"),
+  function(){return footSlide==="finish"?1:0},
+  chooseFoot);
  var bc=$("#btnCompleteAll");
  if(bc)bc.addEventListener("click",function(e){
-   e.stopPropagation();detailOpen=true;setStageActive(s,s.steps.length);
-   renderStages();renderStats();toast("Đã bật hết quy trình — "+s.name+" hoàn tất 100%");
+   e.stopPropagation();
+   if(slideSuppressed(bc.closest(".foot-btns")))return;
+   chooseFoot(1);
  });
  $$("#stageDetail [data-step]").forEach(function(b){
   b.addEventListener("click",function(){
@@ -2598,8 +2743,9 @@ function renderDetail(){
  bindStageAssign(s);
  var br=$("#btnResetStage");
  if(br)br.addEventListener("click",function(e){
-   e.stopPropagation();detailOpen=true;setStageActive(s,0);
-   renderStages();renderStats();toast("Đã làm lại các bước — "+s.name+" về bước 1");
+   e.stopPropagation();
+   if(slideSuppressed(br.closest(".foot-btns")))return;
+   chooseFoot(0);
  });
  $$("#stageDetail [data-step-photo]").forEach(function(b){
   b.addEventListener("click",function(e){
@@ -3925,7 +4071,7 @@ var MANAGER_PHONE="0944471113";
 /* Dang nhap that: dung so di dong + password / ma quan ly moi vao duoc,
    khong con cham la vao. Quet mat / van tay dung nhan dang that cua may
    (Face ID / van tay qua WebAuthn), lan dau nhap dung password de dang ky may. */
-var loginRole="staff",sessionUser=null,managerCodeHash=2110877786,changePassMode=false;
+var loginRole="staff",sessionUser=null,managerCodeHash=2110877786,changePassMode=false,loginActionIdx=1;
 function codeHash(v){var h=5381;v=String(v);for(var i=0;i<v.length;i++)h=((h<<5)+h+v.charCodeAt(i))>>>0;return h}
 function phoneDigits(v){return String(v||"").replace(/[^\d]/g,"")}
 function validVNPhone(v){return /^0[35789]\d{8}$/.test(phoneDigits(v))}
@@ -3940,9 +4086,20 @@ function personByPhone(v){
 function refreshLoginForm(){
  var seg=$("#loginSeg");
  seg.classList.toggle("right",loginRole==="manager");
+ seg.style.setProperty("--slide-i",loginRole==="manager"?1:0);
  $$("#loginSeg button").forEach(function(b){
   b.classList.toggle("on",b.getAttribute("data-login-role")===loginRole);
  });
+ /* Nut truot Huy / Dang nhap: cuc xanh dung o Dang nhap, da dang nhap
+    thi hang co them Dang xuat o giua nen cuc xanh o muc cuoi */
+ var la=$("#loginActions");
+ if(la){
+  var n=sessionUser?3:2;
+  loginActionIdx=n-1;
+  la.style.setProperty("--slide-n",n);
+  la.style.setProperty("--slide-i",n-1);
+  $$("button",la).forEach(function(b){b.classList.toggle("on",b.id==="loginGo")});
+ }
  var isMgr=loginRole==="manager";
  $("#loginUserLbl").textContent="Số di động";
  $("#loginPassLbl").textContent="Password";
@@ -3987,11 +4144,21 @@ $("#loginBtn").addEventListener("click",function(){
  refreshLoginForm();
  $("#loginOverlay").classList.add("open");
 });
-$$("#loginSeg button").forEach(function(b){b.addEventListener("click",function(){
- loginRole=b.getAttribute("data-login-role");
+/* Nut truot Nhan vien / Quan ly: keo hoac bam, cuc xanh truot toi vai
+   tro nao thi form theo vai tro do */
+function chooseLoginRole(role){
+ if(role===loginRole){refreshLoginForm();return}
+ loginRole=role;
  stopBioLogin();
  $("#loginPass").value="";$("#loginPass2").value="";
  refreshLoginForm();
+}
+bindSlide2($("#loginSeg"),
+ function(){return loginRole==="manager"?1:0},
+ function(idx){chooseLoginRole(idx===1?"manager":"staff")});
+$$("#loginSeg button").forEach(function(b){b.addEventListener("click",function(){
+ if(slideSuppressed($("#loginSeg")))return;
+ chooseLoginRole(b.getAttribute("data-login-role"));
 })});
 $("#loginUser").addEventListener("input",function(){
  if(loginRole==="staff")refreshLoginForm();
@@ -3999,13 +4166,41 @@ $("#loginUser").addEventListener("input",function(){
 $("#loginChangeToggle").addEventListener("click",function(){
  changePassMode=!changePassMode;loginNote("");refreshLoginForm();
 });
-$("#loginCancel").addEventListener("click",function(){changePassMode=false;stopBioLogin();$("#loginOverlay").classList.remove("open")});
-$("#loginOut").addEventListener("click",function(){
+function loginCancelAction(){changePassMode=false;stopBioLogin();$("#loginOverlay").classList.remove("open")}
+function loginOutAction(){
  var name=sessionUser?sessionUser.name:"";
  setSession(null);showSub(false);renderPeople();renderStages();renderKho();
  $("#loginOverlay").classList.remove("open");
  toast("Đã đăng xuất"+(name?": "+name:""));
-});
+}
+/* Nut truot Huy / Dang nhap (co Dang xuat o giua khi da dang nhap):
+   cuc xanh truot toi ben nao xong moi chay ben do */
+function loginActionBtns(){
+ return $$("#loginActions button").filter(function(b){return !b.classList.contains("hidden")});
+}
+function doLoginAction(id){
+ if(id==="loginCancel")loginCancelAction();
+ else if(id==="loginOut")loginOutAction();
+ else loginGoAction();
+}
+function chooseLoginAction(idx){
+ var btns=loginActionBtns(),btn=btns[idx];
+ if(!btn)return;
+ if(idx===loginActionIdx){doLoginAction(btn.id);return}
+ loginActionIdx=idx;
+ var box=$("#loginActions");
+ box.style.setProperty("--slide-i",idx);
+ btns.forEach(function(b,i){b.classList.toggle("on",i===idx)});
+ var wait=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches?0:280;
+ setTimeout(function(){doLoginAction(btn.id)},wait);
+}
+bindSlide2($("#loginActions"),
+ function(){return loginActionIdx},
+ chooseLoginAction);
+$$("#loginActions button").forEach(function(b){b.addEventListener("click",function(){
+ if(slideSuppressed($("#loginActions")))return;
+ chooseLoginAction(loginActionBtns().indexOf(b));
+})});
 var bioTimer=null;
 function stopBioLogin(){
  if(bioTimer){clearTimeout(bioTimer);bioTimer=null}
@@ -4105,7 +4300,7 @@ bindSegDrag($("#bioRow"),"face","finger",function(val){
  $$("button",seg).forEach(function(b){b.classList.toggle("on",b.getAttribute("data-val")===val)});
  bioLogin(val);
 });
-$("#loginGo").addEventListener("click",function(){
+function loginGoAction(){
  var pass=$("#loginPass").value,pass2=$("#loginPass2").value;
  if(changePassMode){
   /* Doi password: password cu + password moi, quan ly va nhan vien nhu nhau */
@@ -4165,7 +4360,7 @@ $("#loginGo").addEventListener("click",function(){
  goTo("giaoviec");
  if(!p.inShift){toast(p.name+" chưa vào ca — bắt buộc quét gương mặt để vào ca");openFace(p)}
  else toast("Đã đăng nhập nhân viên: "+p.name+" · "+p.phone);
-});
+}
 $("#bellClose").addEventListener("click",function(){$("#bellOverlay").classList.remove("open")});
 
 /* ===== Quan ly noi bo theo tab: Hang muc / Giao viec / Nhan su / Kho ===== */
@@ -4190,12 +4385,11 @@ function renderInternal(){
   var pkLow=pk.filter(function(i){return i.qty<=i.min}).length;
   bar.innerHTML='<div class="kho-project-row"><div class="f kho-project"><label for="itabProjectSel"><span>'+IC.folder+'</span>Công trình</label>'
    +'<select id="itabProjectSel" aria-label="Chọn công trình để quản lý">'+khoProjectOpts(khoProject)+'</select></div>'
-   +khoAddProjectBtn()+khoProjectActionBtns()+'</div>'
+   +khoProjectActionBtns()+'</div>'
    +projectSumHTML("Đang quản lý",[
      [pj.filter(function(j){return !j.done}).length,"việc đang làm"],
      [pk.length,"mặt hàng vật tư"]
     ].concat(pkLow?[[pkLow,"sắp hết",1]]:[]));
-  bar.querySelector("[data-kho-add-project]").addEventListener("click",openKhoProject);
   bindProjectActionBtns(bar);
   $("#itabProjectSel").addEventListener("change",function(){
    setManagedProject(this.value);
@@ -4353,14 +4547,24 @@ $$("#noibo [data-itab]").forEach(function(b){b.addEventListener("click",function
  });
 })();
 $("#changeCodeBtn").addEventListener("click",function(){
- $("#changeCodeForm").classList.toggle("hidden");
+ var form=$("#changeCodeForm"),opening=form.classList.contains("hidden");
+ form.classList.toggle("hidden");
+ if(opening){
+  $("#oldCode").value="";$("#newCode").value="";$("#newCode2").value="";
+  setTimeout(function(){$("#oldCode").focus()},60);
+ }
 });
+/* Doi ma quan ly ba o: dung ma cu moi doi duoc, ma moi nhap hai lan */
 $("#saveCodeBtn").addEventListener("click",function(){
- var a=$("#newCode").value,b=$("#newCode2").value;
+ var old=$("#oldCode").value,a=$("#newCode").value,b=$("#newCode2").value;
+ if(!old||codeHash(old)!==managerCodeHash){
+  toast("Mã quản lý cũ chưa đúng — nhập đúng mã cũ mới đổi được nhé");
+  $("#oldCode").focus();return;
+ }
  if(a.length<4){toast("Mã quản lý mới tối thiểu 4 ký tự nhé");$("#newCode").focus();return}
  if(a!==b){toast("Hai lần nhập mã mới chưa giống nhau");$("#newCode2").focus();return}
  managerCodeHash=codeHash(a);
- $("#newCode").value="";$("#newCode2").value="";
+ $("#oldCode").value="";$("#newCode").value="";$("#newCode2").value="";
  $("#changeCodeForm").classList.add("hidden");
  toast("Admin đã đổi mã quản lý — lần đăng nhập sau dùng mã mới");
 });
@@ -4722,27 +4926,51 @@ function projectSumHTML(label,stats){
       +(String(s[0]).length+s[1].length)+'"><b>'+s[0]+'</b>'+esc(s[1])+'</span>';
     }).join("")+'</div></div>';
 }
-function khoAddProjectBtn(){
- return '<button type="button" class="btn btn-b btn-sm kho-add-project" data-kho-add-project aria-label="Nhập công trình mới">'
-  +'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Công trình mới</button>';
-}
-var khoProjectMode="add";
+var khoProjectMode="add",projSlideIdx=0;
 function projectRawName(id){
  if(id==="A")return projectInfo.name;
  return khoProjectNames[id]||("Công trình "+id);
 }
+/* Nut truot ba doan Cong trinh moi / Sua / Xoa, dung o moi so chon
+   cong trinh (Cong trinh, Hang muc, Kho, Noi bo): keo cuc xanh qua
+   lai roi tha, hoac bam thang vao muc, truot toi muc nao xong moi mo
+   muc do. Xoa van mo hop hoi chac truoc nhu cu. */
 function khoProjectActionBtns(){
- return '<button type="button" class="btn btn-o btn-sm btn-edit-project" data-edit-project aria-label="Sửa công trình đang chọn">'
+ return '<span class="proj-actions" role="group" aria-label="Nút trượt công trình mới, sửa hoặc xóa công trình — kéo trượt hoặc bấm chọn" style="--slide-n:3;--slide-i:'+projSlideIdx+'">'
+  +'<i class="slide-thumb" aria-hidden="true"></i>'
+  +'<button type="button" class="btn btn-b btn-sm kho-add-project'+(projSlideIdx===0?" on":"")+'" data-kho-add-project aria-label="Nhập công trình mới">'
+  +'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Công trình mới</button>'
+  +'<button type="button" class="btn btn-o btn-sm btn-edit-project'+(projSlideIdx===1?" on":"")+'" data-edit-project aria-label="Sửa công trình đang chọn">'
   +'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5L17 3z"/></svg>Sửa</button>'
-  +'<button type="button" class="btn btn-sm btn-del-project" data-delete-project aria-label="Xóa công trình đang chọn">'
-  +'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>Xóa</button>';
+  +'<button type="button" class="btn btn-sm btn-del-project'+(projSlideIdx===2?" on":"")+'" data-delete-project aria-label="Xóa công trình đang chọn">'
+  +'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/></svg>Xóa</button></span>';
+}
+function doProjectAction(idx){
+ if(idx===0)openKhoProject();
+ else if(idx===1)openEditProject();
+ else openDeleteProject();
+}
+function chooseProjectAction(idx){
+ if(idx===projSlideIdx){doProjectAction(idx);return}
+ projSlideIdx=idx;
+ $$(".proj-actions").forEach(function(box){
+  box.style.setProperty("--slide-i",idx);
+  $$("button",box).forEach(function(b,i){b.classList.toggle("on",i===idx)});
+ });
+ var wait=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches?0:280;
+ setTimeout(function(){doProjectAction(idx)},wait);
 }
 function bindProjectActionBtns(root){
  if(!root)return;
- var e=root.querySelector("[data-edit-project]");
- if(e)e.addEventListener("click",openEditProject);
- var d=root.querySelector("[data-delete-project]");
- if(d)d.addEventListener("click",openDeleteProject);
+ var box=root.querySelector(".proj-actions");
+ if(!box)return;
+ bindSlide2(box,function(){return projSlideIdx},chooseProjectAction);
+ $$("button",box).forEach(function(b,i){
+  b.addEventListener("click",function(){
+   if(slideSuppressed(box))return;
+   chooseProjectAction(i);
+  });
+ });
 }
 function openKhoProject(){
  khoProjectMode="add";
@@ -4903,12 +5131,11 @@ function renderCtProjectBar(){
   var bar=$(pair[0]);if(!bar)return;
   bar.innerHTML='<div class="kho-project-row"><div class="f kho-project"><label for="'+pair[1]+'"><span>'+IC.folder+'</span>Sổ chọn công trình</label>'
    +'<select id="'+pair[1]+'" aria-label="Sổ chọn công trình">'+khoProjectOpts(khoProject)+'</select></div>'
-   +khoAddProjectBtn()+khoProjectActionBtns()+'</div>'
+   +khoProjectActionBtns()+'</div>'
    +projectSumHTML("Đang quản lý",[
      [pj.filter(function(j){return !j.done}).length,"việc đang làm"],
      [pk.length,"mặt hàng vật tư"]
     ].concat(pkLow?[[pkLow,"sắp hết",1]]:[]));
-  bar.querySelector("[data-kho-add-project]").addEventListener("click",openKhoProject);
   bindProjectActionBtns(bar);
   bar.querySelector("select").addEventListener("change",function(){setManagedProject(this.value)});
  });
@@ -5068,7 +5295,7 @@ function renderKho(){
  var kLow=kItems.filter(function(i){return i.qty<=i.min}).length;
  var html='<div class="kho-project-row"><div class="f kho-project"><label for="khoProjectSel"><span>'+IC.folder+'</span>Công trình</label>'
   +'<select id="khoProjectSel" aria-label="Chọn công trình xem vật tư">'+khoProjectOpts(khoProject)+'</select></div>'
-  +khoAddProjectBtn()+khoProjectActionBtns()+'</div>'
+  +khoProjectActionBtns()+'</div>'
   +projectSumHTML("Vật tư của",[
     [kItems.length,"mặt hàng vật tư"]
    ].concat(kLow?[[kLow,"sắp hết",1]]:[]))
@@ -5153,7 +5380,6 @@ function renderKho(){
  $$("#khoApp [data-kho-tab]").forEach(function(b){b.addEventListener("click",function(){
    khoTab=b.getAttribute("data-kho-tab");renderKho();
  })});
- $$("#khoApp [data-kho-add-project]").forEach(function(b){b.addEventListener("click",openKhoProject)});
  bindProjectActionBtns(box);
  $$("#khoApp [data-delete-kho-item]").forEach(function(b){b.addEventListener("click",function(){
    openDeleteKhoItem(Number(b.getAttribute("data-delete-kho-item")));
