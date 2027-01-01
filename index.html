@@ -1233,7 +1233,20 @@ body.app .proj-sum-stats{gap:5px}
 body.app .proj-stat{font-size:10.5px;padding:6px 2px}
 body.app .proj-stat b{font-size:13px}
 .menu button{min-width:0}
-@media(max-width:680px){.menu button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+.menu button span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+/* Menu tren dien thoai: 5 muc khoa cung mot hang, 5 o bang nhau,
+   icon tren chu duoi, khong rot 3 tren 2 duoi, khong cat chu */
+@media(max-width:680px){
+ .topbar-in{row-gap:6px;column-gap:8px}
+ .menu{order:4;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;width:100%;margin-left:0;flex-wrap:nowrap}
+ .menu button{flex:none;min-width:0;flex-direction:column;justify-content:center;align-items:center;gap:3px;padding:7px 1px 6px;min-height:50px;border-radius:12px;font-size:clamp(10px,2.9vw,11.5px);font-weight:700;line-height:1.15;letter-spacing:-.02em;text-align:center;white-space:nowrap;overflow:hidden}
+ .menu button svg{width:18px;height:18px;flex:0 0 18px}
+}
+@media(min-width:681px) and (max-width:980px){
+ .topbar-in{row-gap:6px}
+ .menu{order:4;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;width:100%;margin-left:0;flex-wrap:nowrap}
+ .menu button{justify-content:center;min-width:0;padding:9px 4px;font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -2170,7 +2183,7 @@ function stagePct(s){return Math.round(stageActiveFor(s)/(s.steps.length)*100)}
 
 /* nav: 4 tab rieng biet — chon tab nao chi hien dung tab do, ca web lan app */
 function renderNav(){
- $("#menu").innerHTML=MODULES.map(function(m){return '<button data-go="'+m.id+'" class="'+(m.id===curScreen?"on":"")+'">'+IC[m.icon]+m.label+'</button>'}).join("");
+ $("#menu").innerHTML=MODULES.map(function(m){return '<button data-go="'+m.id+'" aria-label="'+m.label+'" class="'+(m.id===curScreen?"on":"")+'">'+IC[m.icon]+'<span>'+m.label+'</span></button>'}).join("");
  /* Thanh duoi co them muc Toi sat goc phai: phan rieng cua nguoi dang
     dang nhap (nhan vien coi viec/vat tu cua minh, quan ly vao Noi bo) */
  $("#bottomnav").innerHTML=MODULES.concat([{id:"toi",short:"Tôi",icon:"user"}]).map(function(m){return '<button data-go="'+m.id+'" aria-label="'+(m.id==="toi"?"Tôi — phần của người đang đăng nhập":m.short)+'" class="'+(m.id===curScreen?"on":"")+'">'+IC[m.icon]+m.short+'</button>'}).join("");
